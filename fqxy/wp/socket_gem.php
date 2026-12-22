@@ -138,7 +138,7 @@ function xiyou_gem_recipe_replace_rows($connection, array $change, $key)
 }
 
 // Call with the relevant table locks held. Restore old rows if any write fails.
-function xiyou_craft_commit($connection, $playerId, array $snapshot, $silverCost, array $cacheFiles)
+function xiyou_craft_commit($connection, $playerId, array $snapshot, $silverCost, array $cacheFiles, $afterPayment = null)
 {
     $oldSilver = $snapshot['silver'];
     $newSilver = bcsub($oldSilver, $silverCost, 0);
@@ -151,6 +151,9 @@ function xiyou_craft_commit($connection, $playerId, array $snapshot, $silverCost
         }
         if ($silverCost !== '0') {
             xiyou_gem_query($connection, "UPDATE all_yl SET bbyl='$newSilver' WHERE wjid=$playerId");
+        }
+        if ($afterPayment !== null) {
+            $afterPayment();
         }
     } catch (Exception $error) {
         foreach (array_reverse($changed) as $change) {

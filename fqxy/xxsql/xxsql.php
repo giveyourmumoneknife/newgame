@@ -376,7 +376,8 @@ $sql = " CREATE TABLE IF NOT EXISTS $mysql003
 `cwby` int( 11  )  NOT  NULL default  '0' COMMENT  '宠物变异',
 `cwxb` int( 11  )  NOT  NULL default  '0' COMMENT  '宠物品质',
 `cwcz` int( 11  )  NOT  NULL default  '0' COMMENT  '宠物出战',
-`cwskills` int( 11  )  NOT  NULL default  '0' COMMENT  '已学宠物技能')
+`cwskills` int( 11  )  NOT  NULL default  '0' COMMENT  '已学宠物技能',
+`cwrefine` varchar(512) NOT NULL default '{}' COMMENT '宠物部位精炼等级')
 DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci";
 if (!mysql_query($sql, $conn)) { throw new RuntimeException(mysql_error($conn)); }
 

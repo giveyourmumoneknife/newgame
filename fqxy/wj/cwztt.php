@@ -4,6 +4,7 @@
 //存入ini缓存文件
 
 //判断ini文件是否存在如不没有则从数据库提取并且写入ini
+$cwidd=$zbid;
 $inina="cwztt_".$zbid.".ini";
 $path='ache/'.$wjid;
 $file = $path."/".$inina;	
@@ -11,15 +12,26 @@ if(file_exists($file)){
 
 } else{
 
-$cwidd=$zbid;
-
-
 ///////////////////////////////////////////////装备加成/////////////////////////////
 
 
 $zbid=$cwidd;
 //调用cwzbb.ini是否存在
 include("./ini/cwzbb_ini.php");
+
+require_once __DIR__ . '/../wp/pet_refinement.php';
+include("./sql/mysql.php");
+$petRefineLevels = array();
+try {
+    $petRefineRecord = xiyou_pet_refinement_record($conn, $wjid, $cwidd);
+    if ($petRefineRecord) {
+        $petRefineLevels = $petRefineRecord['levels'];
+    }
+} catch (Exception $error) {
+    error_log($error->getMessage());
+}
+$zbidxx = $zbxjj = $keyzbxq1 = $keyzbxq2 = $keyzbxq3 = $keyzbxq4 = $keyzbxq5 = array();
+$zbhp = $zbgj = $zbmg = $zbfy = $zbbg = $zblg = $zbhg = $zbbf = $zblf = $zbhf = 0;
 
 $zbidx=($iniFile->getCategory('装备idd'));
 $zbxj=($iniFile->getCategory('装备星级'));
@@ -74,10 +86,11 @@ include("wp/xj.php");
 
 
 
-$zbhp=$zbhp+$wp14+$xjxl;
-$zbgj=$zbgj+$wp15+$xjgj;
-$zbmg=$zbmg+$wp16+$xjmg;
-$zbfy=$zbfy+$wp17+$xjfy;
+$petRefineLevel = isset($petRefineLevels[$wp30]) ? $petRefineLevels[$wp30] : 0;
+$zbhp=$zbhp+$wp14+$xjxl+xiyou_refinement_bonus($wp14, $xjxl, $petRefineLevel);
+$zbgj=$zbgj+$wp15+$xjgj+xiyou_refinement_bonus($wp15, $xjgj, $petRefineLevel);
+$zbmg=$zbmg+$wp16+$xjmg+xiyou_refinement_bonus($wp16, $xjmg, $petRefineLevel);
+$zbfy=$zbfy+$wp17+$xjfy+xiyou_refinement_bonus($wp17, $xjfy, $petRefineLevel);
 $zbbg=$zbbg+$wp18;
 $zblg=$zblg+$wp19;
 $zbhg=$zbhg+$wp20;

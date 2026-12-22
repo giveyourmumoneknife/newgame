@@ -19,11 +19,11 @@ $cwid4=$zbidx."_".$cwid3;
 if($cwid3!=""&&$zbidx!=""){
 
 //调用装备信息
-include("./wp/zbxx.php");
-
 $zbid=$cwid3;
 //调用cwzbb.ini是否存在
 include("./ini/cwzbb_ini.php");
+$npcc=$arr[0];
+include("./wp/zbxx.php");
 $zbid=$zbidx;
 $iniFile->updItem('装备星级', ['初始' => $zbid]);
 
@@ -53,8 +53,8 @@ $clname=$wp1;
 //宝石镶嵌属性
 $xqmg=0;
 $xqfy=0;
-$xgxl=0;
-$xggj=0;
+$xqxl=0;
+$xqgj=0;
 
 
 if($zbkk1>0){
@@ -132,6 +132,24 @@ $xjmg=0;
 $xjfy=0;
 include("wp/xj.php");
 
+require_once __DIR__ . '/../wp/pet_refinement.php';
+include("./sql/mysql.php");
+$petRefineLevel = 0;
+try {
+    $petRefineState = xiyou_pet_refinement_equipment($conn, $wjid, $cwid4);
+    if ($petRefineState) {
+        $slot = (int) $petRefineState['equipment']['zbfl'];
+        $levels = $petRefineState['pet']['levels'];
+        $petRefineLevel = isset($levels[$slot]) ? $levels[$slot] : 0;
+    }
+} catch (Exception $error) {
+    error_log($error->getMessage());
+}
+$xjxl += xiyou_refinement_bonus($wp14, $xjxl, $petRefineLevel);
+$xjgj += xiyou_refinement_bonus($wp15, $xjgj, $petRefineLevel);
+$xjmg += xiyou_refinement_bonus($wp16, $xjmg, $petRefineLevel);
+$xjfy += xiyou_refinement_bonus($wp17, $xjfy, $petRefineLevel);
+
 if($wp29==7){
 $wp29="宠物专用";
 } elseif($wp29==8){
@@ -158,6 +176,7 @@ $wp26="否";
 echo "<font color=red>".$zbxjj.$xxxbs.$clname."</font>"."<br>";
 echo "<font color=black>描述：".$wp2."</font>"."<br>"; 	
 echo "<font color=black>星级：".$zbxjj.$xjj."&nbsp&nbsp星</font></a>"."<br>";
+echo '部位精炼：+' . $petRefineLevel . '<br>';
 
 echo "<font color=black>价格：".$wp27."&nbsp&nbsp两</font>"."<br>";
 echo "<font color=black>重量：".$wp25."</font>"."<br>"; 	
@@ -450,7 +469,11 @@ $clj[]=378;
 $npc[]=$cwid4;
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>装备打孔</font></a>"."<br>";
 
-echo "<font color=blue>装备精炼（未开放）</font>"."<br>";
+$cmid++;
+$cdid[]=$cmid;
+$clj[]=690;
+$npc[]=$cwid4;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>宠物装备部位精炼</a><br>";
 echo "<br>";
 
 //cmd及超链接值

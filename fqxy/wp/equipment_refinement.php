@@ -32,6 +32,15 @@ function xiyou_refinement_bonus($base, $starBonus, $level)
     return (int) floor(max(0, $base + $starBonus) * max(0, min(10, (int) $level)) / 100);
 }
 
+function xiyou_refinement_recipe($nextLevel)
+{
+    $materials = array();
+    foreach (array(22, 24, 26) as $itemId) {
+        $materials[] = array('id' => $itemId, 'category' => 2, 'quantity' => 5 * $nextLevel);
+    }
+    return array('silver' => (string) (1000000 * $nextLevel), 'materials' => $materials);
+}
+
 function xiyou_refinement_snapshot($connection, $playerId, $equipmentKey)
 {
     $playerId = (int) $playerId;
@@ -47,11 +56,7 @@ function xiyou_refinement_snapshot($connection, $playerId, $equipmentKey)
         return array('error' => '该装备部位已达到精炼上限。');
     }
     $next = $level + 1;
-    $materials = array();
-    foreach (array(22, 24, 26) as $itemId) {
-        $materials[] = array('id' => $itemId, 'category' => 2, 'quantity' => 5 * $next);
-    }
-    $recipe = array('silver' => (string) (1000000 * $next), 'materials' => $materials);
+    $recipe = xiyou_refinement_recipe($next);
     $snapshot = xiyou_craft_payment_snapshot($connection, $playerId, $recipe);
     $snapshot['changes'][] = array('table' => 'all_equipment_refinement', 'where' => $where, 'before' => $rows,
         'after' => array(array('wjid' => $playerId, 'slot_id' => $slot, 'refine_level' => $next)));

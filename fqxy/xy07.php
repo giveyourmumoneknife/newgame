@@ -234,6 +234,9 @@ include("template/xy688.php");//宠物技能书学习
 } elseif($cmdd==689){
 include("template/xy689.php");//NPC物品兑换
 
+} elseif($cmdd==690){
+include("template/xy690.php");//宠物装备部位精炼
+
 } else{
 } 
 
