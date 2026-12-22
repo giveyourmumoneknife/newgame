@@ -245,6 +245,12 @@ echo "<font color=black>码头</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&si
 
   include("rwmap/xsc6.php");
 
+$cmid++;
+$cdid[] = $cmid;
+$clj[] = 20;
+$npc[] = 203;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>前往长安青石路</a><br>";
+
 echo "<font color=black>请选择出口</font>"."<br>";
 $cmid=$cmid+1;
 $cdid[]=$cmid;

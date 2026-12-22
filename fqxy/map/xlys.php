@@ -24,6 +24,12 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>【西游�
 
 include("./fb/xlys.php");
 
+$cmid++;
+$cdid[] = $cmid;
+$clj[] = 20;
+$npc[] = 128;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>返回朱紫国</a><br>";
+
 include("mapxx.php");//地图出入口
 
 

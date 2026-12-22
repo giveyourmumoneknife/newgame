@@ -503,6 +503,12 @@ $clj[]=20;
 $npc[]=87;
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【宝象国】</font></a>"."<br>";
 
+$cmid++;
+$cdid[] = $cmid;
+$clj[] = 20;
+$npc[] = 207;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>返回长安嘉峪关</a><br>";
+
 include("./gw/scl.php");
 
 

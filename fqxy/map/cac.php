@@ -7450,11 +7450,7 @@ $npc[]=0;
 echo "<font color=black>铁索桥</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
   //npc
 //cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=7;
-$npc[]=155;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入火焰山洞</font></a>"."<br>";
+echo "<font color=black>火焰山洞（地图建设中）</font><br>";
 echo "<font color=black>请选择出口</font>"."<br>";
 $cmid=$cmid+1;
 $cdid[]=$cmid;
@@ -7519,8 +7515,8 @@ echo "<font color=black>嘉峪关</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&
 //cmd及超链接值
 $cmid=$cmid+1;
 $cdid[]=$cmid;
-$clj[]=7;
-$npc[]=156;//需要改动
+$clj[]=20;
+$npc[]=206;
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【双叉岭】</font></a>"."<br>";
 echo "<font color=black>请选择出口</font>"."<br>";
 $cmid=$cmid+1;
@@ -8220,8 +8216,8 @@ echo "<font color=black>青石路</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&
 //cmd及超链接值
 $cmid=$cmid+1;
 $cdid[]=$cmid;
-$clj[]=7;
-$npc[]=168;//需要改动
+$clj[]=20;
+$npc[]=210;
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>东海渔村</font></a>"."<br>";
 echo "<font color=black>请选择出口</font>"."<br>";
 $cmid=$cmid+1;

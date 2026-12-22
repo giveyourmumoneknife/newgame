@@ -1232,6 +1232,16 @@ $dty=1;
 $iniFile->updItem('地图坐标', ['x' => $dtx,'y' => $dty]);
 }
 
+} elseif ($csm >= 203 && $csm <= 210) {
+require_once __DIR__ . '/area_portals.php';
+$destination = xiyou_area_portal($csm, $dtx, $dty);
+if ($destination === null) {
+    echo '请前往对应的地图入口。<br>';
+} else {
+    $dtx = $destination['x'];
+    $dty = $destination['y'];
+    $iniFile->updItem('地图坐标', $destination);
+}
 
 
 

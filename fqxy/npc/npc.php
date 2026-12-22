@@ -3602,18 +3602,14 @@ $npc[]=$npcc;echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=bl
 
   } elseif ($npcc==168) {
 $npcname="东海渔村";
-$npctake="东海渔村设计中";
-echo "<font color=red>$npcname</font>"."<br>";
-echo "<font color=black>$npctake</font>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
+echo "<font color=red>$npcname</font><br>";
+$cmid++;
 $cdid[]=$cmid;
-$clj[]=10;
-$npc[]=0;
-//echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>攻击$npcname</font></a>"."<br>";
-//
+$clj[]=20;
+$npc[]=210;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>进入</a><br>";
 
-  } elseif ($npcc==169) {
+} elseif ($npcc==169) {
 	  
  ///////////////////////////////////////插入图片 /////////////////////////////
 if ($tpbl==1) {
@@ -6813,21 +6809,14 @@ $npc[]=$npcc;echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=bl
 
   } elseif ($npcc==332) {
 $npcname="进入【通天水府】";
-$npctake="进入【通天水府】设计中";
-echo "<font color=red>$npcname</font>"."<br>";
-echo "<font color=black>$npctake</font>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
+echo "<font color=red>$npcname</font><br>";
+$cmid++;
 $cdid[]=$cmid;
-$clj[]=10;
-$npc[]=0;
-//echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>攻击$npcname</font></a>"."<br>";
-//
+$clj[]=20;
+$npc[]=204;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>进入</a><br>";
 
-
-
-
-  } elseif ($npcc==333) {
+} elseif ($npcc==333) {
 $npcname="进入【子母河】";
 $npctake="进入【子母河】设计中";
 echo "<font color=red>$npcname</font>"."<br>";

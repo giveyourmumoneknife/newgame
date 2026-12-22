@@ -645,8 +645,8 @@ echo "<font color=black>灵感室</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&
   //cmd及超链接值
 $cmid=$cmid+1;
 $cdid[]=$cmid;
-$clj[]=7;
-$npc[]=332;//需要改动
+$clj[]=20;
+$npc[]=204;
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【通天水府】</font></a>"."<br>";
   
   //出口

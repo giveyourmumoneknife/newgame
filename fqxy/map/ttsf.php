@@ -20,6 +20,12 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>【西游�
 
 include("./fb/ttsf.php");
 
+$cmid++;
+$cdid[] = $cmid;
+$clj[] = 20;
+$npc[] = 205;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>返回车迟国灵感室</a><br>";
+
 
 
 

@@ -1114,9 +1114,9 @@ echo "<font color=black>小雷音寺</font>"."<a href='xy.php?uid=$wjid&&cmd=$cm
   //cmd及超链接值
 $cmid=$cmid+1;
 $cdid[]=$cmid;
-$clj[]=7;
-$npc[]=1;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>激活【小雷音寺副本】</font></a>"."<br>";
+$clj[]=20;
+$npc[]=129;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【小雷音寺副本】</font></a>"."<br>";
 //cmd及超链接值
 $cmid=$cmid+1;
 $cdid[]=$cmid;
