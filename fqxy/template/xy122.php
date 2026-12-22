@@ -24,6 +24,11 @@ echo "<font color=black>物品负重：".$bbrla."/".$bbrlb."</font></a>"."<br>";
 echo"<font color=black>银两：</font></a>";
 include("wp/warehouse.php");
 include("npcc/mdx01.php");
+if ($dqwp === 1) {
+    include("./ini/jsini.php");
+    include("template/xy246.php");
+    return;
+}
 
 include("./ini/wp_ini.php");
 $npcc=($iniFile->getItem('序列','初始'));

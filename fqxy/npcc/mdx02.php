@@ -57,9 +57,6 @@ $npcc=$npcc1;
 
 
 $dqwp=1;
-include("template/xy246.php");
-//不走xy.php直接调用xy文件需要加pz01配置
-include("./pz/pz01.php");
 } else{
 $dqwp=0;
 echo "<font color=red>对不起！购买".$wpmz."x".$sl."负重不足</font>"."<br>";

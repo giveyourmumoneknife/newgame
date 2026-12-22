@@ -23,6 +23,11 @@ $wpbdd="是";
 }
 echo "<font color=black>是否绑定：$wpbdd</font>"."<br>"; 
 include("npcc/mdx03.php");
+if ($dqwp === 1) {
+    include("./ini/jsini.php");
+    include("template/xy053.php");
+    return;
+}
 include("./ini/wp_ini.php");
 $npcc=($iniFile->getItem('序列','初始'));
 
