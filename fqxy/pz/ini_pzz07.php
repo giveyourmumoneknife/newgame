@@ -1,18 +1,17 @@
 <?php
+require_once __DIR__ . '/../wj/house.php';
+include __DIR__ . '/../sql/mysql.php';
 
-
-include("./ini/jj_ini.php");
-$jjdj=($iniFile->getItem('家具等级',$jjid));
-
-include("./sql/mysql.php");//调用数据库连接 	
-$jjdj=$jjdj+1;
-
-$q2="jj".$wjid;
-$strsql = "update $q2 set jjdj=$jjdj where jjid=$jjid";//物品id号必改值
-$result = mysql_query($strsql);
-//更新缓存数据
-//调用家具缓存
-$iniFile->updItem('家具等级', [$jjid => $jjdj]);
-//更新缓存数据
-
-?>
+$jjid = (int) $jjid;
+$furniture = xiyou_house_furniture($conn, $wjid, $jjid);
+if (!$furniture) {
+    throw new RuntimeException('家具升级时未找到原家具');
+}
+$previousLevel = (int) $furniture['jjdj'];
+$jjdj = $previousLevel + 1;
+$q2 = 'jj' . (int) $wjid;
+$result = mysql_query("UPDATE $q2 SET jjdj=$jjdj WHERE jjid=$jjid AND jjdj=$previousLevel", $conn);
+if (!$result || mysql_affected_rows($conn) !== 1) {
+    throw new RuntimeException('家具等级保存失败');
+}
+xiyou_furniture_invalidate($wjid);

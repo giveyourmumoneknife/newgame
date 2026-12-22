@@ -5,6 +5,30 @@
 $ininalock=$wjid."_lock".".txt";
 include("./ini/zsini.php");
 if($zsspd==1){
+require_once __DIR__ . '/../wj/house.php';
+include __DIR__ . '/../sql/mysql.php';
+$house = xiyou_owned_house($conn, $wjid);
+$houseFurniture = xiyou_house_furniture($conn, $wjid, $npcc);
+$houseError = '';
+if (!$house || !xiyou_inside_own_house($wjid, $house['fzfl'])) {
+    $houseError = '请在自己的住宅中管理家具。';
+} elseif (xiyou_furniture_type($npcc) !== (int) $house['fzfl']) {
+    $houseError = '该家具不适用于当前住宅类型。';
+}
+if ($houseError === '' && (!$houseFurniture || (int) $houseFurniture['jjdj'] < 1)) {
+    $houseError = '你尚未拥有这件家具。';
+} elseif ($houseError === '' && (int) $houseFurniture['jjdj'] >= xiyou_furniture_level_cap($npcc, $house['fzfl'])) {
+    $houseError = '该家具已达到当前住宅的等级上限。';
+}
+if ($houseError !== '') {
+    echo '<font color="red">' . $houseError . '</font><br>';
+    include __DIR__ . '/xy160.php';
+    include __DIR__ . '/../ini/jsini.php';
+    return;
+}
+// Rebuild derived furniture data before consulting levels or recipe state.
+xiyou_furniture_invalidate($wjid, false);
+
 	
 
 ///////////////////////////////////////////////////〖琉璃灯排〗////////////////////////////////////////

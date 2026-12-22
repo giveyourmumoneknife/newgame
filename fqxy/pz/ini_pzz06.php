@@ -1,29 +1,20 @@
 <?php
-$jjdj=1;//家具等级
-$jjbf=1;//家具摆放
-//获取最大值
-$q2="jj".$wjid;
-$sql1=mysql_query("select MAX(id) from $q2");
-$abc=mysql_fetch_array($sql1);
-$maxid=$abc[0];
-if($maxid ==""){
-$maxid=0;
-$maxidd=$maxid+1;
-} else{
-$maxidd=$maxid+1;
+require_once __DIR__ . '/../wj/house.php';
+include __DIR__ . '/../sql/mysql.php';
+
+$jjid = (int) $jjid;
+$jjdj = 1;
+$jjbf = 1;
+$q2 = 'jj' . (int) $wjid;
+$result = mysql_query("SELECT COALESCE(MAX(id),0) FROM $q2", $conn);
+if (!$result) {
+    throw new RuntimeException('无法分配家具编号');
 }
-$sql = "insert into $q2 (id,jjid,jjdj,jjbf)  values('$maxidd','$jjid','$jjdj','$jjbf')";
- if (!mysql_query($sql,$conn))
- {
-   die('Error: ' . mysql_error());
- }
-//更新缓存数据
-$inina="jj.ini";
-$path='ache/'.$wjid;
-//判断ini文件是否存在	
-$ininame = $path."/".$inina;
-unlink($ininame); //删除文件 
-
-//更新缓存数据
-
-?>
+$row = mysql_fetch_row($result);
+$maxidd = (int) $row[0] + 1;
+$result = mysql_query("INSERT INTO $q2 (id,jjid,jjdj,jjbf)
+    SELECT $maxidd,$jjid,$jjdj,$jjbf FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM $q2 WHERE jjid=$jjid)", $conn);
+if (!$result || mysql_affected_rows($conn) !== 1) {
+    throw new RuntimeException('家具打造数据保存失败');
+}
+xiyou_furniture_invalidate($wjid, false);
