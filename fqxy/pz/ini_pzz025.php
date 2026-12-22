@@ -1,23 +1,25 @@
 <?php
+require_once __DIR__ . '/../rw/quest_state.php';
+include __DIR__ . '/../sql/mysql.php';
 
-
-
-include("./sql/mysql.php");//调用数据库连接 
-$q2="yxrw".$wjid;
-mysql_query("set names utf8");
-$strsql = "update $q2 set rwbl=$rwjc1,yisg=$rwjc2,ysg=$rwjc3,rwmz='$rwjc4' where rwid=$rw1 and rwfl=$rw5";//物品id号必改值
-$result = mysql_query($strsql);
-
-
-
-
-include("./ini/zxrw_ini.php");
-$rwcurl=$rw1."_".$rw5;
-
-$iniFile->updItem('任务变量', [$rwcurl => $rwjc1]);
-$iniFile->updItem('已杀怪', [$rwcurl => $rwjc2]);
-$iniFile->updItem('要杀怪', [$rwcurl => $rwjc3]);
-$iniFile->updItem('任务名字', [$rwcurl => $rwjc4]);
-
-
-?>
+$table = 'yxrw' . (int) $wjid;
+$q2 = $table;
+$taskId = (int) $rw1;
+$category = (int) $rw5;
+$stage = (int) $rwjc1;
+$count = (int) $rwjc2;
+$target = (int) $rwjc3;
+$taskName = mysql_real_escape_string($rwjc4, $conn);
+$strsql = "UPDATE $table SET rwbl=$stage,yisg=$count,ysg=$target,rwmz='$taskName'
+    WHERE rwid=$taskId AND rwfl=$category";
+$result = mysql_query($strsql, $conn);
+if (!$result) {
+    throw new RuntimeException(mysql_error($conn));
+}
+$questRow = xiyou_quest_row($conn, $wjid, $taskId, $category);
+if (!$questRow) {
+    throw new RuntimeException('无法保存任务：' . $taskId . '_' . $category);
+}
+include __DIR__ . '/../ini/zxrw_ini.php';
+xiyou_quest_cache_record($iniFile, $questRow);
+$rwcurl = $taskId . '_' . $category;
