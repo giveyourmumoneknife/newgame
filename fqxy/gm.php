@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/../config/gm_auth.php';
+$gmAccount = xiyou_gm_require_login();
+chdir(__DIR__);
 header("Content-type: text/html; charset=utf-8");
 ?>
 
@@ -70,8 +73,8 @@ ini_set("date.timezone","PRC");//时间效准代码
 
 
 
-$wjiddd=$_GET['wjid'];
-$password=$_GET['pass'];
+$wjiddd = (int) $gmAccount['uid'] + 10000000;
+$password = $gmAccount['token'];
 $gid=$_GET['gid'];
 
 $wjid=$_GET['user'];
@@ -81,33 +84,7 @@ $wpmz=$_GET['wpmz'];
 $wpfl=$_GET['wpfl'];
 $wjname=$_GET['wjname'];
 $hbid=$_GET['hbid'];
-//ini文件名字
-$inina="user2.ini";
-//路径
-$path='./ache/gm';
-//判断ini文件是否存在	
-$ininame = $path."/".$inina;
-$filename = $ininame;
-
-if(file_exists($filename)){
-
-include("./class/iniclass.php");//调用iniclass文件
-//调用user.ini是否存在
-$inina="user2.ini";
-$path='ache/gm';
-$file = $path."/".$inina;	
-$iniFile = new iniFile($file);	
-# 获取一个分类下某个子项的值
-$pass=($iniFile->getItem('验证信息','玩家验证'));
-if($pass!=""||$password!=""){
-
-}else{
-
-$pass=1;
-}
-if($pass==$password){
-	include("./url/url.php");
-	
+include("./url/url.php");
 echo "当前GM页面：".$gid."<br>";
 if($gid==1){
 include("admin/gm01.php");//【玩家管理】和【系统管理】
@@ -259,36 +236,7 @@ include("admin/gm63.php");//【全服某个物品数量】
 
 } else {
 
-} 
-
-
-} else {
-
-include("./url/url.php");
-echo "<font color=red>当前验证信息失效,请重新登录</font>"."<br>";
-echo "<a href=http://".$xxjyurl."/admin/login.php><font color=blue>返回GM登录</font></a>"."<br>";
-
-
 }
-} else {
-	
-	
-	
-	
-include("./url/url.php");
-echo "<font color=red>当前验证信息失效,请重新登录</font>"."<br>";
-echo "<a href=http://".$xxjyurl."/admin/login.php><font color=blue>返回GM登录</font></a>"."<br>";
-
-}
-
-
-
-
-
-
-
-
-
 ?>
 
 

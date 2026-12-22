@@ -1,4 +1,7 @@
-<?
+<?php
+require_once __DIR__ . '/../config/gm_auth.php';
+$gmAccount = xiyou_gm_require_login(false);
+chdir(__DIR__);
 header("Content-type: text/html; charset=utf-8");
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -67,64 +70,12 @@ box-shadow:inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgba(102,175,233,0.6);
 
 error_reporting(E_ALL & ~E_NOTICE); 
 
-$wjid=$_GET['wjid'];
-$password=$_GET['pass'];
-
-
-
-//ini文件名字
-$inina="user2.ini";
-//路径
-$path='../ache/gm';
-	//判断ini文件是否存在	
-$ininame = $path."/".$inina;
-	
-
-$filename = $ininame;
-
-if(file_exists($filename)){
-	
-	
-include("../class/iniclass.php");//调用iniclass文件
-	
-	//调用user.ini是否存在
-include("../ini/user2_ini.php");		
-	
-
-	
-	# 获取一个分类下某个子项的值
-$pass=($iniFile->getItem('验证信息','玩家验证'));
-
-
-
-	if($pass!=""||$password!=""){
-
-}else{
-$pass=1;
-}
-
-if($pass==$password){
-$name=($iniFile->getItem('验证信息','玩家昵称'));
-include("../url/url.php");
-
-$xyurl="http://".$xxjyurl."/admin/index.php?wjid=$wjid&&pass=$password";
-$zcxx="<font color=red>登录成功</font>"."<br>";
-$zcxx1="<font color=red>".$name."欢迎您回来！！小轩游戏社区有你更精彩！！</font>"."<br>";
-} else {
-	include("../url/url.php");
-
-$xyurl="http://".$xxjyurl."/admin/login.php";
-$zcxx="<font color=red>当前验证信息失效,请重新登录</font>"."<br><br><a href='login.php'><font color=blue>返回GM登录</font></a>"."<br>";
-
-}
-
-
-} else {
-include("../url/url.php");
-$xyurl="http://".$xxjyurl."/admin/login.php";
-$zcxx="<font color=red>当前验证信息失效,请重新登录</font>"."<br><br><a href='login.php'><font color=blue>返回GM登录</font></a>"."<br>";
-}
-
+$wjid = (int) $gmAccount['uid'] + 10000000;
+$password = $gmAccount['token'];
+$name = htmlspecialchars($gmAccount['name'], ENT_QUOTES, 'UTF-8');
+$xyurl = '/admin/index.php';
+$zcxx = '<font color=red>登录成功</font><br>';
+$zcxx1 = '<font color=red>' . $name . '欢迎您回来！！</font><br>';
 ?>
 
 

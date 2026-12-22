@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/../config/gm_auth.php';
+$gmAccount = xiyou_gm_require_login(false);
+chdir(__DIR__);
 header("Content-type: text/html; charset=utf-8");
 ?>
 
@@ -22,27 +25,9 @@ header("Content-type: text/html; charset=utf-8");
 
 error_reporting(E_ALL & ~E_NOTICE); 
 
-$wjid=$_GET['wjid'];
-$password=$_GET['pass'];
-//ini文件名字
-$inina="user2.ini";
-//路径
-$path='../ache/gm';
-//判断ini文件是否存在	
-$ininame = $path."/".$inina;
-$filename = $ininame;
-if(file_exists($filename)){
-include("../class/iniclass.php");//调用iniclass文件
-	//调用user.ini是否存在
-include("../ini/user2_ini.php");		
-# 获取一个分类下某个子项的值
-$pass=($iniFile->getItem('验证信息','玩家验证'));
-if($pass!=""||$password!=""){
-}else{
-$pass=1;
-}
-if($pass==$password){
-$name=($iniFile->getItem('验证信息','玩家昵称'));
+$wjid = (int) $gmAccount['uid'] + 10000000;
+$password = $gmAccount['token'];
+$name = $gmAccount['name'];
 include("../url/url.php");
 
 
@@ -68,23 +53,6 @@ echo "<br>";
 $qy=4;
 include("../url/yxurl.php");
 echo "<a href=http://".$url."/fqxy/gm.php?wjid=$wjid&&pass=$password&&gid=1><font color=blue>4.乌鸡国西游管理（4区）</font></a>"."<br>";
-
-
-
-
-
-
-} else {
-include("../url/url.php");
-$xyurl="http://".$xxjyurl."/admin/login.php";
-$zcxx="<font color=red>当前验证信息失效,请重新登录</font>"."<br><br><a href='login.php'><font color=blue>返回GM登录</font></a>"."<br>";
-}
-} else {
-include("../url/url.php");
-$xyurl="http://".$xxjyurl."/admin/login.php";
-$zcxx="<font color=red>当前验证信息失效,请重新登录</font>"."<br><br><a href='login.php'><font color=blue>返回GM登录</font></a>"."<br>";
-}
-
 ?>
 </div>
 

@@ -1,5 +1,19 @@
-<?
+<?php
+require_once __DIR__ . '/../config/gm_auth.php';
 header("Content-type: text/html; charset=utf-8");
+$zcxx = '';
+if (isset($_POST['submit'])) {
+    try {
+        if (xiyou_gm_login(isset($_POST['username']) ? $_POST['username'] : null, isset($_POST['password']) ? $_POST['password'] : null)) {
+            header('Location: /admin/xxjyindex.php');
+            exit;
+        }
+        $zcxx = '<font color=red>用户名或密码错误</font><br>';
+    } catch (Exception $error) {
+        error_log($error->getMessage());
+        $zcxx = '<font color=red>无法登录GM后台，请检查本地数据库。</font><br>';
+    }
+}
 
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
@@ -69,87 +83,7 @@ box-shadow:inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgba(102,175,233,0.6);
 <body>
 
 
-<?php
 
-$user=0;
-error_reporting(E_ALL & ~E_NOTICE); 
-if(isset($_POST['submit'])) {
-$username= $_POST['username'];
-
-//连接数据库
-include("../sql/mysql.php");//调用数据库连接
-
-mysql_query("set names utf8");
-$sql=mysql_query("select uid,password,name from gmuser where username='$username'",$conn);
-$info1=@mysql_fetch_array($sql);
-$pass1=$info1[password];
-$uid=$info1[uid];
-$pass=md5($_POST['password'].'ALL_PS');
-$name=$info1[name];
-//$ps = $us ? md5($_POST['password'].'ALL_PS' ) == $row['password'] : 'FALSE';
-
-
-
-if($pass!=""||$pass1!=""){
-
-}else{
-$pass=1;
-}
-
-if($pass==$pass1){
-
-
-//玩家ini
-$wjid=$uid+10000000;
-
-
-
-
-
-
-	//写入本地ini缓存
-include("../class/iniclass.php");//调用iniclass文件	
-		
-//调用user.ini是否存在
-include("../ini/user2_ini.php");		
-
-
-
-
-
-
-
-//成功登录游戏
-//拼接网址
-
-
-include("../url/url.php");
-
-$xyurl="http://".$xxjyurl."/admin/xxjyindex.php?wjid=$wjid&&pass=$pass1";
-
-
-
-echo "<META HTTP-EQUIV=REFRESH CONTENT='0;URL=$xyurl'>";
-
-
-
-}else{
-
-$user=1;
-
-
-}
-
-}
-
-if($user==1){
-
-$zcxx="<font color=red>用户名或密码错误</font>"."<br>";
-}else{
-
-}
-
-?>
 
 
 
@@ -172,7 +106,7 @@ $zcxx="<font color=red>用户名或密码错误</font>"."<br>";
 <div class="m-box-hd" style="margin-left: 3%;">
 <div class="tt">
 <?echo $zcxx;?><br>
-请输入管理员账号和密码
+请输入管理员账号和密码<br>本地首次使用时，请通过一键启停工具创建GM账号。
 </div>
 </div>
 <div class="m-box-mn" style="padding: 5px 10px 0px 10px;">
