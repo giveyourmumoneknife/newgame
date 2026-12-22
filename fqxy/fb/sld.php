@@ -28,7 +28,7 @@ $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=87;
 $npc[]=$fbid;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>激活水帘洞天副本【普通】</font></a>"."<br>";
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>领取水帘洞天副本【普通】奖励</font></a>"."<br>";
 } else{
 	
 $fbtime=$gwbl[激活时间];
@@ -122,7 +122,7 @@ $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=87;
 $npc[]=$fbid;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>激活水帘洞天副本【困难】</font></a>"."<br>";
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>领取水帘洞天副本【困难】奖励</font></a>"."<br>";
 } else{
 	
 $fbtime=$gwbl[激活时间];
@@ -208,7 +208,7 @@ $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=87;
 $npc[]=$fbid;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>激活水帘洞天副本【梦魇】</font></a>"."<br>";
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>领取水帘洞天副本【梦魇】奖励</font></a>"."<br>";
 } else{
 	
 $fbtime=$gwbl[激活时间];
@@ -293,7 +293,7 @@ $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=87;
 $npc[]=$fbid;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>激活水帘洞天副本【地狱】</font></a>"."<br>";
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>领取水帘洞天副本【地狱】奖励</font></a>"."<br>";
 } else{
 	
 $fbtime=$gwbl[激活时间];
