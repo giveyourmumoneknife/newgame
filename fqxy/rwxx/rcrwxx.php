@@ -47,18 +47,9 @@ if (isset($daily['experience'])) {
     echo '任务奖励：随机材料<br>';
 }
 
-$completedToday = 0;
-$today = date('Y-m-d');
-$result = mysql_query("SELECT hdtime,hdcs FROM hd$playerId WHERE hdid=$activityId", $conn);
-if (!$result) {
-    echo '暂时无法读取每日任务次数，请稍后刷新。<br>';
-    return;
-}
-while ($activity = mysql_fetch_assoc($result)) {
-    if (substr($activity['hdtime'], 0, 10) === $today) {
-        $completedToday = max($completedToday, (int) $activity['hdcs']);
-    }
-}
+require_once __DIR__ . '/../rcrw/daily_activity.php';
+$dailyCounts = xiyou_daily_today_counts($conn, $playerId);
+$completedToday = isset($dailyCounts[$activityId]) ? $dailyCounts[$activityId] : 0;
 $remaining = max(0, 10 - $completedToday);
 echo '今日剩余：' . $remaining . '次<br>';
 if ($dailyStage >= 4) {

@@ -81,12 +81,8 @@ $iniFile->delItem('任务分类', $rwstr);
 # 删除一个子项
 $iniFile->delItem('任务名字', $rwstr);
 //删除任务
-$hdcs=$hdcs+1;
-$q2="hd".$wjid;
-$strsql = "update $q2 set hdcs=$hdcs where hdid=$hdid";//物品id号必改值
-$result = mysql_query($strsql);
+$hdcs = xiyou_daily_activity_complete($conn, $wjid, $hdid, $dailyActivityDay, $dailyActivityTime);
 include("./ini/hd_ini.php");
-$iniFile->updItem('活动次数', [$hdid => $hdcs]);	
 } else{
 echo "<font color=black>是这样的我们女儿国需要一大批材料需要用于国家建设！你去找一些来吧！！拜托了</font>"."<br>";
 //快速任务

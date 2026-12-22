@@ -7820,17 +7820,18 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>传送进�
 
 
 $npcname="大唐国师";
+require_once __DIR__ . '/../rcrw/daily_activity.php';
+include __DIR__ . '/../sql/mysql.php';
+$personalDailyCounts = xiyou_daily_today_counts($conn, $wjid);
 echo "<font color=red>$npcname</font>"."<br>";
 
 $npctake="亲爱的玩家每天在我这可以进行每日任务哦！请根据自己的实力挑选（每天可以完成10次哦）";
 echo "<font color=black>$npctake</font>"."<br>";
-echo "<font color=red>提示：如果是新的一天显示为0次请直接接取任务</font>"."<br>";
+echo "<font color=red>提示：每日0点自动更新剩余次数</font>"."<br>";
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','1_5'));
 
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','9'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[9]) ? $personalDailyCounts[9] : 0));
 include("./rcrw/rwts.php");
 
 //cmd及超链接值
@@ -7842,9 +7843,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>1级-20级
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','2_5'));
 
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','10'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[10]) ? $personalDailyCounts[10] : 0));
 include("./rcrw/rwts.php");
 
 
@@ -7858,9 +7857,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>20级-40�
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','3_5'));
 
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','11'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[11]) ? $personalDailyCounts[11] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -7871,9 +7868,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>40级-60�
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','4_5'));
 
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','12'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[12]) ? $personalDailyCounts[12] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -7884,9 +7879,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>60级-80�
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','5_5'));
 
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','13'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[13]) ? $personalDailyCounts[13] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -7897,10 +7890,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>80级-100�
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','6_5'));
 
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','14'));
-
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[14]) ? $personalDailyCounts[14] : 0));
 
 include("./rcrw/rwts.php");
 //cmd及超链接值
@@ -7912,9 +7902,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>100级-120
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','7_5'));
 
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','15'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[15]) ? $personalDailyCounts[15] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -7929,18 +7917,19 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>120级-140
 
 
 $npcname="女儿国国师";
+require_once __DIR__ . '/../rcrw/daily_activity.php';
+include __DIR__ . '/../sql/mysql.php';
+$personalDailyCounts = xiyou_daily_today_counts($conn, $wjid);
 echo "<font color=red>$npcname</font>"."<br>";
 
 $npctake="亲爱的玩家每天在我这可以进行每日任务哦！";
 echo "<font color=black>$npctake</font>"."<br>";
-echo "<font color=red>提示：如果是新的一天显示为0次请直接接取任务，或者收集齐了直接提交不用管提示（注意此项赏金任务需要达到最低等级要求方可领取）</font>"."<br>";
+echo "<font color=red>提示：每日0点自动更新剩余次数。赏金任务需要达到最低等级方可领取。</font>"."<br>";
 
 
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','8_5'));
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','16'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[16]) ? $personalDailyCounts[16] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -7952,9 +7941,7 @@ include("./ini/zxrw_ini.php");
 
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','9_5'));
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','17'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[17]) ? $personalDailyCounts[17] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -7966,9 +7953,7 @@ include("./ini/zxrw_ini.php");
 
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','10_5'));
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','18'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[18]) ? $personalDailyCounts[18] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -7981,9 +7966,7 @@ include("./ini/zxrw_ini.php");
 
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','11_5'));
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','19'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[19]) ? $personalDailyCounts[19] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -7996,9 +7979,7 @@ include("./ini/zxrw_ini.php");
 
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','12_5'));
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','20'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[20]) ? $personalDailyCounts[20] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -8012,9 +7993,7 @@ include("./ini/zxrw_ini.php");
 
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','13_5'));
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','21'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[21]) ? $personalDailyCounts[21] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -8026,9 +8005,7 @@ include("./ini/zxrw_ini.php");
 
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','14_5'));
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','22'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[22]) ? $personalDailyCounts[22] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -8053,6 +8030,9 @@ include("./ini/zxrw_ini.php");
 
 
 $npcname="宝象国国师";
+require_once __DIR__ . '/../rcrw/daily_activity.php';
+include __DIR__ . '/../sql/mysql.php';
+$personalDailyCounts = xiyou_daily_today_counts($conn, $wjid);
 echo "<font color=red>$npcname</font>"."<br>";
 
 $npctake="亲爱的玩家每天在我这可以进行每日任务哦！";
@@ -8062,14 +8042,12 @@ $npctake="亲爱的玩家每天在我这可以进行每日任务哦！";
 
 $npctake="亲爱的玩家每天在我这可以进行每日任务哦！";
 echo "<font color=black>$npctake</font>"."<br>";
-echo "<font color=red>提示：如果是新的一天显示为0次请直接接取任务，不用管提示（注意此项材料任务需要达到最低等级要求方可领取）</font>"."<br>";
+echo "<font color=red>提示：每日0点自动更新剩余次数。材料任务需要达到最低等级方可领取。</font>"."<br>";
 
 
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','15_5'));
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','23'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[23]) ? $personalDailyCounts[23] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -8081,9 +8059,7 @@ include("./ini/zxrw_ini.php");
 
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','16_5'));
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','24'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[24]) ? $personalDailyCounts[24] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -8095,9 +8071,7 @@ include("./ini/zxrw_ini.php");
 
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','17_5'));
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','25'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[25]) ? $personalDailyCounts[25] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -8110,9 +8084,7 @@ include("./ini/zxrw_ini.php");
 
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','18_5'));
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','26'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[26]) ? $personalDailyCounts[26] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -8125,9 +8097,7 @@ include("./ini/zxrw_ini.php");
 
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','19_5'));
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','27'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[27]) ? $personalDailyCounts[27] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -8141,9 +8111,7 @@ include("./ini/zxrw_ini.php");
 
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','20_5'));
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','28'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[28]) ? $personalDailyCounts[28] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -8155,9 +8123,7 @@ include("./ini/zxrw_ini.php");
 
 include("./ini/zxrw_ini.php");
 $rcrwbl=($iniFile->getItem('任务变量','21_5'));
-include("./ini/hd_ini.php");
-$hdcs=($iniFile->getItem('活动次数','29'));
-$hdcs=10-$hdcs;
+$hdcs = max(0, 10 - (isset($personalDailyCounts[29]) ? $personalDailyCounts[29] : 0));
 include("./rcrw/rwts.php");
 //cmd及超链接值
 $cmid=$cmid+1;
