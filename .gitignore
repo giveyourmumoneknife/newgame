@@ -1,0 +1,21 @@
+.idea
+.idea/*
+*/.DS_Store
+.DS_Store
+
+# Runtime player saves and login caches
+/ache/*
+!/ache/gm/
+/ache/gm/*
+!/ache/gm/.gitkeep
+/fqxy/ache/*
+!/fqxy/ache/gm/
+/fqxy/ache/gm/*
+!/fqxy/ache/gm/.gitkeep
+/acher/**/*.ini
+/acher/**/*.txt
+/fqxy/acher/**/*.ini
+/fqxy/acher/**/*.txt
+
+*.log
+.env
