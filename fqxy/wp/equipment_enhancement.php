@@ -24,6 +24,25 @@ function xiyou_equipped_change($playerId, array $before, array $after)
 
 function xiyou_equipment_enhancement_recipe($connection, $playerId, array $equipment, $mode)
 {
+    if ($mode === 'hole') {
+        $opened = 0;
+        $slot = 0;
+        for ($index = 1; $index <= 5; $index++) {
+            if ((int) $equipment['zbk' . $index] > 0) {
+                $opened++;
+            } elseif ($slot === 0 && (int) $equipment['zbxq' . $index] === 0) {
+                $slot = $index;
+            }
+        }
+        if (!$slot || $opened >= 5) {
+            return null;
+        }
+        $ks = $opened + 1;
+        include __DIR__ . '/../zbdz/dkcl.php';
+        $recipe = array('silver' => (string) $xyylid, 'chance' => $cgl, 'slot' => $slot, 'holeNumber' => $ks,
+            'materials' => array(array('id' => $xyclid, 'category' => 2, 'quantity' => $xyclsl)));
+        return xiyou_equipment_luck($connection, $playerId, $recipe);
+    }
     $xj = (int) $equipment['zbxj'];
     if ($xj < 0 || $xj >= 72) {
         return null;
@@ -73,7 +92,7 @@ function xiyou_equipment_enhancement_snapshot($connection, $playerId, $key, $mod
     }
     $recipe = xiyou_equipment_enhancement_recipe($connection, $playerId, $equipment, $mode);
     if (!$recipe) {
-        return array('error' => '该装备已达到最高星级。');
+        return array('error' => $mode === 'hole' ? '该装备没有可打孔的位置。' : '该装备已达到最高星级。');
     }
     $snapshot = xiyou_craft_payment_snapshot($connection, $playerId, $recipe);
     $snapshot['equipment'] = $equipment;
@@ -106,8 +125,16 @@ function xiyou_equipment_enhancement_apply($connection, $playerId, $key, $mode, 
         $recipe = $snapshot['recipe'];
         $success = mt_rand(1, 100) <= $recipe['chance'];
         $after = $equipment;
-        $after['zbxj'] = $success ? (int) $equipment['zbxj'] + 1 : max(0, (int) $equipment['zbxj'] - 1);
-        $snapshot['changes'][] = xiyou_equipped_change($playerId, $equipment, $after);
+        if ($mode === 'hole') {
+            if ($success) {
+                $after['zbk' . $recipe['slot']] = 1;
+            }
+        } else {
+            $after['zbxj'] = $success ? (int) $equipment['zbxj'] + 1 : max(0, (int) $equipment['zbxj'] - 1);
+        }
+        if ($after !== $equipment) {
+            $snapshot['changes'][] = xiyou_equipped_change($playerId, $equipment, $after);
+        }
         xiyou_craft_commit($connection, $playerId, $snapshot, $recipe['silver'], array('cl.ini', 'sc.ini', 'yl.ini', 'bbrl.ini', 'zbb.ini', 'ztt.ini'));
         return array('success' => $success, 'equipment' => $after);
     } finally {

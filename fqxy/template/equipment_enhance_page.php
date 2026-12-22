@@ -3,7 +3,7 @@ require_once __DIR__ . '/../wp/equipment_enhancement.php';
 include __DIR__ . '/../sql/mysql.php';
 
 $equipmentKey = is_string($npcc) ? $npcc : '';
-$actionName = '升星';
+$actionName = $enhanceMode === 'hole' ? '打孔' : '升星';
 if (isset($_POST['enhance_confirm'])) {
     $signature = isset($_POST['enhance_signature']) && is_string($_POST['enhance_signature']) ? $_POST['enhance_signature'] : '';
     if ($_POST['enhance_confirm'] !== '1' || !preg_match('/^[a-f0-9]{64}$/D', $signature)) {
@@ -17,6 +17,8 @@ if (isset($_POST['enhance_confirm'])) {
                 $result = xiyou_equipment_enhancement_apply($conn, $wjid, $equipmentKey, $enhanceMode, $signature);
                 if (isset($result['error'])) {
                     echo $result['error'] . '<br>';
+                } elseif ($enhanceMode === 'hole') {
+                    echo $result['success'] ? '打孔成功！<br>' : '打孔失败。<br>';
                 } else {
                     echo $result['success'] ? '升星成功！<br>' : '升星失败，装备下降一星。<br>';
                     echo '当前星级：' . $result['equipment']['zbxj'] . '<br>';
@@ -39,11 +41,18 @@ try {
         $info = xiyou_equipment_craft_info($equipment['zbid']);
         $recipe = $snapshot['recipe'];
         echo '装备：' . $info['name'] . '<br>';
-        echo '当前星级：' . $equipment['zbxj'] . '，目标星级：' . ((int) $equipment['zbxj'] + 1) . '<br>';
+        if ($enhanceMode === 'hole') {
+            echo '本次打第' . $recipe['holeNumber'] . '个孔。<br>';
+        } else {
+            echo '当前星级：' . $equipment['zbxj'] . '，目标星级：' . ((int) $equipment['zbxj'] + 1) . '<br>';
+        }
         echo '消耗：' . xiyou_equipment_craft_description($recipe) . '<br>';
         echo '成功率：' . $recipe['chance'] . '%<br>';
         if ($enhanceMode !== 'symbol') {
-            echo '基础成功率低于100%时，优先自动使用小幸运草（+5%），其次大幸运草（+10%）。升星失败时下降一星。<br>';
+            echo '基础成功率低于100%时，优先自动使用小幸运草（+5%），其次大幸运草（+10%）。<br>';
+            if ($enhanceMode === 'star') {
+                echo '升星失败时下降一星。<br>';
+            }
         }
         if ($snapshot['missing']) {
             echo '缺少：' . implode('、', $snapshot['missing']) . '<br>';
