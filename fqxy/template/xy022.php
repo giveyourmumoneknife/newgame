@@ -1,60 +1,46 @@
 <?php
-echo "<font color=black>聊天频道</font></a>";
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=22;
-$npc[]=0;
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新信息</font></a>"."<br>";
+require_once __DIR__ . '/../msg/channel_chat.php';
+include __DIR__ . '/../sql/mysql.php';
 
+$chatTitle = '组队聊天';
+$chatPage = 22;
+$chatScope = '';
+$chatMessages = array();
+$chatNotice = '';
+$chatCanSend = false;
 
+try {
+    $scope = xiyou_team_chat_scope($wjid);
+    if ($scope === null) {
+        $chatNotice = '你当前没有可以聊天的队伍。';
+    } else {
+        $chatScope = $scope;
+        xiyou_chat_storage($conn);
+        $chatMute = xiyou_chat_mute($conn, $wjid);
+        $chatCanSend = $chatMute === '';
+        if (isset($_POST['submit'])) {
+            $message = xiyou_chat_message(isset($_POST['wjtoke']) ? $_POST['wjtoke'] : null);
+            $submittedScope = isset($_POST['chat_scope']) ? $_POST['chat_scope'] : null;
+            if (!$chatCanSend) {
+                $chatNotice = $chatMute;
+            } elseif ($submittedScope !== $chatScope) {
+                $chatNotice = '队伍已变化，请重新输入。';
+            } elseif ($message === null) {
+                $chatNotice = '请输入1至100个有效字符。';
+            } elseif (xiyou_team_chat_send($conn, $wjid, $scope, $message)) {
+                $chatNotice = '发送成功。';
+            } else {
+                $chatNotice = '发送失败，请刷新页面。';
+            }
+        } elseif (!$chatCanSend) {
+            $chatNotice = $chatMute;
+        }
+        $chatMessages = xiyou_team_chat_history($conn, $scope);
+    }
+} catch (Exception $error) {
+    error_log($error->getMessage());
+    $chatNotice = '组队聊天暂时无法使用，请稍后刷新。';
+    $chatCanSend = false;
+}
 
-
-echo "<font color=black>组队聊天正在建设中......</font></a>"."<br>";
-echo "<font color=black>-----------</font></a>"."<br>";
-
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=21;
-$npc[]=0;
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>公共</font></a>";
-
-echo "<font color=black>|</font></a>";
-echo "<font color=black>组队</font></a>";
-echo "<font color=black>|</font></a>";
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=23;
-$npc[]=0;
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>国家</font></a>";
-
-echo "<font color=black>|</font></a>";
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=24;
-$npc[]=0;
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>私聊</font></a>"."<br>";
-
-
-
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=2;
-$npc[]=0;
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>返回游戏</font></a>"."<br>";
-
-
-
-
-echo "<font color=black>----------------------</font></a>"."<br>";
-//cmd及超链接值
-include("fhgame.php");
-
-
-
-
-?>
+include __DIR__ . '/channel_chat.php';

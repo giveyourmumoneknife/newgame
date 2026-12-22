@@ -1,4 +1,43 @@
 <?php
+require_once __DIR__ . '/../msg/channel_chat.php';
+
+// Invitations are revalidated at acceptance while the team membership lock is held.
+$joiningId = (int) $wjid;
+$invitingId = (int) $npcc;
+$inviteFile = 'ache/' . $joiningId . '/bl.ini';
+$invite = is_file($inviteFile) ? new iniFile($inviteFile) : null;
+$inviteSlot = $invite ? $invite->getItem('玩家排序1', $invitingId) : null;
+$validInvite = $inviteSlot !== null && (int) $invite->getItem('玩家id', $inviteSlot) === $invitingId
+    && (int) $invite->getItem('玩家组队', $inviteSlot) === 2;
+$joiningTeam = xiyou_team_cache($joiningId);
+$invitingTeam = xiyou_team_cache($invitingId);
+$joiningLeader = $joiningTeam ? (int) $joiningTeam->getItem('队伍id', '已加队伍id') : 0;
+$invitingLeader = $invitingTeam ? (int) $invitingTeam->getItem('队伍id', '已加队伍id') : 0;
+$invitingRoster = $invitingTeam ? array_filter($invitingTeam->getCategory('玩家id'), 'xiyou_valid_player_id') : array();
+$inviteError = '';
+if (!$validInvite || !xiyou_valid_player_id($invitingId) || $invitingId === $joiningId) {
+    $inviteError = '这条组队邀请已失效。';
+} elseif ($joiningLeader > 10000000) {
+    $inviteError = '你已经有队伍了。';
+} elseif ($invitingLeader > 10000000 && $invitingLeader !== $invitingId) {
+    $inviteError = '邀请者已加入其他队伍。';
+} elseif (count($invitingRoster) >= 4) {
+    $inviteError = '对方的队伍已满。';
+}
+if ($inviteError !== '') {
+    if ($validInvite) {
+        unset($invite->iniFileHandle['玩家排序'][$invitingId . '_' . $inviteSlot]);
+        unset($invite->iniFileHandle['玩家排序1'][$invitingId]);
+        foreach (array('玩家id', '玩家名字', '玩家vip', '玩家组队') as $section) {
+            unset($invite->iniFileHandle[$section][$inviteSlot]);
+        }
+        $invite->save();
+    }
+    echo '<font color="red">' . $inviteError . '</font><br>';
+    include __DIR__ . '/xy002.php';
+    return;
+}
+
 
 
 //阻塞代码防止出现脏数据//自己的id锁
@@ -37,6 +76,7 @@ $iniFile->delItem('玩家id', $ltpx);
 $iniFile->delItem('玩家vip', $ltpx);
 # 删除一个子项
 $iniFile->delItem('玩家名字', $ltpx);
+$iniFile->delItem('玩家组队', $ltpx);
 
 
 

@@ -101,3 +101,58 @@ function xiyou_country_chat_reset($connection, $countryId)
     xiyou_chat_storage($connection);
     xiyou_chat_query($connection, "DELETE FROM all_channel_chat WHERE channel='country' AND scope_id='$countryId'");
 }
+
+function xiyou_team_cache($playerId)
+{
+    if (!xiyou_valid_player_id($playerId)) {
+        return null;
+    }
+    $file = __DIR__ . '/../ache/' . (int) $playerId . '/dw.ini';
+    return is_file($file) ? new iniFile($file) : null;
+}
+
+function xiyou_team_chat_scope($playerId)
+{
+    $playerId = (int) $playerId;
+    $member = xiyou_team_cache($playerId);
+    if (!$member) {
+        return null;
+    }
+    $leaderId = (int) $member->getItem('队伍id', '已加队伍id');
+    $leader = $leaderId === $playerId ? $member : xiyou_team_cache($leaderId);
+    if (!$leader || (int) $leader->getItem('队伍id', '已加队伍id') !== $leaderId) {
+        return null;
+    }
+    $roster = array_map('intval', $leader->getCategory('玩家id'));
+    if (!in_array($leaderId, $roster, true) || !in_array($playerId, $roster, true)) {
+        return null;
+    }
+    $scope = $leader->getItem('队伍id', '聊天凭据');
+    if (!is_string($scope) || !preg_match('/^[a-f0-9]{64}$/D', $scope)) {
+        $scope = xiyou_random_token();
+        $leader->updItem('队伍id', array('聊天凭据' => $scope));
+    }
+    return $scope;
+}
+
+function xiyou_team_chat_send($connection, $playerId, $scope, $message)
+{
+    $playerId = (int) $playerId;
+    $scope = mysql_real_escape_string($scope, $connection);
+    $message = mysql_real_escape_string($message, $connection);
+    xiyou_chat_query($connection, "INSERT INTO all_channel_chat (channel,scope_id,sender_id,sender_name,message,sent_at)
+        SELECT 'team','$scope',wjid,username,'$message',NOW() FROM all_zt WHERE wjid=$playerId");
+    return mysql_affected_rows($connection) === 1;
+}
+
+function xiyou_team_chat_history($connection, $scope)
+{
+    $scope = mysql_real_escape_string($scope, $connection);
+    $result = xiyou_chat_query($connection, "SELECT sender_id,sender_name,message,sent_at FROM all_channel_chat
+        WHERE channel='team' AND scope_id='$scope' ORDER BY id DESC LIMIT 50");
+    $messages = array();
+    while ($row = mysql_fetch_assoc($result)) {
+        $messages[] = $row;
+    }
+    return $messages;
+}

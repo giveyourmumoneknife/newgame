@@ -42,6 +42,16 @@ $commandMap = $requestIni->getCategory('超链接值');
 if ((int) $requestCommand !== 1 && !array_key_exists((int) $requestCommand, $commandMap)) {
     exit('当前页面已失效，请<a href="/fqxy/xy.php?uid=' . $requestPlayerId . '&amp;cmd=1&amp;sid=' . rawurlencode($requestSid) . '">返回游戏</a>。');
 }
+// Team membership and chat are shared between several players' requests.
+$requestPage = isset($commandMap[(int) $requestCommand]) ? (int) $commandMap[(int) $requestCommand] : 1;
+if (in_array($requestPage, array(22, 98, 109, 110, 111, 112, 113), true)) {
+    $teamLock = xiyou_lock(__DIR__ . '/acher/lock/team_membership_lock.txt');
+    if (!$teamLock) {
+        http_response_code(503);
+        exit('队伍正在处理请求，请稍后刷新。');
+    }
+    register_shutdown_function('xiyou_unlock', $teamLock);
+}
 chdir(__DIR__);
 ?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"

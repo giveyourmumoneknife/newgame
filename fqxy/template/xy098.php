@@ -1,4 +1,13 @@
 <?php
+require_once __DIR__ . '/../msg/channel_chat.php';
+$ownTeam = xiyou_team_cache($wjid);
+$ownLeader = $ownTeam ? (int) $ownTeam->getItem('队伍id', '已加队伍id') : 0;
+if ($ownLeader > 10000000 && $ownLeader !== (int) $wjid) {
+    echo '<font color="red">只有队长可以邀请队员。</font><br>';
+    include __DIR__ . '/xy093.php';
+    return;
+}
+
 
 
 $wjid1=$wjid;
