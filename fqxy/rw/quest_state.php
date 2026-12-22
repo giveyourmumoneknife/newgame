@@ -15,6 +15,23 @@ function xiyou_quest_row($connection, $playerId, $taskId, $category)
     return mysql_fetch_assoc($result);
 }
 
+function xiyou_quest_entries($connection, $playerId)
+{
+    $table = 'yxrw' . (int) $playerId;
+    $result = mysql_query("SELECT rwid,rwbl,rwmz,ysg,yisg,rwfl FROM $table ORDER BY id", $connection);
+    if (!$result) {
+        throw new RuntimeException(mysql_error($connection));
+    }
+    $entries = array();
+    while ($row = mysql_fetch_assoc($result)) {
+        $key = (int) $row['rwid'] . '_' . (int) $row['rwfl'];
+        if (!isset($entries[$key])) {
+            $entries[$key] = $row;
+        }
+    }
+    return $entries;
+}
+
 function xiyou_quest_cache_record($cache, array $row)
 {
     $key = (int) $row['rwid'] . '_' . (int) $row['rwfl'];
