@@ -31,7 +31,7 @@ include("./rw/ksrw.php");
 
 } elseif ($rcrwbl==2) {
 echo "<font color=black>最近新手村的沙滩上有来了一大批具有攻击性的怪物来了这可如何是好啊！</font>"."<br>";
-echo "<font color=black>需要除掉20只螃蟹，快去吧！</font>"."<br>";
+echo "<font color=black>需要除掉10只螃蟹，快去吧！</font>"."<br>";
 
 //快速任务
 $ydx=0;//移动坐标x

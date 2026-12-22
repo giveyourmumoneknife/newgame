@@ -22,7 +22,7 @@ echo "<font color=black>海贼或海贼头子（掉落：海贼头巾）</font>"
 //任务进程改变
 $rwjc1=2;//任务进程id
 $rwjc2=0;//任务已杀怪
-$rwjc3=10;//任务要杀怪
+$rwjc3=5;//任务要杀怪
 $rwjc4="女儿国国师的请求（1-20）";//任务名字
 include("./pz/ini_pzz025.php");
 //任务进程改变

@@ -20,7 +20,7 @@ echo "<font color=black>竹妖（掉落：竹子）</font>"."<br>";
 //任务进程改变
 $rwjc1=2;//任务进程id
 $rwjc2=0;//任务已杀怪
-$rwjc3=10;//任务要杀怪
+$rwjc3=20;//任务要杀怪
 $rwjc4="女儿国国师的请求（40-60）";//任务名字
 include("./pz/ini_pzz025.php");
 //任务进程改变
@@ -56,6 +56,8 @@ include("./pz/ini_pz03.php");
 //任务进程改变
 $ydx=14;//移动坐标x
 $ydy=11;//移动坐标y
+$rwjc1=4;//任务进程id
+$rwjc2=0;//任务已杀怪
 $rwjc3=20;//任务要杀怪
 $rwjc4="女儿国国师的请求（40-60）";//任务名字
 include("./pz/ini_pzz025.php");

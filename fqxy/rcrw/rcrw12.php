@@ -21,7 +21,7 @@ echo "<font color=black>豹妖（掉落：豹皮）</font>"."<br>";
 //任务进程改变
 $rwjc1=2;//任务进程id
 $rwjc2=0;//任务已杀怪
-$rwjc3=10;//任务要杀怪
+$rwjc3=20;//任务要杀怪
 $rwjc4="女儿国国师的请求（80-100）";//任务名字
 include("./pz/ini_pzz025.php");
 //任务进程改变

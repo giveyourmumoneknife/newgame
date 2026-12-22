@@ -55,6 +55,8 @@ include("./pz/ini_pz03.php");
 //任务进程改变
 $ydx=16;//移动坐标x
 $ydy=12;//移动坐标y
+$rwjc1=4;//任务进程id
+$rwjc2=0;//任务已杀怪
 $rwjc3=20;//任务要杀怪
 $rwjc4="女儿国国师的请求（20-40）";//任务名字
 include("./pz/ini_pzz025.php");
