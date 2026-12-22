@@ -27,7 +27,8 @@ $q5=50;
 
 
 //当前等级升级所需要的经验
-$lvl1=($lvl+1)*($lvl+1)*($lvl+1)*($lvl+2)+200;
+require_once __DIR__ . '/../wj/level_progress.php';
+$lvl1=xiyou_level_experience($lvl);
 
 
 

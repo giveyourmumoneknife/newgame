@@ -18,9 +18,10 @@ $jy1=($iniFile->getItem('玩家信息','经验'));
 $xljy1=($iniFile->getItem('玩家信息','修炼经验'));
 
 //当前等级升级所需要的经验
-$lvl1=($lvl+1)*($lvl+1)*($lvl+1)*($lvl+2)+200;
+require_once __DIR__ . '/../wj/level_progress.php';
+$lvl1=xiyou_level_experience($lvl);
 //当前等级升级所需要的经验
-$lvl2=(($lvl+1)*($lvl+1)*($lvl+1)*($lvl+1)*($lvl+2)+100);
+$lvl2=xiyou_training_experience($lvl);
 $sypt=1;
 if($jykg ==0){
 	if($lvl>=$jfdj&&$jy1 >=$lvl1){
@@ -30,7 +31,7 @@ $wpsy=1;//使用失败
 	$sypt=2;		
 			}
 } elseif ($jykg==1) {
-	if($xljy1 ==$lvl2){
+	if($xljy1 >=$lvl2){
 $wpsy=1;//使用失败
 	echo "<font color=red>对不起！修炼经验已满（升级提升修炼经验储备）</font><br>";
 
@@ -178,9 +179,11 @@ include("./ini/wpp_ini.php");
 
 if ($day==1) {
 //////////////////////////////////////////////////经验增加/////////////////////////////////////////
+$wpsy=2;//使用成功
+$experienceItemAward = true;
 include("./pz/ini_pz05.php");//调用ini缓存位置
+unset($experienceItemAward);
 //////////////////////////////////////////////////经验增加/////////////////////////////////////////
-$wpsy=2;//使用成功	
 
 } else{
 $wpsy=1;//使用失败

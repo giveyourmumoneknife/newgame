@@ -1,133 +1,70 @@
 <?php
+require_once __DIR__ . '/../wj/level_progress.php';
+include __DIR__ . '/../ini/zt_ini.php';
 
+$experienceAward = max(0, (int) $jy);
+$lvl = (int) $iniFile->getItem('玩家信息', '等级');
+$jykg = (int) $iniFile->getItem('玩家信息', '修炼经验开关');
 
-//调用zt.ini是否存在
-include("./ini/zt_ini.php");
-if($jykg ==0){
-$jy2=$jy+$jy1;	
-if($lvl>=$jfdj&&$jy2 >=$lvl1){
-echo "<font color=red>当前等级已达到目前未解封等级".$jfdj."级（无法获得经验）</font><br>";	
-$iniFile->updItem('玩家信息', ['经验' => $lvl1]);
-} else{
-	
-	if($jy2 >=$lvl1){
-$jy3=$jy2-$lvl1;
-$q2="all_zt";	
-$lvl=$lvl+1;
-//升级加背包容量
-$bbrlb=($iniFile->getItem('玩家信息','背包容量'));
-
-
-$bbrlb=50+$bbrlb;
-
-
-
-
-include("./sql/mysql.php");//调用数据库连接 
-$strsql = "update $q2 set dj=$lvl,bbrl=$bbrlb where wjid=$wjid";//物品id号必改值
-$result = mysql_query($strsql);
-$iniFile->updItem('玩家信息', ['等级' => $lvl]);
-$iniFile->updItem('玩家信息', ['经验' => $jy3]);
-$iniFile->updItem('玩家信息', ['背包容量' => $bbrlb]);
-
-
-
-
-
-
-
-	//数字转汉字
-$yl=$jy;
-include("./pz/ylts.php");
-echo "<font color=black>获得：".$ylxx."经验</font><br>";	
-echo "<font color=red>恭喜你！升级了（目前等级：".$lvl."级）</font><br>";
-
-
-
-
-
-
-
-
-
-
-
-
-
-//升级更新属性
-//路径
-$inina="ztt.ini";
-$path='ache/'.$wjid;
-//判断ini文件是否存在	
-$ininame = $path."/".$inina;
-unlink($ininame); //删除文件  
-include("wj/ztt.php");
-include("./ini/zt_ini.php");
-$iniFile->updItem('玩家信息', ['红' => $wjxx1[血],'蓝' => $wjxx1[蓝]]);
-
-	} else{
-$iniFile->updItem('玩家信息', ['经验' => $jy2]);	
-	if($jyts !=""){
-echo "<font color=red>祝福：".$jyts."</font><br>";	
-	} else{
-	} 
-	
-	//数字转汉字
-$yl=$jy;
-include("./pz/ylts.php");
-echo "<font color=black>获得：".$ylxx."经验</font><br>";	
-		
-		
-		
-		
-		
+if ($jykg === 0) {
+    $jy1 = max(0, (int) $iniFile->getItem('玩家信息', '经验'));
+    $progress = xiyou_level_progress($lvl, $jy1, $experienceAward, $jfdj);
+    $lvl = $progress['level'];
+    $changes = array('经验' => $progress['experience']);
+    if ($progress['levelsGained'] > 0) {
+        $bbrlb = (int) $iniFile->getItem('玩家信息', '背包容量') + 50 * $progress['levelsGained'];
+        include __DIR__ . '/../sql/mysql.php';
+        $playerId = (int) $wjid;
+        if (!mysql_query("UPDATE all_zt SET dj=$lvl,bbrl=$bbrlb WHERE wjid=$playerId", $conn)) {
+            throw new RuntimeException('角色等级保存失败');
+        }
+        $changes['等级'] = $lvl;
+        $changes['背包容量'] = $bbrlb;
+    }
+    $iniFile->updItem('玩家信息', $changes);
+    if ($progress['applied'] > 0) {
+        if (!empty($jyts)) {
+            echo '<font color="red">祝福：' . $jyts . '</font><br>';
+        }
+        $yl = $progress['applied'];
+        include __DIR__ . '/ylts.php';
+        echo '<font color="black">获得：' . $ylxx . '经验</font><br>';
+    }
+    if ($progress['levelsGained'] > 0) {
+        echo '<font color="red">恭喜你！升级了（目前等级：' . $lvl . '级）</font><br>';
+        $attributes = 'ache/' . (int) $wjid . '/ztt.ini';
+        if (is_file($attributes)) {
+            unlink($attributes);
+        }
+        include __DIR__ . '/../wj/ztt.php';
+        include __DIR__ . '/../ini/zt_ini.php';
+        $iniFile->updItem('玩家信息', array('红' => $wjxx1['血'], '蓝' => $wjxx1['蓝']));
+    }
+    if ($progress['atCap']) {
+        echo '<font color="red">当前等级已达到目前未解封等级' . (int) $jfdj . '级，经验储备已满。</font><br>';
+        if (!empty($experienceItemAward) && $progress['applied'] === 0 && $progress['levelsGained'] === 0) {
+            $wpsy = 1;
+        }
+    }
+} elseif ($jykg === 1) {
+    $trainingCap = xiyou_training_experience($lvl);
+    $training = max(0, (int) $iniFile->getItem('玩家信息', '修炼经验'));
+    $newTraining = min($trainingCap, $training + $experienceAward);
+    $appliedTraining = max(0, $newTraining - $training);
+    $iniFile->updItem('玩家信息', array('修炼经验' => $newTraining));
+    if ($appliedTraining > 0) {
+        if (!empty($jyts)) {
+            echo '<font color="red">祝福：' . $jyts . '</font><br>';
+        }
+        $yl = $appliedTraining;
+        include __DIR__ . '/ylts.php';
+        echo '<font color="black">获得：' . $ylxx . '修炼经验</font><br>';
+    } elseif (!empty($experienceItemAward) && $newTraining >= $trainingCap) {
+        $wpsy = 1;
+    }
+    if ($newTraining >= $trainingCap) {
+        echo '<font color="red">修炼经验已满，请升级提升经验储备。</font><br>';
+    }
 }
-}
-
-
-
-} elseif ($jykg==1) {
-	
-	$jy2=$jy+$xljy1;	
-	
-	if($jy2 >=$lvl2){
-		
-		
-	if($xljy1 ==$lvl2){
-
-$wpsy=1;//使用失败
-	
-	} else{
-		$iniFile->updItem('玩家信息', ['修炼经验' => $lvl2]);	
-} 
-		
-	echo "<font color=red>对不起！修炼经验已满（升级提升修炼经验储备）</font><br>";
-
-		} else{
-$iniFile->updItem('玩家信息', ['修炼经验' => $jy2]);	
-
-	if($jyts !=""){
-echo "<font color=red>祝福：".$jyts."</font><br>";	
-	} else{
-	} 
-
-	//数字转汉字
-$yl=$jy;
-include("./pz/ylts.php");
-echo "<font color=black>获得：".$ylxx."修炼经验</font><br>";		
-		
-		
-		
-		
-}
-	
-
-
-} else{
-
-
-}
-
-
-
-?>
+// Pet experience is awarded from the same original reward, rather than the character's remainder.
+$jy = $experienceAward;
