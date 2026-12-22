@@ -3,7 +3,9 @@ param(
     [int]$DatabasePort = 3307,
     [string]$Runtime = (Join-Path $env:LOCALAPPDATA 'XiyouDev'),
     [ValidateSet('Foreground', 'Start', 'Stop', 'Status')]
-    [string]$Action = 'Foreground'
+    [string]$Action = 'Foreground',
+    [switch]$Lan,
+    [string]$LanAddress = ''
 )
 
 $ErrorActionPreference = 'Stop'
@@ -34,27 +36,64 @@ $databaseService = @{
 }
 
 function Get-XiyouListener($Service) {
-    $processIds = @(Get-NetTCPConnection -LocalPort $Service.Port -State Listen -ErrorAction SilentlyContinue |
-        Select-Object -ExpandProperty OwningProcess -Unique)
+    $connections = @(Get-NetTCPConnection -LocalPort $Service.Port -State Listen -ErrorAction SilentlyContinue)
+    $processIds = @($connections | Select-Object -ExpandProperty OwningProcess -Unique)
 
     if ($processIds.Count -eq 0) {
-        return [pscustomobject]@{ State = 'Stopped'; ProcessId = $null }
+        return [pscustomobject]@{ State = 'Stopped'; ProcessId = $null; Addresses = @() }
     }
     if ($processIds.Count -eq 1) {
         $process = Get-CimInstance Win32_Process -Filter ("ProcessId=" + $processIds[0]) -ErrorAction SilentlyContinue
         if ($process -and $process.ExecutablePath -ieq $Service.Executable -and
             $process.CommandLine -match $Service.IdentityPattern) {
-            return [pscustomobject]@{ State = 'Running'; ProcessId = $processIds[0] }
+            return [pscustomobject]@{
+                State = 'Running'
+                ProcessId = $processIds[0]
+                Addresses = @($connections | Select-Object -ExpandProperty LocalAddress -Unique)
+            }
         }
     }
-    return [pscustomobject]@{ State = 'Port occupied by another process'; ProcessId = $null }
+    return [pscustomobject]@{ State = 'Port occupied by another process'; ProcessId = $null; Addresses = @() }
 }
 
 function Show-XiyouStatus {
     foreach ($service in @($webService, $databaseService)) {
         $listener = Get-XiyouListener $service
         Write-Host ("{0} ({1}): {2}" -f $service.Name, $service.Port, $listener.State)
+        if ($listener.State -eq 'Running') {
+            Write-Host ("  Listening: {0}" -f ($listener.Addresses -join ', '))
+        }
     }
+}
+
+function Get-XiyouLanAddress {
+    $addresses = @(Get-NetIPAddress -AddressFamily IPv4 -AddressState Preferred |
+        Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' } |
+        Select-Object -ExpandProperty IPAddress -Unique)
+    if ($LanAddress) {
+        if ($addresses -notcontains $LanAddress) {
+            throw "LAN address $LanAddress is not assigned to this computer."
+        }
+        return $LanAddress
+    }
+    $preferred = @(Get-NetIPConfiguration |
+        Where-Object { $_.IPv4DefaultGateway -and $_.IPv4Address } |
+        ForEach-Object { $_.IPv4Address.IPAddress } |
+        Where-Object { $addresses -contains $_ } |
+        Select-Object -Unique)
+    $candidates = if ($preferred.Count -gt 0) { $preferred } else { $addresses }
+    if (@($candidates).Count -eq 0) {
+        throw 'No active LAN IPv4 address was found.'
+    }
+    if (@($candidates).Count -eq 1) {
+        return @($candidates)[0]
+    }
+    Write-Host ("Local IPv4 addresses: {0}" -f ($addresses -join ', '))
+    $selected = Read-Host 'Enter the LAN IPv4 address to use'
+    if ($addresses -notcontains $selected) {
+        throw 'The selected IPv4 address is not assigned to this computer.'
+    }
+    return $selected
 }
 
 function Assert-XiyouPort($Service, $Listener) {
@@ -154,6 +193,12 @@ try {
         return
     }
 
+    $webAddress = '127.0.0.1'
+    if ($Lan -or $LanAddress -ne '') {
+        $webAddress = Get-XiyouLanAddress
+    }
+    $webEndpoint = "${webAddress}:$Port"
+
     foreach ($path in @($php, $phpConfig, $router, $mysqld, $mysqladmin, (Join-Path $data 'mysql'), (Join-Path $data 'xyy'), (Join-Path $data 'xxjyuser'))) {
         if (-not (Test-Path -LiteralPath $path)) {
             throw "Missing local runtime or database: $path"
@@ -165,7 +210,7 @@ try {
     Assert-XiyouPort $webService $web
     Assert-XiyouPort $databaseService $database
     if ($Action -eq 'Foreground' -and $web.State -eq 'Running') {
-        throw "Web is already running at http://127.0.0.1:$Port/"
+        throw "Web is already running on $($web.Addresses -join ', '):$Port."
     }
 
     $startedDatabase = $null
@@ -189,7 +234,7 @@ try {
             Wait-XiyouListener $databaseService $startedDatabase $databaseLog
         }
 
-        $env:XIYOU_HOST = "127.0.0.1:$Port"
+        $env:XIYOU_HOST = $webEndpoint
         $env:XIYOU_DB_HOST = "127.0.0.1:$DatabasePort"
         $env:XIYOU_DB_USER = 'root'
         $env:XIYOU_DB_PASSWORD = ''
@@ -201,8 +246,8 @@ try {
             $locked = $false
             Push-Location $project
             try {
-                Write-Host "Xiyou: http://127.0.0.1:$Port/ (Ctrl+C to stop the web server)"
-                & $php -c $phpConfig -S "127.0.0.1:$Port" -t $project $router
+                Write-Host "Xiyou: http://$webEndpoint/ (Ctrl+C to stop the web server)"
+                & $php -c $phpConfig -S $webEndpoint -t $project $router
                 if ($LASTEXITCODE -ne 0) {
                     throw 'Web server exited with an error.'
                 }
@@ -212,15 +257,25 @@ try {
             return
         }
 
+        if ($web.State -eq 'Running' -and $web.Addresses -notcontains $webAddress) {
+            Write-Host "Changing web listener to $webEndpoint..."
+            Stop-XiyouWeb
+            $web = Get-XiyouListener $webService
+            Assert-XiyouPort $webService $web
+        }
         if ($web.State -ne 'Running') {
-            $arguments = @('-c', ('"{0}"' -f $phpConfig), '-S', "127.0.0.1:$Port",
+            $arguments = @('-c', ('"{0}"' -f $phpConfig), '-S', $webEndpoint,
                 '-t', ('"{0}"' -f $project), ('"{0}"' -f $router))
             Write-Host 'Starting web...'
             $startedWeb = Start-Process -FilePath $php -ArgumentList $arguments -WorkingDirectory $project -WindowStyle Hidden -PassThru -RedirectStandardOutput (Join-Path $Runtime 'web-out.log') -RedirectStandardError $webErrorLog
             Wait-XiyouListener $webService $startedWeb $webErrorLog
         }
+        $web = Get-XiyouListener $webService
+        if ($web.State -ne 'Running' -or $web.Addresses -notcontains $webAddress) {
+            throw "Web is not listening on the requested address $webEndpoint."
+        }
         Show-XiyouStatus
-        Write-Host "Xiyou: http://127.0.0.1:$Port/"
+        Write-Host "Xiyou: http://$webEndpoint/"
     } catch {
         $startupError = $_
         if ($startedWeb -and -not $startedWeb.HasExited) {

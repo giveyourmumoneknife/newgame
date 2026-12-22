@@ -54,4 +54,4 @@ try {
     fwrite(STDERR, $error->getMessage() . "\n");
     exit(1);
 }
-echo "GM账号创建成功，登录地址：http://127.0.0.1:8080/admin/login.php\n";
+echo "GM账号创建成功。请在游戏访问地址后加 /admin/login.php 进入GM后台。\n";

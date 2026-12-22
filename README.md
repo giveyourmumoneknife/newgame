@@ -24,7 +24,13 @@
 
 本机独立运行环境位于 `%LOCALAPPDATA%\XiyouDev`，其中包含 PHP、MySQL 和已初始化的数据库目录。双击项目根目录的 `一键启停.bat`，选择 1 启动、2 停止、3 查看状态。启动和停止会同时管理本项目的 PHP 网页服务与本地 MySQL 实例。
 
-首次使用 GM 后台时，先启动服务，再选择 4 创建GM账号，按提示输入管理员账号及密码。创建成功后访问 [GM 登录页](http://127.0.0.1:8080/admin/login.php)，进入 GM 管理平台并选择公测一区西游管理。管理员账号独立存放于社区数据库的 `gmuser` 表。
+需要在同一局域网的手机或其他电脑访问时，选择 5 启动局域网游戏服务。脚本会识别本机 IPv4 地址并显示访问网址，所有站内跳转也会使用该地址。本机在此模式下使用同一个网址。若其他设备仍无法连接，在管理员 PowerShell 中执行以下命令，允许本地子网访问 PHP 的 8080 端口。
+
+```powershell
+New-NetFirewallRule -DisplayName "Xiyou LAN 8080" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 8080 -RemoteAddress LocalSubnet -Program "$env:LOCALAPPDATA\XiyouDev\php-5.6.40\php.exe" -Profile Private,Public
+```
+
+首次使用 GM 后台时，先启动服务，再选择 4 创建GM账号，按提示输入管理员账号及密码。创建成功后访问游戏地址下的 `/admin/login.php`（本机模式为 [GM 登录页](http://127.0.0.1:8080/admin/login.php)），进入 GM 管理平台并选择公测一区西游管理。管理员账号独立存放于社区数据库的 `gmuser` 表。
 
 需要在前台观察 PHP 输出时，也可以在项目根目录运行：
 
