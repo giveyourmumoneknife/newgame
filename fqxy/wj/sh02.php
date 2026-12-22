@@ -5,6 +5,13 @@
 
 //调用大数运算
 require_once __DIR__ . "/../wp/funk1.php";
+// Insufficient MP does not execute the attack or advance the combat round.
+if ($jnidd != 1 && $wjxx['蓝'] < $kcmp) {
+    $wjsh = 0;
+    $dxsh = 0;
+    $mppppd = 1;
+    return;
+}
 if ($jnidd==1) {
 //////////////////////////////////////////////////普攻///////////////////////////////////////////////////	
 $mppppd=2;	

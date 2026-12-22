@@ -58,48 +58,10 @@ $gg2=$gw4+$gw5+$gw6;
 //伤害公式
 
 
+require_once __DIR__ . '/../wp/character_skill_rules.php';
 include("./ini/jn_ini.php");
-$jnlvl=($iniFile->getItem('技能等级',$npcc));
-if($jnlvl ==1){
-$jnsh=1;
-$kcmp=10;
-} elseif($jnlvl ==2){
-$jnsh=1.1;
-$kcmp=15;
-} elseif($jnlvl ==3){
-$jnsh=1.2;
-$kcmp=20;
-} elseif($jnlvl ==4){
-$jnsh=1.4;
-$kcmp=25;
-} elseif($jnlvl ==5){
-$jnsh=1.5;
-$kcmp=30;
-} elseif($jnlvl ==6){	
-$jnsh=1.6;
-$kcmp=35;
-} elseif($jnlvl ==7){
-$jnsh=1.7;
-$kcmp=40;
-} elseif($jnlvl ==8){	
-$jnsh=1.8;
-$kcmp=45;
-} elseif($jnlvl ==9){	
-$jnsh=1.9;
-$kcmp=50;
-} elseif($jnlvl ==10){
-$jnsh=2;
-$kcmp=60;
-} elseif($jnlvl ==11){
-$jnsh=2.1;
-$kcmp=70;
-} else{
-$jnsh=1;
-}
-
-
-
-
-?>
-
-
+$combatSkillId = isset($jnidd) ? (int) $jnidd : 0;
+$jnlvl = $iniFile->getItem('技能等级', $combatSkillId);
+$characterSkillEffect = xiyou_character_skill_effect($combatSkillId, $jnlvl);
+$jnsh = $characterSkillEffect['damage'];
+$kcmp = $characterSkillEffect['mp'];

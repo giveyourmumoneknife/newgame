@@ -18,6 +18,9 @@ $jnms="将军府专用特殊技能";
 } elseif($jnidd ==5){
 $jnmz="举火烧天";
 $jnms="将军府专用特殊技能";
+} elseif($jnidd ==6){
+$jnmz="霸王枪";
+$jnms="对单个目标造成物理伤害";
 } elseif($jnidd ==7){
 $jnmz="风波未宁";
 $jnms="龙宫专用特殊技能";

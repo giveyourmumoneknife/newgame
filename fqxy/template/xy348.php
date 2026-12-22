@@ -52,7 +52,7 @@ include("./ini/npc_ini.php");
 $cwcz2=($iniFile->getItem('怪物编号','初始'));//宠物出战状态
 //获取宠物属性
 
-if($cwcz2==2){
+if($cwcz2==2 && $mppppd!=1){
 $cwidd=($iniFile->getItem('怪物1号属性','初始'));//宠物出战id
 include("./wj/cwsh01.php");//调用怪物和宠物基础数据
 include("./wj/cwsh02.php");//运算伤害数据
@@ -150,11 +150,11 @@ include("./pz/pz01.php");
 
 if($mppppd==1){
 include("./ini/npc_ini.php");
-$battleNpcId = (int) $iniFile->getItem('怪物编号', '1号');
-if ($battleNpcId >= 1328 && $battleNpcId <= 1332) {
-    include("template/xy010.php");
-} else {
+$battleReturnPage = (int) $iniFile->getItem('怪物2号属性', '初始');
+if ($battleReturnPage === 130) {
     include("template/xy130.php");
+} else {
+    include("template/xy010.php");
 }
 //不走xy.php直接调用xy文件需要加pz01配置
 include("./pz/pz01.php");	

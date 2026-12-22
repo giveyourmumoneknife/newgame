@@ -51,16 +51,8 @@ $jnndj=($iniFile->getCategory('技能等级'));
 $m=count($jnnmz,0)-1; 
 
 //将ini值存入数组方便使用
-foreach(array_keys($jnnmz) as $key){
-$keyjnnmz[]=$jnnmz[$key];
-}
-//将ini值存入数组方便使用
 foreach(array_keys($jnnid) as $key){
 $keyjnnid[]=$jnnid[$key];
-}
-//将ini值存入数组方便使用
-foreach(array_keys($jnndj) as $key){
-$keyjnndj[]=$jnndj[$key];
 }
 
 
@@ -72,8 +64,8 @@ for($d=0;$d<$m;$d++){
 $i=$i+1;
 
 $xxid=$keyjnnid[$i];
-$clname=$keyjnnmz[$i];
-$cldj=$keyjnndj[$i];
+$clname=$jnnmz[$xxid];
+$cldj=$jnndj[$xxid];
 //cmd及超链接值
 $cmid=$cmid+1;
 $cdid[]=$cmid;

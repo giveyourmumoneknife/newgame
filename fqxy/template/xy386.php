@@ -23,7 +23,7 @@ include("./wj/sh02.php");//运算伤害数据
 include("./ini/npc_ini.php");
 $cwcz2=($iniFile->getItem('怪物编号','初始'));//宠物出战状态
 //获取宠物属性
-if($cwcz2==2){
+if($cwcz2==2 && $mppppd!=1){
 $cwidd=($iniFile->getItem('怪物1号属性','初始'));//宠物出战id
 include("./wj/cwsh01.php");//调用怪物和宠物基础数据
 include("./wj/cwsh02.php");//运算伤害数据

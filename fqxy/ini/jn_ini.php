@@ -26,16 +26,16 @@ if (file_exists($file)) {
     $str = "select id,jnid,jndj from $q2";
     $result = mysql_query($str) or die('SQL语句有误');
     //把有值的数据存入一个数组
+    require_once __DIR__ . '/../wp/character_skill_rules.php';
     $m = 0;
     while (!!$row = mysql_fetch_array($result)) {
         $m = $m + 1;
         $iniFile->addCategory('序列', [$row[jnid] => $m]);
         $iniFile->addCategory('技能id', [$m => $row[jnid]]);
         $iniFile->addCategory('技能等级', [$row[jnid] => $row[jndj]]);
-        $jnidd = $row[jnid];
-        //调用技能信息
-        include("./wp/jnxx.php");
-        $iniFile->addCategory('技能名字', [$row[jnid] => $jnmz]);
+        // Load the catalog without overwriting the currently selected combat skill.
+        $skillInfo = xiyou_character_skill_info($row['jnid']);
+        $iniFile->addCategory('技能名字', [$row[jnid] => $skillInfo['name']]);
     }
 }
 
