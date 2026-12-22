@@ -35,7 +35,7 @@ function xiyou_equipment_craft_description(array $recipe)
     if ($recipe['silver'] !== '0') {
         $parts[] = $recipe['silver'] . '银两';
     }
-    if ($recipe['reputation']) {
+    if (!empty($recipe['reputation'])) {
         $parts[] = xiyou_equipment_craft_reputation_name($recipe['reputation']['id']) . 'x' . $recipe['reputation']['quantity'];
     }
     foreach ($recipe['materials'] as $material) {

@@ -10,6 +10,8 @@ $npccid=$arr[1];
 
 $ymzb=$npcc;
 
+include("./ini/zbb_ini.php");
+$npcc=$ymzb;
 
 
 //调用装备信息
@@ -55,8 +57,8 @@ $clname=$wp1;
 //宝石镶嵌属性
 $xqmg=0;
 $xqfy=0;
-$xgxl=0;
-$xggj=0;
+$xqxl=0;
+$xqgj=0;
 
 
 if($zbkk1>0){
