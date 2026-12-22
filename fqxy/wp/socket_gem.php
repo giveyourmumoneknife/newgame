@@ -64,7 +64,7 @@ function xiyou_gem_recipe_stock(array $rows)
     return $quantity;
 }
 
-function xiyou_gem_recipe_snapshot($connection, $playerId, array $recipe)
+function xiyou_craft_payment_snapshot($connection, $playerId, array $recipe)
 {
     $playerId = (int) $playerId;
     $wallets = xiyou_gem_recipe_rows($connection, 'all_yl', "wjid=$playerId", 'bbyl');
@@ -77,16 +77,7 @@ function xiyou_gem_recipe_snapshot($connection, $playerId, array $recipe)
     if (bccomp($silver, $recipe['silver'], 0) < 0) {
         $missing[] = '银两';
     }
-    if ($recipe['source']) {
-        $source = $recipe['source'];
-        $rows = xiyou_gem_recipe_rows($connection, 'qt' . $playerId, "wpid=$source", 'wpid,wpsl');
-        $stock = xiyou_gem_recipe_stock($rows);
-        if ($stock < 5) {
-            $missing[] = xiyou_socket_gem_name($source);
-        }
-        $changes[] = array('table' => 'qt' . $playerId, 'where' => "wpid=$source", 'before' => $rows,
-            'after' => $stock > 5 ? array(array('wpid' => $source, 'wpsl' => $stock - 5)) : array());
-    }
+    $invalidQuantity = false;
     foreach ($recipe['materials'] as $material) {
         $id = $material['id'];
         $category = $material['category'];
@@ -97,23 +88,41 @@ function xiyou_gem_recipe_snapshot($connection, $playerId, array $recipe)
             $missing[] = xiyou_gem_recipe_material_name($material);
         }
         $remaining = $stock - $material['quantity'];
+        if ($remaining > 2147483647) {
+            $invalidQuantity = true;
+        }
         $after = $rows && $remaining > 0 ? array(array('id' => (int) $rows[0]['id'], 'wpid' => $id, 'wpsl' => $remaining, 'wpfl' => $category)) : array();
         $changes[] = array('table' => 'wp' . $playerId, 'where' => $where, 'before' => $rows, 'after' => $after);
+    }
+    return array('silver' => $silver, 'changes' => $changes, 'missing' => $missing, 'invalidQuantity' => $invalidQuantity);
+}
+
+function xiyou_gem_recipe_snapshot($connection, $playerId, array $recipe)
+{
+    $playerId = (int) $playerId;
+    $snapshot = xiyou_craft_payment_snapshot($connection, $playerId, $recipe);
+    if ($recipe['source']) {
+        $source = $recipe['source'];
+        $rows = xiyou_gem_recipe_rows($connection, 'qt' . $playerId, "wpid=$source", 'wpid,wpsl');
+        $stock = xiyou_gem_recipe_stock($rows);
+        if ($stock < 5) {
+            $snapshot['missing'][] = xiyou_socket_gem_name($source);
+        }
+        if ($stock - 5 > 2147483647) {
+            $snapshot['invalidQuantity'] = true;
+        }
+        $snapshot['changes'][] = array('table' => 'qt' . $playerId, 'where' => "wpid=$source", 'before' => $rows,
+            'after' => $stock > 5 ? array(array('wpid' => $source, 'wpsl' => $stock - 5)) : array());
     }
     $target = $recipe['target'];
     $rows = xiyou_gem_recipe_rows($connection, 'qt' . $playerId, "wpid=$target", 'wpid,wpsl');
     $stock = xiyou_gem_recipe_stock($rows);
-    $changes[] = array('table' => 'qt' . $playerId, 'where' => "wpid=$target", 'before' => $rows,
+    $snapshot['changes'][] = array('table' => 'qt' . $playerId, 'where' => "wpid=$target", 'before' => $rows,
         'after' => array(array('wpid' => $target, 'wpsl' => $stock + 1)));
-    $invalidQuantity = false;
-    foreach ($changes as $change) {
-        foreach ($change['after'] as $row) {
-            if ($row['wpsl'] > 2147483647) {
-                $invalidQuantity = true;
-            }
-        }
+    if ($stock + 1 > 2147483647) {
+        $snapshot['invalidQuantity'] = true;
     }
-    return array('silver' => $silver, 'changes' => $changes, 'missing' => $missing, 'invalidQuantity' => $invalidQuantity);
+    return $snapshot;
 }
 
 function xiyou_gem_recipe_replace_rows($connection, array $change, $key)
@@ -125,6 +134,32 @@ function xiyou_gem_recipe_replace_rows($connection, array $change, $key)
         $columns = implode(',', array_keys($row));
         $values = implode(',', array_map('intval', array_values($row)));
         xiyou_gem_query($connection, "INSERT INTO $table ($columns) VALUES ($values)");
+    }
+}
+
+// Call with the relevant table locks held. Restore old rows if any write fails.
+function xiyou_craft_commit($connection, $playerId, array $snapshot, $silverCost, array $cacheFiles)
+{
+    $oldSilver = $snapshot['silver'];
+    $newSilver = bcsub($oldSilver, $silverCost, 0);
+    xiyou_gem_invalidate_inventory($playerId, $cacheFiles);
+    $changed = array();
+    try {
+        foreach ($snapshot['changes'] as $change) {
+            $changed[] = $change;
+            xiyou_gem_recipe_replace_rows($connection, $change, 'after');
+        }
+        if ($silverCost !== '0') {
+            xiyou_gem_query($connection, "UPDATE all_yl SET bbyl='$newSilver' WHERE wjid=$playerId");
+        }
+    } catch (Exception $error) {
+        foreach (array_reverse($changed) as $change) {
+            xiyou_gem_recipe_replace_rows($connection, $change, 'before');
+        }
+        if ($silverCost !== '0') {
+            xiyou_gem_query($connection, "UPDATE all_yl SET bbyl='$oldSilver' WHERE wjid=$playerId");
+        }
+        throw $error;
     }
 }
 
@@ -143,23 +178,7 @@ function xiyou_gem_recipe_apply($connection, $playerId, array $recipe)
             return '背包物品数量超出可保存范围。';
         }
         // All current recipes consume at least five items and produce one gem of weight one.
-        $oldSilver = $snapshot['silver'];
-        $newSilver = bcsub($oldSilver, $recipe['silver'], 0);
-        xiyou_gem_invalidate_inventory($playerId, array('cl.ini', 'qt.ini', 'sc.ini', 'yl.ini', 'bbrl.ini'));
-        $changed = array();
-        try {
-            foreach ($snapshot['changes'] as $change) {
-                $changed[] = $change;
-                xiyou_gem_recipe_replace_rows($connection, $change, 'after');
-            }
-            xiyou_gem_query($connection, "UPDATE all_yl SET bbyl='$newSilver' WHERE wjid=$playerId");
-        } catch (Exception $error) {
-            foreach (array_reverse($changed) as $change) {
-                xiyou_gem_recipe_replace_rows($connection, $change, 'before');
-            }
-            xiyou_gem_query($connection, "UPDATE all_yl SET bbyl='$oldSilver' WHERE wjid=$playerId");
-            throw $error;
-        }
+        xiyou_craft_commit($connection, $playerId, $snapshot, $recipe['silver'], array('cl.ini', 'qt.ini', 'sc.ini', 'yl.ini', 'bbrl.ini'));
     } finally {
         mysql_query('UNLOCK TABLES', $connection);
     }
