@@ -30,6 +30,23 @@ function xiyou_npc_exchange_recipes()
     $recipes[1002] = array('map' => 1, 'room' => 29, 'silver' => '0',
         'materials' => array(array('id' => 127, 'category' => 4, 'quantity' => 30)),
         'reward' => array('id' => 235, 'category' => 3, 'quantity' => 1));
+    // Rebirth items are available through gold or materials earned from monsters.
+    foreach (array(1003 => array(109, 1111), 1004 => array(108, 1112)) as $id => $entry) {
+        $recipes[$id] = array('map' => 22, 'room' => 6, 'silver' => '0',
+            'materials' => array(array('id' => $entry[0], 'category' => 2, 'quantity' => 10)),
+            'reward' => array('id' => $entry[1], 'category' => 2, 'quantity' => 1));
+    }
+    foreach (array(1005 => array(10, 1113), 1006 => array(20, 1114)) as $id => $entry) {
+        $recipes[$id] = array('map' => 22, 'room' => 6, 'silver' => '0',
+            'materials' => array(array('id' => 127, 'category' => 4, 'quantity' => $entry[0])),
+            'reward' => array('id' => $entry[1], 'category' => 4, 'quantity' => 1));
+    }
+    foreach (array(1007 => array(5, 1113), 1008 => array(10, 1114)) as $id => $entry) {
+        $recipes[$id] = array('map' => 22, 'room' => 6, 'silver' => '0',
+            'materials' => array(array('id' => 1111, 'category' => 2, 'quantity' => $entry[0]),
+                array('id' => 1112, 'category' => 2, 'quantity' => $entry[0])),
+            'reward' => array('id' => $entry[1], 'category' => 4, 'quantity' => 1));
+    }
     return $recipes;
 }
 

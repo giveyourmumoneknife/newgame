@@ -211,6 +211,21 @@ $djfy=ceil((($cw20+1)*($cw20+1)*2+$nfy)*$cw04*$cw03*$cw19+200);
 //魔攻
 $djmg=ceil((($cw20+1)*($cw20+2)*3+$nmg)*$cw04*$cw03*$cw19+300);
 
+require_once __DIR__ . '/../wp/pet_rebirth.php';
+try {
+    $petRebirth = xiyou_pet_rebirth_record($conn, $wjid, $cwidd);
+    if ($petRebirth) {
+        $petRebirthStage = $petRebirth['cwrebirth'];
+        $djhp += xiyou_pet_rebirth_growth($djhp, $petRebirthStage);
+        $djmp += xiyou_pet_rebirth_growth($djmp, $petRebirthStage);
+        $djgj += xiyou_pet_rebirth_growth($djgj, $petRebirthStage);
+        $djmg += xiyou_pet_rebirth_growth($djmg, $petRebirthStage);
+        $djfy += xiyou_pet_rebirth_growth($djfy, $petRebirthStage);
+    }
+} catch (Exception $error) {
+    error_log($error->getMessage());
+}
+
 
 
 //加成后的属性

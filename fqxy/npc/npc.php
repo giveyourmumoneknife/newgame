@@ -5192,36 +5192,18 @@ $npc[]=0;
 
 
   } elseif ($npcc==236) {
-$npcname="【勾魂】兑换【勾魂鬼玉】";
-$npctake="【勾魂】兑换【勾魂鬼玉】设计中";
-echo "<font color=red>$npcname</font>"."<br>";
-echo "<font color=black>$npctake</font>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=10;
-$npc[]=0;
-//echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>攻击$npcname</font></a>"."<br>";
-//
+$npcname="勾魂鬼玉兑换";
+echo "<font color=red>$npcname</font><br>";
+$exchangeChoices=array(1003);
+include __DIR__ . "/../template/npc_exchange_menu.php";
 
+} elseif ($npcc==237) {
+$npcname="引魄鬼玉兑换";
+echo "<font color=red>$npcname</font><br>";
+$exchangeChoices=array(1004);
+include __DIR__ . "/../template/npc_exchange_menu.php";
 
-
-  } elseif ($npcc==237) {
-$npcname="【引魄】兑换【引魄鬼玉】";
-$npctake="【引魄】兑换【引魄鬼玉】设计中";
-echo "<font color=red>$npcname</font>"."<br>";
-echo "<font color=black>$npctake</font>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=10;
-$npc[]=0;
-//echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>攻击$npcname</font></a>"."<br>";
-//
-
-
-
-  } elseif ($npcc==238) {
+} elseif ($npcc==238) {
 $npcname="阎罗王";
 $npctake="本王掌管着阴间的生杀大权，你若前世造了孽，本王必定把你打入一层、二层、三层......十八层地狱.....嗯，你阳寿未尽，还是速速离去吧！不要逼我哦！";
 echo "<font color=red>$npcname</font>"."<br>";
@@ -5249,45 +5231,28 @@ $npc[]=$npcc;echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=bl
 
 
   } elseif ($npcc==240) {
-$npcname="【轮转玄居】";
-$npctake="【轮转玄居】设计中";
-echo "<font color=red>$npcname</font>"."<br>";
-echo "<font color=black>$npctake</font>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
+$npcname="轮回司";
+echo "<font color=red>宠物转生</font><br>";
+echo '宠物达到159级可一转，达到199级可二转。每次转生提升基础成长20%。<br>';
+$cmid++;
 $cdid[]=$cmid;
-$clj[]=10;
+$clj[]=691;
 $npc[]=0;
-//echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>攻击$npcname</font></a>"."<br>";
-//
-  } elseif ($npcc==241) {
-$npcname="〖金豆〗兑换宠物2次转生道具";
-$npctake="〖金豆〗兑换宠物2次转生道具设计中";
-echo "<font color=red>$npcname</font>"."<br>";
-echo "<font color=black>$npctake</font>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=10;
-$npc[]=0;
-//echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>攻击$npcname</font></a>"."<br>";
-//
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>选择宠物转生</a><br>";
 
-  } elseif ($npcc==242) {
-$npcname="兑换宠物2次转生道具";
-$npctake="兑换宠物2次转生道具设计中";
-echo "<font color=red>$npcname</font>"."<br>";
-echo "<font color=black>$npctake</font>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=10;
-$npc[]=0;
-//echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>攻击$npcname</font></a>"."<br>";
-//
+} elseif ($npcc==241) {
+$npcname="金豆兑换宠物转生丹";
+echo "<font color=red>$npcname</font><br>";
+$exchangeChoices=array(1005,1006);
+include __DIR__ . "/../template/npc_exchange_menu.php";
 
+} elseif ($npcc==242) {
+$npcname="鬼玉兑换宠物转生丹";
+echo "<font color=red>$npcname</font><br>";
+$exchangeChoices=array(1007,1008);
+include __DIR__ . "/../template/npc_exchange_menu.php";
 
-  } elseif ($npcc==243) {
+} elseif ($npcc==243) {
 $npcname="轮转王";
 $npctake="你阳寿未尽，还是速速离去吧！不要逼我哦！";
 echo "<font color=red>$npcname</font>"."<br>";

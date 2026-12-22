@@ -45,6 +45,14 @@ $clj[] = 362;
 $npc[] = 0;
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>查看宠物列表</a><br>";
 
+} elseif($npcc ==1113||$npcc==1114){
+echo '请到地府轮回司选择需要转生的宠物。<br>';
+$cmid++;
+$cdid[]=$cmid;
+$clj[]=691;
+$npc[]=0;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>宠物转生</a><br>";
+
 } else{
 include("wpsyts.php");
 }

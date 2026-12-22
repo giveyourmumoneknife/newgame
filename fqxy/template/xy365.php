@@ -150,6 +150,16 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>&nbsp&nbsp
 
 
 echo  "<font color=black>等级：".$cw20x."&nbsp&nbsp级</font><br>";
+require_once __DIR__ . '/../wp/pet_rebirth.php';
+include("./sql/mysql.php");
+try {
+    $rebirthRecord = xiyou_pet_rebirth_record($conn, $wjid, $cwidd);
+    if ($rebirthRecord) {
+        echo '转生：' . $rebirthRecord['cwrebirth'] . '/2，基础成长+' . (20 * $rebirthRecord['cwrebirth']) . '%<br>';
+    }
+} catch (Exception $error) {
+    error_log($error->getMessage());
+}
 echo  "<font color=black>HP：".$cw05x."/".$cwxx1[血]."</font><br>";
 echo  "<font color=black>MP：".$cwxx1[蓝]."/".$cwxx1[蓝]."</font><br>";
 echo "<font color=black>攻击：".$cwxx1[攻击]."-".$cwxx1[max攻击]."</font><br/>";
@@ -182,7 +192,11 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>技能</fo
 
 */
 
-echo  "<font color=blue>技能（正在筹备中）</font><br>";
+$cmid++;
+$cdid[]=$cmid;
+$clj[]=691;
+$npc[]=$cwidd;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>转生</a><br>";
 echo "<br>";
 //cmd及超链接值
 $cmid=$cmid+1;

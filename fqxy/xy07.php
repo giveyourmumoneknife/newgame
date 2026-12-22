@@ -237,6 +237,9 @@ include("template/xy689.php");//NPC物品兑换
 } elseif($cmdd==690){
 include("template/xy690.php");//宠物装备部位精炼
 
+} elseif($cmdd==691){
+include("template/xy691.php");//宠物转生
+
 } else{
 } 
 

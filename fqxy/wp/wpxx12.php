@@ -90,6 +90,18 @@ $wpdj=1;
 $wpzl=1;
 $wpbd=0;
 $wpfl=4;
+} elseif($npcc >=1111 && $npcc <=1114){
+require_once __DIR__ . '/pet_rebirth_catalog.php';
+$rebirthItems = xiyou_pet_rebirth_items();
+$rebirthItem = $rebirthItems[$npcc];
+$wpmz=$rebirthItem['name'];
+$wpms=$rebirthItem['description'];
+$wpjd=0;
+$wpjg=1000;
+$wpdj=1;
+$wpzl=1;
+$wpbd=0;
+$wpfl=$rebirthItem['category'];
 } else{
 
 

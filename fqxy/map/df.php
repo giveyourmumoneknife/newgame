@@ -296,19 +296,29 @@ $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=7;
 $npc[]=240;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>【轮转玄居】</font></a>"."<br>";
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>宠物转生</font></a>"."<br>";
+$cmid++;
+$cdid[]=$cmid;
+$clj[]=7;
+$npc[]=236;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>勾魂鬼玉兑换</a><br>";
+$cmid++;
+$cdid[]=$cmid;
+$clj[]=7;
+$npc[]=237;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>引魄鬼玉兑换</a><br>";
   //cmd及超链接值
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=7;
 $npc[]=241;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>〖金豆〗兑换宠物2次转生道具</font></a>"."<br>";
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>金豆兑换宠物转生丹</font></a>"."<br>";
 	//cmd及超链接值
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=7;
 $npc[]=242;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>兑换宠物2次转生道具</font></a>"."<br>";
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>鬼玉兑换宠物转生丹</font></a>"."<br>";
 //cmd及超链接值
 $cmid=$cmid+1;
 $cdid[]=$cmid;
