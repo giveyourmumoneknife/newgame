@@ -1334,34 +1334,23 @@ $npc[]=$npcc;echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=bl
 
   } elseif ($npcc==66) {
 $npcname="30金豆兑换〖共工护符〗";
-$npctake="确定兑换设计中";
-echo "<font color=red>$npcname</font>"."<br>";
-echo "<font color=black>$npctake</font>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
+echo "<font color=red>$npcname</font><br>";
+$cmid++;
 $cdid[]=$cmid;
-$clj[]=10;
-$npc[]=0;
-//echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>攻击$npcname</font></a>"."<br>";
-//
-	
-	  } elseif ($npcc==67) {
-$npcname="1金豆兑换〖英雄牌〗x5";
-$npctake="1金豆兑换〖英雄牌〗x5二次确定！设计中";
-echo "<font color=red>$npcname</font>"."<br>";
-echo "<font color=black>$npctake</font>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
+$clj[]=689;
+$npc[]=1002;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>前往兑换</a><br>";
+
+} elseif ($npcc==67) {
+$npcname="1金豆兑换【英雄牌】x10";
+echo "<font color=red>$npcname</font><br>";
+$cmid++;
 $cdid[]=$cmid;
-$clj[]=10;
-$npc[]=0;
-//echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>攻击$npcname</font></a>"."<br>";
-//
-	
-			  
-			  
-			  
-	  } elseif ($npcc==68) {
+$clj[]=689;
+$npc[]=2;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>前往兑换</a><br>";
+
+} elseif ($npcc==68) {
 $npcname="【许愿池】";
 $npctake="许愿池下诚心许愿，包你实现各种愿望";
 echo "<font color=red>$npcname</font>"."<br>";
@@ -6404,20 +6393,14 @@ $npc[]=0;
 
   } elseif ($npcc==307) {
 $npcname="1金豆兑换【东海神铁】";
-$npctake="1金豆兑换【东海神铁】设计中";
-echo "<font color=red>$npcname</font>"."<br>";
-echo "<font color=black>$npctake</font>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
+echo "<font color=red>$npcname</font><br>";
+$cmid++;
 $cdid[]=$cmid;
-$clj[]=10;
-$npc[]=0;
-//echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>攻击$npcname</font></a>"."<br>";
-//
+$clj[]=689;
+$npc[]=1001;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>前往兑换</a><br>";
 
-
-
-  } elseif ($npcc==308) {
+} elseif ($npcc==308) {
 $npcname="驿站驿官";
 //$npctake="你想要去哪里？";
 echo "<font color=red>$npcname</font>"."<br>";

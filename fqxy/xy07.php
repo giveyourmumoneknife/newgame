@@ -231,6 +231,8 @@ include("template/xy687.php");//宠物技能书购买
 } elseif($cmdd==688){
 include("template/xy688.php");//宠物技能书学习
 
+} elseif($cmdd==689){
+include("template/xy689.php");//NPC物品兑换
 
 } else{
 } 
