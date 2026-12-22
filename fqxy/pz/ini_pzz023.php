@@ -25,7 +25,9 @@ $cwidd=($iniFile->getItem('怪物1号属性','初始'));//宠物出战id
 if($cwcz2==2||$cwcz2==3){
 	
 include("./wj/cwjfdj.php");//解封等级
+$activePetKey=$cwidd;
 include("./ini/cw_ini.php");
+$cwidd=$activePetKey;
 $lvl=($iniFile->getItem('宠物等级',$cwidd));
 $jy1=($iniFile->getItem('宠物经验',$cwidd));
 //当前等级升级所需要的经验

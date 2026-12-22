@@ -12,7 +12,8 @@ $jy=($iniFile->getItem('宠物经验',$npcc));
 
 
 //当前等级升级所需要的经验
-$lvl1=($lvl+1)*($lvl+1)*($lvl+1)*($lvl+2)+200;
+require_once __DIR__ . '/../wj/level_progress.php';
+$lvl1=xiyou_level_experience($lvl);
 
 
 
@@ -28,7 +29,8 @@ $lvl2=$lvl1-$jy;
 }
 
 
-if($lvl ==200&&$lvl2==0){
+include("./wj/cwjfdj.php");
+if($lvl >= $jfdj){
 
 echo "<font color=red>恭喜你的宠物已达到了最高等级</font>"."<br>";
 
