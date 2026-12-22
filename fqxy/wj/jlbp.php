@@ -50,6 +50,9 @@ $maxidd=$maxid+1;
 
 $q2="all_bp";	
 mysql_query("set names utf8");
+// A recycled country ID must start with an empty chat history.
+require_once __DIR__ . '/../msg/channel_chat.php';
+xiyou_country_chat_reset($conn, $maxidd);
 $sql = "insert into $q2 (bpid,bpdj,bpmz,cbpmz,cwjid,xbpmz,xwjid,ccmz01,ccid01,ccmz02,ccid02,
 ccmz03,ccid03,ccmz04,ccid04,ccmz05,ccid05,ccmz06,ccid06,bprsmax,bpjymax,bpyl,bpsw)  values('$maxidd','1','$wjtake',
 '$wjmz','$wjid','$wjmz','$wjid','0','0','0','0','0','0','0','0','0','0','0','0','20','1000','0','0')";

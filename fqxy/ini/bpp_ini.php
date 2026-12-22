@@ -4,6 +4,9 @@
 //判断ini文件是否存在如不没有则从数据库提取并且写入ini
 $inina="bpp".$bpid.".ini";
 $path='acher/bp';
+if (!is_dir($path)) {
+    mkdir($path, 0777, true);
+}
 $file = $path."/".$inina;	
 if(file_exists($file)){
 
