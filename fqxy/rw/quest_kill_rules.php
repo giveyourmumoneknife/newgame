@@ -1,7 +1,7 @@
 <?php
 
 // Existing monster targets and task stages from the original quest scripts.
-return array(
+$rules = array(
     335 => array(
         array('task' => 1, 'category' => 1, 'stage' => 2, 'next' => 3,
               'message' => '螃蟹泛滥（%d/%d）', 'travel' => array(0, 0, 100)),
@@ -213,3 +213,12 @@ return array(
               'message' => '仙20转职任务〖关键〗（%d/%d）'),
     ),
 );
+
+$hiddenDefinitions = require __DIR__ . '/hidden_quest_catalog.php';
+foreach ($hiddenDefinitions as $hiddenTaskId => $hiddenDefinition) {
+    if (isset($hiddenDefinition['kill'])) {
+        $rules[$hiddenDefinition['kill']['npc']][] = array('task' => $hiddenTaskId, 'category' => 6, 'stage' => 2, 'next' => 3,
+            'message' => '【' . $hiddenDefinition['name'] . '】击杀进度（%d/%d）');
+    }
+}
+return $rules;

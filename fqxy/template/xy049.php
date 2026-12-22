@@ -5,7 +5,7 @@ include __DIR__ . '/../sql/mysql.php';
 $ckmb = 49;
 $detailPage = 44;
 $questKey = is_scalar($npcc) ? (string) $npcc : '';
-if (!preg_match('/^([0-9]+)_([1245])$/D', $questKey, $questParts)) {
+if (!preg_match('/^([0-9]+)_([12456])$/D', $questKey, $questParts)) {
     echo '无法找到这项任务。<br>';
 } else {
     try {
@@ -30,7 +30,7 @@ if (!preg_match('/^([0-9]+)_([1245])$/D', $questKey, $questParts)) {
                 $rw3 = max($rw3, (int) $iniFile->getItem('已杀怪', $questKey));
             }
             $details = array(1 => array('zxrwxx.php', 45), 2 => array('zzxrwxx.php', 46),
-                5 => array('rcrwxx.php', 47), 4 => array('hdrwxx.php', 48));
+                5 => array('rcrwxx.php', 47), 4 => array('hdrwxx.php', 48), 6 => array('hidden_quest.php', 692));
             $detailPage = $details[$rw5][1];
             include __DIR__ . '/../rwxx/' . $details[$rw5][0];
         }

@@ -239,6 +239,10 @@ include("template/xy690.php");//宠物装备部位精炼
 
 } elseif($cmdd==691){
 include("template/xy691.php");//宠物转生
+} elseif($cmdd==692){
+include("template/xy692.php");//隐藏任务列表
+} elseif($cmdd==693){
+include("template/xy693.php");//隐藏任务发现和交付
 
 } else{
 } 

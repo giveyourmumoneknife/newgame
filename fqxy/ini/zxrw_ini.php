@@ -32,7 +32,7 @@ if (file_exists($file)) {
     //把有值的数据存入一个数组
     $m = 0;
     while (!!$row = mysql_fetch_array($result)) {
-        if ($row[rwfl] == 1 || $row[rwfl] == 2 || $row[rwfl] == 4 || $row[rwfl] == 5) {
+        if ($row[rwfl] == 1 || $row[rwfl] == 2 || $row[rwfl] == 4 || $row[rwfl] == 5 || $row[rwfl] == 6) {
             $rwstr = $row[rwid] . "_" . $row[rwfl];
             $iniFile->addCategory('任务id', [$rwstr => $row[rwid]]);
             $iniFile->addCategory('任务变量', [$rwstr => $row[rwbl]]);

@@ -23,7 +23,9 @@ echo "<font color=red>==========调试信息=========</font>"."<br>";
 
 
 
+$hiddenNpcId = (int) $npcc;
 include("npc/npc.php");//npc页面
+include __DIR__ . '/../rw/hidden_quest_npc.php';
 
 
 //写入npcid

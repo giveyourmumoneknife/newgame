@@ -13,12 +13,13 @@ $groups = array(
     45 => array('label' => '主线任务', 'categories' => array(1)),
     46 => array('label' => '支线任务', 'categories' => array(2)),
     47 => array('label' => '日常任务', 'categories' => array(5, 3)),
-    48 => array('label' => '活动任务', 'categories' => array(4))
+    48 => array('label' => '活动任务', 'categories' => array(4)),
+    692 => array('label' => '隐藏任务', 'categories' => array(6))
 );
 
 try {
     $quests = xiyou_quest_entries($conn, $wjid);
-    $byCategory = array(1 => array(), 2 => array(), 3 => array(), 4 => array(), 5 => array());
+    $byCategory = array(1 => array(), 2 => array(), 3 => array(), 4 => array(), 5 => array(), 6 => array());
     foreach ($quests as $key => $quest) {
         $category = (int) $quest['rwfl'];
         if (isset($byCategory[$category])) {
@@ -49,7 +50,11 @@ try {
                 $page = $category === 3 ? 86 : 49;
                 $target = $category === 3 ? (int) $quest['rwid'] : $key;
                 echo $number . '. <a href="' . $questLink($page, $target) . '">';
-                echo htmlspecialchars($quest['rwmz'], ENT_QUOTES, 'UTF-8') . '</a><br>';
+                echo htmlspecialchars($quest['rwmz'], ENT_QUOTES, 'UTF-8') . '</a>';
+                if ($category === 6 && (int) $quest['rwbl'] === 4) {
+                    echo '（已完成）';
+                }
+                echo '<br>';
             }
         }
     }
