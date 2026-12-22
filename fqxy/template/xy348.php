@@ -149,7 +149,13 @@ include("./pz/pz01.php");
 } else{	
 
 if($mppppd==1){
-include("template/xy130.php");
+include("./ini/npc_ini.php");
+$battleNpcId = (int) $iniFile->getItem('怪物编号', '1号');
+if ($battleNpcId >= 1328 && $battleNpcId <= 1332) {
+    include("template/xy010.php");
+} else {
+    include("template/xy130.php");
+}
 //不走xy.php直接调用xy文件需要加pz01配置
 include("./pz/pz01.php");	
 	

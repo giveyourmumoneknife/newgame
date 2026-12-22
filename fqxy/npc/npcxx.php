@@ -29,6 +29,8 @@ include("npcxx11.php");
 include("npcxx12.php");
 } elseif($npcc >=1201&&$npcc<=1300){
 include("npcxx13.php");
+} elseif($npcc >=1328&&$npcc<=1332){
+include("zhuxiantai.php");
 } elseif($npcc >=1301&&$npcc<=1400){
 include("npcxx14.php");
 

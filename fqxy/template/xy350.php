@@ -1,5 +1,35 @@
 <?php
 
+$battleNpc = new iniFile(__DIR__ . '/../ache/' . (int) $wjid . '/npc.ini');
+$battleNpcId = (int) $battleNpc->getItem('怪物编号', '1号');
+if ($battleNpcId >= 1328 && $battleNpcId <= 1332) {
+    require_once __DIR__ . '/../rcrw/zhuxiantai.php';
+    include __DIR__ . '/../sql/mysql.php';
+    $zhuxiantaiDate = $battleNpc->getItem('诛仙台挑战', '日期');
+    $zhuxiantaiNpc = (int) $battleNpc->getItem('诛仙台挑战', '首领');
+    try {
+        if ($zhuxiantaiNpc === $battleNpcId && xiyou_zhuxiantai_win($conn, $wjid, $zhuxiantaiNpc, $zhuxiantaiDate)) {
+            echo $nname . '已被击败！通关奖励已解锁。<br>';
+        } else {
+            echo '该关卡的通关进度已变化，请返回诛仙台查看。<br>';
+        }
+    } catch (Exception $error) {
+        error_log($error->getMessage());
+        echo '通关进度保存失败，请返回诛仙台查看并重试。<br>';
+    }
+    $cmid++;
+    $cdid[] = $cmid;
+    $clj[] = 642;
+    $npc[] = 0;
+    echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>返回诛仙台</a><br>";
+    $cmid++;
+    $cdid[] = $cmid;
+    $clj[] = 2;
+    $npc[] = 0;
+    echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>返回游戏</a><br>";
+    return;
+}
+
 
 
 

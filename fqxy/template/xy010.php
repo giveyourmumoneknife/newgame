@@ -14,7 +14,30 @@ $yymid=($iniFile->getItem('最后页面id','页面id'));
 
 
 include("./ini/npc_ini.php");
-if($yymid==1||$yymid==2||$yymid==3||$yymid==4||$yymid==5||$yymid==6||$yymid==7||$yymid==20||$yymid==313||$yymid==351||$yymid==123){
+if($yymid==1||$yymid==2||$yymid==3||$yymid==4||$yymid==5||$yymid==6||$yymid==7||$yymid==20||$yymid==313||$yymid==351||$yymid==123||$yymid==642){
+    if ($yymid == 642 || ($npcc >= 1328 && $npcc <= 1332)) {
+        $zhuxiantaiDate = null;
+        try {
+            if ($yymid == 642) {
+                require_once __DIR__ . '/../rcrw/zhuxiantai.php';
+                include __DIR__ . '/../sql/mysql.php';
+                $zhuxiantaiDate = xiyou_zhuxiantai_start($conn, $wjid, (int) $npcc);
+            }
+        } catch (Exception $error) {
+            error_log($error->getMessage());
+        }
+        if ($zhuxiantaiDate === null) {
+            echo '当前关卡不可挑战，请重新选择。<br>';
+            $cmid++;
+            $cdid[] = $cmid;
+            $clj[] = 642;
+            $npc[] = 0;
+            echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>返回诛仙台</a><br>";
+            include("./ini/jsini.php");
+            return;
+        }
+        $iniFile->updItem('诛仙台挑战', array('日期' => $zhuxiantaiDate, '首领' => (int) $npcc));
+    }
  $iniFile->updItem('怪物2号属性', ['初始' => '10']);//写入战斗页面
 
  

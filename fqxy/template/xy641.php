@@ -1,45 +1,24 @@
 <?php
-
-echo "<font color=red>【诛仙台】四海八荒，你在何方？</font>"."<br>";
-
-
-/*
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=642;
-$npc[]=0;
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>【开始挑战】</font></a>"."<br>";
-
-
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=452;
-$npc[]=0;
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>【诛仙台奖励说明】</font></a>"."<br>";
-
-*/
-echo "<font color=black>【开始挑战】</font>"."<br>";
-echo "<font color=black>【诛仙台奖励说明】</font>"."<br>";
-echo "<font color=red>温馨提示：由于前方伤害太爆炸，正在抓紧施工中</font>"."<br>";
-	echo "<br>";
-	
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=2;
-$npc[]=0;
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>返回游戏</font></a>"."<font color=black></font>"."<br>";
-echo "<font color=black>----------------------</font>"."<br>";
-//cmd及超链接值
+require_once __DIR__ . '/../rcrw/zhuxiantai.php';
+echo '<font color=red>【诛仙台】四海八荒，你在何方？</font><br>';
+echo '单人挑战共五层，按顺序击败首领。每日重置挑战进度，失败可重试。<br>';
+echo '通关后可领取英雄牌和银两；未领取的奖励会保留。<br>';
+foreach (xiyou_zhuxiantai_bosses() as $boss) {
+    echo '第' . $boss[0] . '层·' . $boss[1] . '：英雄牌×' . $boss[7] . '，银两' . $boss[8] . '<br>';
+}
+$cmid++;
+$cdid[] = $cmid;
+$clj[] = 642;
+$npc[] = 0;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>【开始挑战／领取奖励】</a><br>";
+$cmid++;
+$cdid[] = $cmid;
+$clj[] = 450;
+$npc[] = 0;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>返回挑战</a><br>";
+$cmid++;
+$cdid[] = $cmid;
+$clj[] = 2;
+$npc[] = 0;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>返回游戏</a><br>";
 include("fhgame.php");
-
- 
-
-
-
-
-
-
-?>

@@ -8,6 +8,14 @@ echo "<font color=black>你被".$nname."打得遍体鳞伤，奄奄一息的死�
 //被干死恢复满血满蓝
 include("./ini/zt_ini.php");
 $iniFile->updItem('玩家信息', ['红' => $wjxx1[血],'蓝' => $wjxx1[蓝]]);
+
+if ($npcc >= 1328 && $npcc <= 1332) {
+    $cmid++;
+    $cdid[] = $cmid;
+    $clj[] = 642;
+    $npc[] = 0;
+    echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>返回诛仙台</a><br>";
+}
 	
 
 
