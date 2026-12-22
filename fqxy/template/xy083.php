@@ -228,7 +228,7 @@ echo "<font color=black>|</font>";
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=75;
-$npc[]=1;
+$npc[]=$zbid.'_1';
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>摘除</font></a>"."<br>";
 } else{
 echo "<font color=black>未镶嵌|</font>";
@@ -236,7 +236,7 @@ echo "<font color=black>未镶嵌|</font>";
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=73;
-$npc[]=1;
+$npc[]=$zbid.'_1';
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>镶嵌</font></a>"."<br>";
 
 }
@@ -262,7 +262,7 @@ echo "<font color=black>|</font>";
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=75;
-$npc[]=2;
+$npc[]=$zbid.'_2';
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>摘除</font></a>"."<br>";
 } else{
 echo "<font color=black>未镶嵌|</font>";
@@ -270,7 +270,7 @@ echo "<font color=black>未镶嵌|</font>";
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=73;
-$npc[]=2;
+$npc[]=$zbid.'_2';
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>镶嵌</font></a>"."<br>";
 
 }
@@ -292,7 +292,7 @@ echo "<font color=black>|</font>";
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=75;
-$npc[]=3;
+$npc[]=$zbid.'_3';
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>摘除</font></a>"."<br>";
 } else{
 echo "<font color=black>未镶嵌|</font>";
@@ -300,7 +300,7 @@ echo "<font color=black>未镶嵌|</font>";
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=73;
-$npc[]=3;
+$npc[]=$zbid.'_3';
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>镶嵌</font></a>"."<br>";
 
 }
@@ -322,7 +322,7 @@ echo "<font color=black>|</font>";
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=75;
-$npc[]=4;
+$npc[]=$zbid.'_4';
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>摘除</font></a>"."<br>";
 } else{
 echo "<font color=black>未镶嵌|</font>";
@@ -330,7 +330,7 @@ echo "<font color=black>未镶嵌|</font>";
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=73;
-$npc[]=4;
+$npc[]=$zbid.'_4';
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>镶嵌</font></a>"."<br>";
 
 }
@@ -352,7 +352,7 @@ echo "<font color=black>|</font>";
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=75;
-$npc[]=5;
+$npc[]=$zbid.'_5';
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>摘除</font></a>"."<br>";
 } else{
 echo "<font color=black>未镶嵌|</font>";
@@ -360,7 +360,7 @@ echo "<font color=black>未镶嵌|</font>";
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=73;
-$npc[]=5;
+$npc[]=$zbid.'_5';
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>镶嵌</font></a>"."<br>";
 
 }
