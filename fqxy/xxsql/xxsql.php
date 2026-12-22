@@ -324,7 +324,8 @@ $sql = " CREATE TABLE IF NOT EXISTS $mysql003
 (  `id` int( 11  )  NOT  NULL default  '0' COMMENT  '编号ID',
 `fb` datetime  NOT  NULL  COMMENT  '副本时间',
 `wc` int( 11  )  NOT  NULL default  '0' COMMENT  '副本完成',
-`cs` int( 11  )  NOT  NULL default  '0' COMMENT  '副本次数')
+`cs` int( 11  )  NOT  NULL default  '0' COMMENT  '副本次数',
+`boss_mask` int( 11  )  NOT  NULL default  '0' COMMENT  '已击杀首领')
 DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci";
 if (!mysql_query($sql, $conn)) { throw new RuntimeException(mysql_error($conn)); }
 
