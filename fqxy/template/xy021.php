@@ -478,7 +478,7 @@ $ltmax=$ltmax-1;
 
 
 ?>
-<form  action="" method="POST">
+<form action="<?php echo xiyou_game_form_action(21, 0); ?>" method="POST">
 <font color=black>请输入你要说的话:</font><br>
 <input  type="text" name="wjtoke" placeholder="请输入你要说的话"id='search'><br>
 <input  type="submit" name="submit" value="发送"id="search1" ><br>

@@ -617,7 +617,7 @@ echo "<font color=red>提示：竞猜数字【1-".$jcidmax."】之间</font>"."<
 
 echo "<font color=black>请输入你要竞猜的数字</font>"."<br>";
 ?>
-<form  action="" method="POST">
+<form action="<?php echo xiyou_game_form_action(682, 0); ?>" method="POST">
 <input type="tel" name="sl" placeholder="请输入"id='search'onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')"><br>
 <input  type="submit" name="submit"  value="竞猜" id="search1"><br>
 </form>

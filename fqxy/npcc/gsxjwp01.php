@@ -57,7 +57,7 @@ $npc[]=0;
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>返回物品挂售</font></a>"."<br>";
 
 ?>
-<form  action="" method="POST">
+<form action="<?php echo xiyou_game_form_action(221); ?>" method="POST">
 <input type="tel" name="sl" placeholder="请输入"id='search'onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')"><br>
 <input  type="submit" name="submit"  value="下架" id="search1"><br>
 </form>

@@ -339,7 +339,7 @@ echo"<font color=black>骚年~~需要Vip3级使用此项功能</font></a></br>";
 
 
 ?>
-<form  action="" method="POST">
+<form action="<?php echo xiyou_game_form_action($searchFormPage, $searchFormPage < 538 ? 0 : $requestTarget); ?>" method="POST">
 <input  type="text" name="wjtoke" placeholder="关键字"id='search'>
 <input  type="submit" name="submit1" value="搜索"id="search1" ><br>
 </form>

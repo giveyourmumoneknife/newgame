@@ -92,7 +92,7 @@ include("./ini/jsini.php");
 //解锁当前使用的ini
 ?>
 
-<form  action="" method="POST">
+<form action="<?php echo xiyou_game_form_action(171, 0); ?>" method="POST">
 <input  type="text" name="wjtoke" placeholder="请输入要建立的国家名字"id='search'><br>
 <input  type="submit" name="submit" value="确认"id="search1" ><br>
 </form>

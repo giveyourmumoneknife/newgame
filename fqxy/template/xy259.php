@@ -128,7 +128,7 @@ include("wp/warehouse.php");
 echo"<font color=black>请输入取出的银两：</font></a>";
 ?>
 
-<form  action="" method="post">
+<form action="<?php echo xiyou_game_form_action(259, 0); ?>" method="post">
 <input type="tel" name="sl" placeholder="请输入取出的银两"id='search'onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')"><br>
 <input  type="submit" name="submit"  value="取款" id="search1"><br>
 </form>

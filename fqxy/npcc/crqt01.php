@@ -54,7 +54,7 @@ $npc[]=$npcc;
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>存入全部</font></a>"."<br>";
 
 ?>
-<form  action="" method="POST">
+<form action="<?php echo xiyou_game_form_action(276); ?>" method="POST">
 <input type="tel" name="sl" placeholder="请输入"id='search'onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')"><br>
 <input  type="submit" name="submit"  value="存入" id="search1"><br>
 </form>

@@ -127,7 +127,7 @@ include("./ini/jsini.php");
 
 ?>
 
-<form  action="<?echo "xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1";?>" method="POST">
+<form action="<?php echo xiyou_game_form_action(319, 0); ?>" method="POST">
 <font color=black>请输入你要求购官宅的信息及其金豆价格:</font><br>
 信息：<input  type="text" name="jdqg" placeholder="请输入求购信息"id='search'><br>
 豆价：<input type="tel" name="sl" placeholder="请输入求购价格"id='search'onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')"><br>

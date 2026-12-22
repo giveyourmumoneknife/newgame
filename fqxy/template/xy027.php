@@ -1,5 +1,6 @@
 <?php
 
+$searchFormPage = 27;
 include("seach.php");
 
 //阻塞代码防止出现脏数据

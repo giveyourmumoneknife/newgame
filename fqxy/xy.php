@@ -3,6 +3,7 @@ header("Content-type: text/html; charset=utf-8");
 error_reporting(E_ALL & ~E_NOTICE);
 require_once __DIR__ . '/../config/auth.php';
 require_once __DIR__ . '/../config/locks.php';
+require_once __DIR__ . '/pz/form_command.php';
 $requestPlayerId = isset($_GET['uid']) ? $_GET['uid'] : '';
 $requestSid = isset($_GET['sid']) ? $_GET['sid'] : '';
 $requestCommand = isset($_GET['cmd']) ? $_GET['cmd'] : '';
@@ -43,7 +44,11 @@ if ((int) $requestCommand !== 1 && !array_key_exists((int) $requestCommand, $com
     exit('当前页面已失效，请<a href="/fqxy/xy.php?uid=' . $requestPlayerId . '&amp;cmd=1&amp;sid=' . rawurlencode($requestSid) . '">返回游戏</a>。');
 }
 // Team membership and chat are shared between several players' requests.
-$requestPage = isset($commandMap[(int) $requestCommand]) ? (int) $commandMap[(int) $requestCommand] : 1;
+$requestPage = (int) $requestCommand === 1 ? 1 : (int) $commandMap[(int) $requestCommand];
+$requestTarget = (int) $requestCommand === 1 ? 0 : $requestIni->getItem('超链接npc值', (int) $requestCommand);
+if ($requestTarget === null) {
+    $requestTarget = 0;
+}
 if (in_array($requestPage, array(22, 98, 109, 110, 111, 112, 113), true)) {
     $teamLock = xiyou_lock(__DIR__ . '/acher/lock/team_membership_lock.txt');
     if (!$teamLock) {

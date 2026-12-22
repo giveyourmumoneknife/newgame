@@ -243,7 +243,7 @@ echo "<font color=black>请输入你想回复".$ckname."的话</font><br>";
 
 ?>
 
-<form  action="<?echo "xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1"?>" method="POST">
+<form action="<?php echo xiyou_game_form_action(108, $ckid); ?>" method="POST">
 <input  type="text" name="wjtoke" placeholder="请输入你要说的话"id='search'><br>
 <input  type="submit" name="submit" value="回复"id="search1" ><br>
 </form>

@@ -130,7 +130,7 @@ echo"<font color=black>请输入存入的银两：</font></a>";
 ?>
 
 
-<form  action="" method="post">
+<form action="<?php echo xiyou_game_form_action(258, 0); ?>" method="post">
 <input type="tel" name="sl" placeholder="请输入存入的银两"id='search'onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')"><br>
 <input  type="submit" name="submit"  value="存款" id="search1"><br>
 </form>

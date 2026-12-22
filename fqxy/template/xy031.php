@@ -1,4 +1,5 @@
 <?php
+$searchFormPage = 31;
 include("seach.php");
 //阻塞代码防止出现脏数据
 $ininalock=$wjid."_lock".".txt";

@@ -61,7 +61,7 @@ echo "<font color=red>账号不能为空</font><br>";
 ?>
 
 
-<form  action="" method="POST">
+<form action="<?php echo xiyou_game_form_action(581, 0); ?>" method="POST">
 <font color=black>请输入你的【微信】进行绑定:</font><br>
 <input  type="text" name="wjtoke" placeholder="微信账号"id='search'><br>
 <input  type="submit" name="submit" value="绑定"id="search1" ><br>

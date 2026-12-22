@@ -163,7 +163,7 @@ echo "<br>";
 }
 echo "<font color=balck>请输入你想左开拳的价格（银两）：</font>"."<br>";
 ?>
-<form  action="" method="POST">
+<form action="<?php echo xiyou_game_form_action(462, 0); ?>" method="POST">
 <input type="tel" name="sl" placeholder="银两"id='search'onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')"><br>
 <input  type="submit" name="submit"  value="左开拳" id="search1"><br>
 </form>

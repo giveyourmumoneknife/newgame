@@ -311,7 +311,7 @@ include("./ini/jsggini.php");
 
 ?>
 
-<form  action="" method="POST">
+<form action="<?php echo xiyou_game_form_action(680, 0); ?>" method="POST">
 <font color=black>请输入您的SDK兑换码:</font><br>
 <input  type="text" name="wjtoke" placeholder="请输入您的SDK兑换码"id='search'><br>
 <input  type="submit" name="submit" value="兑换"id="search1" ><br>

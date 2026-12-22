@@ -41,7 +41,7 @@ exit();
 echo "<font color=black>请输入你要挂售".$wp1."价格</font>"."<br>";
 
 ?>
-<form  action="" method="POST">
+<form action="<?php echo xiyou_game_form_action(228); ?>" method="POST">
 价格：<input type="tel" name="gsjg" placeholder="价格"id='search'onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')"><br>
 <input  type="submit" name="submit"  value="挂售" id="search1"><br>
 </form>

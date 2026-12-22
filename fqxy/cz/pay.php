@@ -1,4 +1,4 @@
-﻿
+
 <html>
 <head>
 <meta charset="UTF-8">
@@ -362,7 +362,7 @@ $sid=$_GET['sid'];
 ?>
  <?
 include("../url/url.php");
-echo "<a href=http://".$url."/fqxy/xy.php?uid=$wjid&&cmd=2&&sid=$sid><font color=blue>返回游戏</font></a>"."<br>";
+echo "<a href=http://".$url."/fqxy/xy.php?uid=$wjid&&cmd=1&&sid=$sid><font color=blue>返回游戏</font></a>"."<br>";
 ?>
 
 

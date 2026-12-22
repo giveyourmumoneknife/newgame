@@ -36,7 +36,7 @@ echo "<font color=black>你要赠送给".$ckname."(".$ckid.")多少".$wpmz."呢�
 
 
 ?>
-<form  action="" method="POST">
+<form action="<?php echo xiyou_game_form_action(548); ?>" method="POST">
 <input  type="text" name="sl" placeholder="请输入数量"id='search'><br>
 <input  type="submit" name="submit" value="赠送"id="search1" ><br>
 </form>

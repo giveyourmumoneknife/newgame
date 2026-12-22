@@ -214,7 +214,7 @@ include("./ini/jsini.php");
 //解锁当前使用的ini
 
 ?>
-<form  action="<?echo "xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1";?>" method="POST">
+<form action="<?php echo xiyou_game_form_action(212, 0); ?>" method="POST">
 <font color=black>请输入你要求婚宣言已经对方ID:</font><br>
 求婚宣言：<input  type="text" name="jdqg" placeholder="请输入你的求婚宣言"id='search'><br>
 玩&nbsp&nbsp&nbsp家ID：<input type="tel" name="sl" placeholder="请输入对方ID"id='search'onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')"><br>

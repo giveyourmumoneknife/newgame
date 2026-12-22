@@ -50,7 +50,7 @@ echo "<font color=black>请输入你要挂售".$wpmz."数量和单价</font>"."<
 
 //echo "<font color=blue>挂售全部（后续更新）</font>"."<br>";
 ?>
-<form  action="" method="POST">
+<form action="<?php echo xiyou_game_form_action(235); ?>" method="POST">
 数量：<input type="tel" name="sl" placeholder="数量"id='search'onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')"><br>
 单价：<input type="tel" name="gsjg" placeholder="单价"id='search'onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')"><br>
 <input  type="submit" name="submit"  value="挂售" id="search1"><br>

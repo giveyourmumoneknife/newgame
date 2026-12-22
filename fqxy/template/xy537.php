@@ -217,7 +217,7 @@ echo "<font color=red>对方ID有误~~请重新赠送</font><br>";
 }
 ?>
 
-<form  action="" method="POST">
+<form action="<?php echo xiyou_game_form_action(537, $ckid); ?>" method="POST">
 
 <input  type="text" name="wjtoke" placeholder="请输入你要赠送的银两"id='search'><br>
 <input  type="submit" name="submit" value="赠送"id="search1" ><br>

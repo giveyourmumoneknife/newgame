@@ -47,7 +47,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>丢弃全�
 
 
 ?>
-<form  action="" method="POST">
+<form action="<?php echo xiyou_game_form_action(124); ?>" method="POST">
 <input type="tel" name="sl" placeholder="请输入"id='search'onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')"><br>
 <input  type="submit" name="submit"  value="丢弃" id="search1"><br>
 </form>

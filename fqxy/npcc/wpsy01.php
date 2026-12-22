@@ -100,7 +100,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>使用全�
 
 
 ?>
-<form  action="" method="post">
+<form action="<?php echo xiyou_game_form_action(37, $npccfz); ?>" method="post">
 <input type="tel" name="sl" placeholder="请输入"id='search'onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')"><br>
 <input  type="submit" name="submit"  value="使用" id="search1"><br>
 </form>

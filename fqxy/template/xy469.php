@@ -170,7 +170,7 @@ echo "<br>";
 }
 echo "<font color=balck>请输入你想假吹泡的价格（金豆）：</font>"."<br>";
 ?>
-<form  action="" method="POST">
+<form action="<?php echo xiyou_game_form_action(469, 0); ?>" method="POST">
 <input type="tel" name="sl" placeholder="金豆"id='search'onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')"><br>
 <input  type="submit" name="submit"  value="假吹泡" id="search1"><br>
 </form>

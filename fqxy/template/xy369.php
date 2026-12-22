@@ -133,7 +133,7 @@ echo "<font color=red>名字不能为空</font><br>";
 
 
 ?>
-<form  action="" method="POST">
+<form action="<?php echo xiyou_game_form_action(369, $cwidd); ?>" method="POST">
 <font color=black>你输入你想要给宠物取的名字</font><br>
 <input  type="text" name="wjtoke" placeholder="新宠名字"id='search'><br>
 <input  type="submit" name="submit" value="改名"id="search1" ><br>

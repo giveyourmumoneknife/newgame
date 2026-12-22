@@ -60,7 +60,7 @@ include("./ini/jsini.php");
 
 ?>
 
-<form  action="<?echo "xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1"?>" method="POST">
+<form action="<?php echo xiyou_game_form_action(185, 0); ?>" method="POST">
 <input type="tel" name="sl" placeholder="请输入你需要捐献的银两"id='search'onkeyup="this.value=this.value.replace(/\D/g,'')" onafterpaste="this.value=this.value.replace(/\D/g,'')"><br>
 <input  type="submit" name="submit"  value="捐献" id="search1"><br>
 </form>

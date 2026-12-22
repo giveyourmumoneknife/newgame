@@ -11,11 +11,7 @@ if (isset($_POST['submit'])) {
     }
 }
 
-$cmid++;
-$cdid[] = $cmid;
-$clj[] = $purchasePage;
-$npc[] = $purchaseItemId;
-$purchaseAction = "xy.php?uid=$wjid&amp;cmd=$cmid&amp;sid=" . rawurlencode($a1);
+$purchaseAction = xiyou_game_form_action($purchasePage, $purchaseItemId);
 echo '<font color=black>请输入你要购买多少' . $wpmz . '呢？</font><br>';
 ?>
 <form action="<?php echo $purchaseAction; ?>" method="post">
