@@ -136,6 +136,20 @@ $xjmg=0;
 $xjfy=0;
 include("wp/xj.php");
 
+require_once __DIR__ . '/../wp/equipment_refinement.php';
+include("./sql/mysql.php");
+$refinementLevel = 0;
+try {
+    $refinementLevels = xiyou_refinement_levels($conn, $wjid);
+    $refinementLevel = isset($refinementLevels[$wp30]) ? $refinementLevels[$wp30] : 0;
+} catch (Exception $error) {
+    error_log($error->getMessage());
+}
+$xjxl += xiyou_refinement_bonus($wp14, $xjxl, $refinementLevel);
+$xjgj += xiyou_refinement_bonus($wp15, $xjgj, $refinementLevel);
+$xjmg += xiyou_refinement_bonus($wp16, $xjmg, $refinementLevel);
+$xjfy += xiyou_refinement_bonus($wp17, $xjfy, $refinementLevel);
+
 if($wp29==1){
 $wp29="将军府";
 } elseif($wp29==2){
@@ -172,6 +186,7 @@ $wp26="否";
 echo "<font color=red>".$zbxjj.$xxxbs.$clname."</font>"."<br>";
 echo "<font color=black>描述：".$wp2."</font>"."<br>"; 	
 echo "<font color=black>星级：".$zbxjj.$xjj."&nbsp&nbsp星</font></a>"."<br>";
+echo '部位精炼：+' . $refinementLevel . '<br>';
 
 echo "<font color=black>价格：".$wp27."&nbsp&nbsp两</font>"."<br>";
 echo "<font color=black>重量：".$wp25."</font>"."<br>"; 	
@@ -429,7 +444,11 @@ $clj[]=347;
 $npc[]=$zbid;
 echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>装备打孔</font></a>"."<br>";
 
-echo "<font color=blue>装备精炼（未开放）</font>"."<br>";
+$cmid++;
+$cdid[] = $cmid;
+$clj[] = 686;
+$npc[] = $zbid;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>装备部位精炼</a><br>";
 
 
 include("./wj/zbpost.php");

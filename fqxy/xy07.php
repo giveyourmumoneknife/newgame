@@ -222,6 +222,8 @@ include("template/xy684.php");//紫星购买竞猜
 } elseif($cmdd==685){   
 include("template/xy685.php");//详情
 
+} elseif($cmdd==686){
+include("template/xy686.php");//装备部位精炼
 
 
 } else{

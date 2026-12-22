@@ -20,6 +20,14 @@ if(file_exists($file)){
 //调用zbb.ini是否存在
    
 include("./ini/zbb_ini.php");
+require_once __DIR__ . '/../wp/equipment_refinement.php';
+include("./sql/mysql.php");
+try {
+    $refinementLevels = xiyou_refinement_levels($conn, $wjid);
+} catch (Exception $error) {
+    error_log($error->getMessage());
+    $refinementLevels = array();
+}
 
 //ini文件名字
 $inina="zbb.ini";
@@ -86,10 +94,11 @@ include("wp/xj.php");
 
 
 
-$zbhp=$zbhp+$wp14+$xjxl;
-$zbgj=$zbgj+$wp15+$xjgj;
-$zbmg=$zbmg+$wp16+$xjmg;
-$zbfy=$zbfy+$wp17+$xjfy;
+$refinementLevel = isset($refinementLevels[$wp30]) ? $refinementLevels[$wp30] : 0;
+$zbhp=$zbhp+$wp14+$xjxl+xiyou_refinement_bonus($wp14, $xjxl, $refinementLevel);
+$zbgj=$zbgj+$wp15+$xjgj+xiyou_refinement_bonus($wp15, $xjgj, $refinementLevel);
+$zbmg=$zbmg+$wp16+$xjmg+xiyou_refinement_bonus($wp16, $xjmg, $refinementLevel);
+$zbfy=$zbfy+$wp17+$xjfy+xiyou_refinement_bonus($wp17, $xjfy, $refinementLevel);
 $zbbg=$zbbg+$wp18;
 $zblg=$zblg+$wp19;
 $zbhg=$zbhg+$wp20;
