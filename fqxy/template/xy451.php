@@ -1,6 +1,11 @@
 <?php
 
 echo "<font color=red>【阴曹地府】王者的标志实力的象征</font>"."<br>";
+require_once __DIR__ . '/../rcrw/challenge_state.php';
+include __DIR__ . '/../sql/mysql.php';
+$challengeProgress = xiyou_challenge_progress(79, xiyou_daily_today_counts($conn, $wjid));
+echo '今日首领：' . $challengeProgress['bosses'] . '/' . $challengeProgress['totalBosses'] . '<br>';
+echo '今日通关楼层：' . $challengeProgress['floors'] . '/' . $challengeProgress['totalFloors'] . '<br>';
 
 //cmd及超链接值
 $cmid=$cmid+1;

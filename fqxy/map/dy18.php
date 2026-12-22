@@ -1,4 +1,9 @@
 <?php
+require_once __DIR__ . '/../rcrw/challenge_state.php';
+include __DIR__ . '/../sql/mysql.php';
+$challengeCounts = xiyou_daily_today_counts($conn, $wjid);
+$dty = xiyou_challenge_validate_position($wjid, 79, $dty, $challengeCounts);
+
 //cmd及超链接值
 $cmid=$cmid+1;
 $cdid[]=$cmid;
@@ -17,7 +22,7 @@ echo "<font color=black>阴曹地府（一层）</font>"."<a href='xy.php?uid=$w
   //npc
 
 $tttid=103;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 
 
 if ($hdcs==1&&$hdcs!="") {
@@ -33,7 +38,7 @@ echo "<font color=red>【拔舌鬼】（已阵亡）</font></br>";
 } 
 
 $tttid=104;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -78,11 +83,7 @@ echo "<font color=black>阴曹地府（一层）</font>"."<a href='xy.php?uid=$w
 $tttpdid1=103;
 $tttpdid2=104;
 $tttpdid3=105;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -95,7 +96,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=105;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -141,7 +142,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（二层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
   //npc
 $tttid=106;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -154,7 +155,7 @@ echo "<font color=red>【剪刀鬼】（已阵亡）</font></br>";
 } 
 
 $tttid=107;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
   //cmd及超链接值
 $cmid=$cmid+1;
@@ -199,11 +200,7 @@ echo "<font color=black>阴曹地府（二层）</font>"."<a href='xy.php?uid=$w
 $tttpdid1=106;
 $tttpdid2=107;
 $tttpdid3=108;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
   
   $cmid=$cmid+1;
 $cdid[]=$cmid;
@@ -213,7 +210,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } else{	
 } 
 $tttid=108;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 
 if ($hdcs==1&&$hdcs!="") {
 
@@ -258,7 +255,7 @@ $clj[]=2;
 $npc[]=0;
 echo "<font color=black>阴曹地府（三层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 $tttid=109;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -270,7 +267,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>&nbsp【�
 echo "<font color=red>【铁树鬼】（已阵亡）</font></br>"; 	
 } 
 $tttid=110;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -311,11 +308,7 @@ echo "<font color=black>阴曹地府（三层）</font>"."<a href='xy.php?uid=$w
 $tttpdid1=109;
 $tttpdid2=110;
 $tttpdid3=111;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -325,7 +318,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=111;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -366,7 +359,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（四层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=112;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -379,7 +372,7 @@ echo "<font color=red>【孽镜鬼】（已阵亡）</font></br>";
 } 
 
 $tttid=113;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -419,11 +412,7 @@ echo "<font color=black>阴曹地府（四层）</font>"."<a href='xy.php?uid=$w
 $tttpdid1=112;
 $tttpdid2=113;
 $tttpdid3=114;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 
 $cmid=$cmid+1;
 $cdid[]=$cmid;
@@ -434,7 +423,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=114;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -476,7 +465,7 @@ echo "<font color=black>阴曹地府（五层）</font>"."<a href='xy.php?uid=$w
 
 
 $tttid=115;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -489,7 +478,7 @@ echo "<font color=red>【蒸笼鬼】（已阵亡）</font></br>";
 } 
 
 $tttid=116;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -527,11 +516,7 @@ echo "<font color=black>阴曹地府（五层）</font>"."<a href='xy.php?uid=$w
 $tttpdid1=115;
 $tttpdid2=116;
 $tttpdid3=117;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 
 $cmid=$cmid+1;
 $cdid[]=$cmid;
@@ -541,7 +526,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } else{	
 } 
 $tttid=117;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -583,7 +568,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（六层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=118;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -596,7 +581,7 @@ echo "<font color=red>【铜柱鬼】（已阵亡）</font></br>";
 } 
 
 $tttid=119;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -637,11 +622,7 @@ echo "<font color=black>阴曹地府（六层）</font>"."<a href='xy.php?uid=$w
 $tttpdid1=118;
 $tttpdid2=119;
 $tttpdid3=120;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -650,7 +631,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } else{	
 } 
 $tttid=120;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -691,7 +672,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（七层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=121;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -705,7 +686,7 @@ echo "<font color=red>【刀山鬼】（已阵亡）</font></br>";
 
 
 $tttid=122;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -746,11 +727,7 @@ echo "<font color=black>阴曹地府（七层）</font>"."<a href='xy.php?uid=$w
 $tttpdid1=121;
 $tttpdid2=122;
 $tttpdid3=123;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -760,7 +737,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=123;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -801,7 +778,7 @@ $clj[]=2;
 $npc[]=0;
 echo "<font color=black>阴曹地府（八层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 $tttid=124;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -815,7 +792,7 @@ echo "<font color=red>【冰山鬼】（已阵亡）</font></br>";
 
 
 $tttid=125;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -854,11 +831,7 @@ echo "<font color=black>阴曹地府（八层）</font>"."<a href='xy.php?uid=$w
 $tttpdid1=124;
 $tttpdid2=125;
 $tttpdid3=126;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -868,7 +841,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=126;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -908,7 +881,7 @@ $clj[]=2;
 $npc[]=0;
 echo "<font color=black>阴曹地府（九层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 $tttid=127;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -920,7 +893,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>&nbsp【�
 echo "<font color=red>【油锅鬼】（已阵亡）</font></br>"; 	
 } 
 $tttid=128;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -961,11 +934,7 @@ echo "<font color=black>阴曹地府（九层）</font>"."<a href='xy.php?uid=$w
 $tttpdid1=127;
 $tttpdid2=128;
 $tttpdid3=129;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -976,7 +945,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=129;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1018,7 +987,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（十层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=130;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1031,7 +1000,7 @@ echo "<font color=red>【牛坑鬼】（已阵亡）</font></br>";
 } 
 
 $tttid=131;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -1071,11 +1040,7 @@ echo "<font color=black>阴曹地府（十层）</font>"."<a href='xy.php?uid=$w
 $tttpdid1=130;
 $tttpdid2=131;
 $tttpdid3=132;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -1084,7 +1049,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } else{	
 } 
 $tttid=132;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1123,7 +1088,7 @@ $clj[]=2;
 $npc[]=0;
 echo "<font color=black>阴曹地府（十一层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 $tttid=133;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1136,7 +1101,7 @@ echo "<font color=red>【石压鬼】（已阵亡）</font></br>";
 } 
 
 $tttid=134;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -1184,11 +1149,7 @@ echo "<font color=black>阴曹地府（十一层）</font>"."<a href='xy.php?uid
 $tttpdid1=133;
 $tttpdid2=134;
 $tttpdid3=135;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -1200,7 +1161,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=135;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1247,7 +1208,7 @@ echo "<font color=black>阴曹地府（十二层）</font>"."<a href='xy.php?uid
 
 
 $tttid=136;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1260,7 +1221,7 @@ echo "<font color=red>【舂臼鬼】（已阵亡）</font></br>";
 } 
 
 $tttid=137;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -1306,11 +1267,7 @@ echo "<font color=black>阴曹地府（十二层）</font>"."<a href='xy.php?uid
 $tttpdid1=136;
 $tttpdid2=137;
 $tttpdid3=138;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -1319,7 +1276,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } else{	
 } 
 $tttid=138;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1358,7 +1315,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（十三层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=139;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1371,7 +1328,7 @@ echo "<font color=red>【血池鬼】（已阵亡）</font></br>";
 } 
 
 $tttid=140;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -1416,11 +1373,7 @@ echo "<font color=black>阴曹地府（十三层）</font>"."<a href='xy.php?uid
 $tttpdid1=139;
 $tttpdid2=140;
 $tttpdid3=141;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -1429,7 +1382,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } else{	
 } 
 $tttid=141;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1467,7 +1420,7 @@ $clj[]=2;
 $npc[]=0;
 echo "<font color=black>阴曹地府（十四层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 $tttid=142;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1480,7 +1433,7 @@ echo "<font color=red>【枉死鬼】（已阵亡）</font></br>";
 } 
 
 $tttid=143;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -1526,11 +1479,7 @@ echo "<font color=black>阴曹地府（十四层）</font>"."<a href='xy.php?uid
 $tttpdid1=142;
 $tttpdid2=143;
 $tttpdid3=144;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -1540,7 +1489,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=144;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1581,7 +1530,7 @@ $clj[]=2;
 $npc[]=0;
 echo "<font color=black>阴曹地府（十五层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 $tttid=145;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1594,7 +1543,7 @@ echo "<font color=red>【磔刑鬼】（已阵亡）</font></br>";
 } 
 
 $tttid=146;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -1638,11 +1587,7 @@ echo "<font color=black>阴曹地府（十五层）</font>"."<a href='xy.php?uid
 $tttpdid1=145;
 $tttpdid2=146;
 $tttpdid3=147;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -1651,7 +1596,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } else{	
 } 
 $tttid=147;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1691,7 +1636,7 @@ $clj[]=2;
 $npc[]=0;
 echo "<font color=black>阴曹地府（十六层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 $tttid=148;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1704,7 +1649,7 @@ echo "<font color=red>【火山鬼】（已阵亡）</font></br>";
 } 
 
 $tttid=149;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -1749,11 +1694,7 @@ echo "<font color=black>阴曹地府（十六层）</font>"."<a href='xy.php?uid
 $tttpdid1=148;
 $tttpdid2=149;
 $tttpdid3=150;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -1763,7 +1704,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=150;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1804,7 +1745,7 @@ $clj[]=2;
 $npc[]=0;
 echo "<font color=black>阴曹地府（十七层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 $tttid=151;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1817,7 +1758,7 @@ echo "<font color=red>【石磨鬼】（已阵亡）</font></br>";
 } 
 
 $tttid=152;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -1862,11 +1803,7 @@ echo "<font color=black>阴曹地府（十七层）</font>"."<a href='xy.php?uid
 $tttpdid1=151;
 $tttpdid2=152;
 $tttpdid3=153;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -1875,7 +1812,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } else{	
 } 
 $tttid=153;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1914,7 +1851,7 @@ $clj[]=2;
 $npc[]=0;
 echo "<font color=black>阴曹地府（十八层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 $tttid=154;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -1927,7 +1864,7 @@ echo "<font color=red>【刀锯鬼】（已阵亡）</font></br>";
 } 
 
 $tttid=155;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -1972,11 +1909,7 @@ echo "<font color=black>阴曹地府（十八层）</font>"."<a href='xy.php?uid
 $tttpdid1=154;
 $tttpdid2=155;
 $tttpdid3=156;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -1985,7 +1918,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } else{	
 } 
 $tttid=156;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2025,7 +1958,7 @@ $clj[]=2;
 $npc[]=0;
 echo "<font color=black>阴曹地府（十九层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 $tttid=157;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2038,7 +1971,7 @@ echo "<font color=red>【无边鬼】（已阵亡）</font></br>";
 } 
 
 $tttid=158;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -2084,11 +2017,7 @@ echo "<font color=black>阴曹地府（十九层）</font>"."<a href='xy.php?uid
 $tttpdid1=157;
 $tttpdid2=158;
 $tttpdid3=159;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -2097,7 +2026,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } else{	
 } 
 $tttid=159;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2137,7 +2066,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（二十层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=160;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2150,7 +2079,7 @@ echo "<font color=red>【无尽鬼】（已阵亡）</font></br>";
 } 
 
 $tttid=161;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -2193,11 +2122,7 @@ echo "<font color=black>阴曹地府（二十层）</font>"."<a href='xy.php?uid
 $tttpdid1=160;
 $tttpdid2=161;
 $tttpdid3=162;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -2208,7 +2133,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=162;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2254,7 +2179,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（二十一层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=193;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2267,7 +2192,7 @@ echo "<font color=red>【巨蟒怪】（已阵亡）</font></br>";
 } 
 
 $tttid=194;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -2310,11 +2235,7 @@ echo "<font color=black>阴曹地府（二十一层）</font>"."<a href='xy.php?
 $tttpdid1=193;
 $tttpdid2=194;
 $tttpdid3=195;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -2324,7 +2245,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=195;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2365,7 +2286,7 @@ echo "<font color=black>阴曹地府（二十二层）</font>"."<a href='xy.php?
 
 	
 $tttid=196;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2378,7 +2299,7 @@ echo "<font color=red>【蜘蛛精】（已阵亡）</font></br>";
 } 
 
 $tttid=197;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -2420,11 +2341,7 @@ echo "<font color=black>阴曹地府（二十二层）</font>"."<a href='xy.php?
 $tttpdid1=196;
 $tttpdid2=197;
 $tttpdid3=198;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -2434,7 +2351,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=198;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2474,7 +2391,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（二十三层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=199;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2487,7 +2404,7 @@ echo "<font color=red>【金鱼精】（已阵亡）</font></br>";
 } 
 
 $tttid=200;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -2530,11 +2447,7 @@ echo "<font color=black>阴曹地府（二十三层）</font>"."<a href='xy.php?
 $tttpdid1=199;
 $tttpdid2=200;
 $tttpdid3=201;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -2544,7 +2457,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=201;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2585,7 +2498,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（二十四层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=202;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2598,7 +2511,7 @@ echo "<font color=red>【狐妖】（已阵亡）</font></br>";
 } 
 
 $tttid=203;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -2641,11 +2554,7 @@ echo "<font color=black>阴曹地府（二十四层）</font>"."<a href='xy.php?
 $tttpdid1=202;
 $tttpdid2=203;
 $tttpdid3=204;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -2655,7 +2564,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=204;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2697,7 +2606,7 @@ echo "<font color=black>阴曹地府（二十五层）</font>"."<a href='xy.php?
 
 	
 $tttid=205;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2710,7 +2619,7 @@ echo "<font color=red>【如意牛精】（已阵亡）</font></br>";
 } 
 
 $tttid=206;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -2752,11 +2661,7 @@ echo "<font color=black>阴曹地府（二十五层）</font>"."<a href='xy.php?
 $tttpdid1=205;
 $tttpdid2=206;
 $tttpdid3=207;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -2766,7 +2671,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=207;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2806,7 +2711,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（二十六层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=208;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2819,7 +2724,7 @@ echo "<font color=red>【青狮精】（已阵亡）</font></br>";
 } 
 
 $tttid=209;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -2862,11 +2767,7 @@ echo "<font color=black>阴曹地府（二十六层）</font>"."<a href='xy.php?
 $tttpdid1=208;
 $tttpdid2=209;
 $tttpdid3=210;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -2876,7 +2777,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=210;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2916,7 +2817,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（二十七层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=211;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -2929,7 +2830,7 @@ echo "<font color=red>【白骨精】（已阵亡）</font></br>";
 } 
 
 $tttid=212;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -2972,11 +2873,7 @@ echo "<font color=black>阴曹地府（二十七层）</font>"."<a href='xy.php?
 $tttpdid1=211;
 $tttpdid2=212;
 $tttpdid3=213;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -2986,7 +2883,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=213;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3027,7 +2924,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（二十八层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=214;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3040,7 +2937,7 @@ echo "<font color=red>【蜈蚣精】（已阵亡）</font></br>";
 } 
 
 $tttid=215;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -3083,11 +2980,7 @@ echo "<font color=black>阴曹地府（二十八层）</font>"."<a href='xy.php?
 $tttpdid1=214;
 $tttpdid2=215;
 $tttpdid3=216;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -3097,7 +2990,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=216;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3137,7 +3030,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（二十九层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=217;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3150,7 +3043,7 @@ echo "<font color=red>【蝎子精】（已阵亡）</font></br>";
 } 
 
 $tttid=218;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -3193,11 +3086,7 @@ echo "<font color=black>阴曹地府（二十九层）</font>"."<a href='xy.php?
 $tttpdid1=217;
 $tttpdid2=218;
 $tttpdid3=219;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -3207,7 +3096,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=219;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3246,7 +3135,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（三十层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=220;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3259,7 +3148,7 @@ echo "<font color=red>【镇元大仙】（已阵亡）</font></br>";
 } 
 
 $tttid=221;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -3307,11 +3196,7 @@ echo "<font color=red>【阴曹地府】：生当作人杰,死亦为鬼雄</font
 $tttpdid1=220;
 $tttpdid2=221;
 $tttpdid3=222;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -3322,7 +3207,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=222;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3361,7 +3246,7 @@ echo "<font color=black>阴曹地府（魔一层）</font>"."<a href='xy.php?uid
 
 
 $tttid=259;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3374,7 +3259,7 @@ echo "<font color=red>【拔舌鬼】（魔）（已阵亡）</font></br>";
 } 
 
 $tttid=260;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -3421,11 +3306,7 @@ echo "<font color=black>阴曹地府（魔一层）</font>"."<a href='xy.php?uid
 $tttpdid1=259;
 $tttpdid2=260;
 $tttpdid3=261;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -3437,7 +3318,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=261;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3477,7 +3358,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（魔二层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=262;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3490,7 +3371,7 @@ echo "<font color=red>【剪刀鬼】（魔）</font></br>";
 } 
 
 $tttid=263;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -3537,11 +3418,7 @@ echo "<font color=black>阴曹地府（魔二层）</font>"."<a href='xy.php?uid
 $tttpdid1=262;
 $tttpdid2=263;
 $tttpdid3=264;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -3553,7 +3430,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=264;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3594,7 +3471,7 @@ echo "<font color=black>阴曹地府（魔三层）</font>"."<a href='xy.php?uid
 
 
 $tttid=265;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3607,7 +3484,7 @@ echo "<font color=red>【铁树鬼】（魔）（已阵亡）</font></br>";
 } 
 
 $tttid=266;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -3651,11 +3528,7 @@ echo "<font color=black>阴曹地府（魔三层）</font>"."<a href='xy.php?uid
 $tttpdid1=265;
 $tttpdid2=266;
 $tttpdid3=267;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -3667,7 +3540,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=267;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3710,7 +3583,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（魔四层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=268;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3723,7 +3596,7 @@ echo "<font color=red>【孽镜鬼】（魔）（已阵亡）</font></br>";
 } 
 
 $tttid=269;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -3768,11 +3641,7 @@ echo "<font color=black>阴曹地府（魔四层）</font>"."<a href='xy.php?uid
 $tttpdid1=268;
 $tttpdid2=269;
 $tttpdid3=270;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -3784,7 +3653,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=270;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3825,7 +3694,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（魔五层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=271;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3838,7 +3707,7 @@ echo "<font color=red>【蒸笼鬼】（魔）（已阵亡）</font></br>";
 } 
 
 $tttid=272;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -3884,11 +3753,7 @@ echo "<font color=black>阴曹地府（魔五层）</font>"."<a href='xy.php?uid
 $tttpdid1=271;
 $tttpdid2=272;
 $tttpdid3=273;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -3900,7 +3765,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=273;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3941,7 +3806,7 @@ $clj[]=2;
 $npc[]=0;
 echo "<font color=black>阴曹地府（魔六层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 $tttid=274;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -3954,7 +3819,7 @@ echo "<font color=red>【铜柱鬼】（魔）（已阵亡）</font></br>";
 } 
 
 $tttid=275;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -4000,11 +3865,7 @@ echo "<font color=black>阴曹地府（魔六层）</font>"."<a href='xy.php?uid
 $tttpdid1=274;
 $tttpdid2=275;
 $tttpdid3=276;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -4016,7 +3877,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=276;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4060,7 +3921,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（魔七层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=277;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4073,7 +3934,7 @@ echo "<font color=red>【刀山鬼】（魔）（已阵亡）</font></br>";
 } 
 
 $tttid=278;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -4119,11 +3980,7 @@ echo "<font color=black>阴曹地府（魔七层）</font>"."<a href='xy.php?uid
 $tttpdid1=277;
 $tttpdid2=278;
 $tttpdid3=279;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -4135,7 +3992,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=279;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4177,7 +4034,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（魔八层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=280;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4190,7 +4047,7 @@ echo "<font color=red>【冰山鬼】（魔）（已阵亡）</font></br>";
 } 
 
 $tttid=281;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -4233,11 +4090,7 @@ echo "<font color=black>阴曹地府（魔八层）</font>"."<a href='xy.php?uid
 $tttpdid1=280;
 $tttpdid2=281;
 $tttpdid3=282;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -4249,7 +4102,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=282;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4290,7 +4143,7 @@ $npc[]=0;
 echo "<font color=black>阴曹地府（魔九层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 
 $tttid=283;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4303,7 +4156,7 @@ echo "<font color=red>【油锅鬼】（魔）（已阵亡）</font></br>";
 } 
 
 $tttid=284;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -4348,11 +4201,7 @@ echo "<font color=black>阴曹地府（魔九层）</font>"."<a href='xy.php?uid
 $tttpdid1=283;
 $tttpdid2=284;
 $tttpdid3=285;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -4364,7 +4213,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=285;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4405,7 +4254,7 @@ $clj[]=2;
 $npc[]=0;
 echo "<font color=black>阴曹地府（魔十层）</font>"."<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>刷新</font></a>"."<br>";
 $tttid=286;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4418,7 +4267,7 @@ echo "<font color=red>【牛坑鬼】（魔）（已阵亡）</font></br>";
 } 
 
 $tttid=287;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 
 //cmd及超链接值
@@ -4464,11 +4313,7 @@ echo "<font color=black>阴曹地府（魔十层）</font>"."<a href='xy.php?uid
 $tttpdid1=286;
 $tttpdid2=287;
 $tttpdid3=288;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 
 $cmid=$cmid+1;
 $cdid[]=$cmid;
@@ -4483,7 +4328,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=288;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4523,7 +4368,7 @@ $map06="";//出口右
 include("maptop.php");//地图顶端
 
 $tttid=335;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4535,7 +4380,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>【石压�
 echo "<font color=red>【石压鬼】（魔尊）（已阵亡）</font></br>"; 	
 } 
 $tttid=336;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4563,11 +4408,7 @@ include("maptop.php");//地图顶端
 $tttpdid1=335;
 $tttpdid2=336;
 $tttpdid3=337;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -4579,7 +4420,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=337;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4604,7 +4445,7 @@ $map06="";//出口右
 include("maptop.php");//地图顶端
 
 $tttid=338;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4616,7 +4457,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>【舂臼�
 echo "<font color=red>【舂臼鬼】（魔尊）（已阵亡）</font></br>"; 	
 } 
 $tttid=339;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4645,11 +4486,7 @@ include("maptop.php");//地图顶端
 $tttpdid1=338;
 $tttpdid2=339;
 $tttpdid3=340;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -4660,7 +4497,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=340;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4684,7 +4521,7 @@ $map05="";//出口左
 $map06="";//出口右
 include("maptop.php");//地图顶端
 $tttid=341;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4696,7 +4533,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>【血池�
 echo "<font color=red>【血池鬼】（魔尊）（已阵亡）</font></br>"; 	
 } 
 $tttid=342;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4723,11 +4560,7 @@ include("maptop.php");//地图顶端
 $tttpdid1=341;
 $tttpdid2=342;
 $tttpdid3=343;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -4738,7 +4571,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=343;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4761,7 +4594,7 @@ $map05="";//出口左
 $map06="";//出口右
 include("maptop.php");//地图顶端
 $tttid=344;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4773,7 +4606,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>【枉死�
 echo "<font color=red>【枉死鬼】（魔尊）（已阵亡）</font></br>"; 	
 } 
 $tttid=345;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4800,11 +4633,7 @@ include("maptop.php");//地图顶端
 $tttpdid1=344;
 $tttpdid2=345;
 $tttpdid3=346;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -4813,7 +4642,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } else{	
 } 
 $tttid=346;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4837,7 +4666,7 @@ $map05="";//出口左
 $map06="";//出口右
 include("maptop.php");//地图顶端
 $tttid=347;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4849,7 +4678,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>【磔刑�
 echo "<font color=red>【磔刑鬼】（魔尊）（已阵亡）</font></br>"; 	
 } 
 $tttid=348;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4875,11 +4704,7 @@ include("maptop.php");//地图顶端
 $tttpdid1=347;
 $tttpdid2=348;
 $tttpdid3=349;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -4889,7 +4714,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=349;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4915,7 +4740,7 @@ $map05="";//出口左
 $map06="";//出口右
 include("maptop.php");//地图顶端
 $tttid=350;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4927,7 +4752,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>【火山�
 echo "<font color=red>【火山鬼】（魔尊）（已阵亡）</font></br>"; 	
 } 
 $tttid=351;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4954,11 +4779,7 @@ include("maptop.php");//地图顶端
 $tttpdid1=350;
 $tttpdid2=351;
 $tttpdid3=352;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -4969,7 +4790,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=352;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -4992,7 +4813,7 @@ $map05="";//出口左
 $map06="";//出口右
 include("maptop.php");//地图顶端
 $tttid=353;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -5004,7 +4825,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>【石磨�
 echo "<font color=red>【石磨鬼】（魔尊）（已阵亡）</font></br>"; 	
 } 
 $tttid=354;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -5031,11 +4852,7 @@ include("maptop.php");//地图顶端
 $tttpdid1=353;
 $tttpdid2=354;
 $tttpdid3=355;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -5045,7 +4862,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 } 
 
 $tttid=355;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -5069,7 +4886,7 @@ $map05="";//出口左
 $map06="";//出口右
 include("maptop.php");//地图顶端
 $tttid=356;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -5081,7 +4898,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>【刀锯�
 echo "<font color=red>【刀锯鬼】（魔尊）（已阵亡）</font></br>"; 	
 } 
 $tttid=357;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -5108,11 +4925,7 @@ include("maptop.php");//地图顶端
 $tttpdid1=356;
 $tttpdid2=357;
 $tttpdid3=358;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -5123,7 +4936,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=358;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -5147,7 +4960,7 @@ $map05="";//出口左
 $map06="";//出口右
 include("maptop.php");//地图顶端
 $tttid=359;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -5159,7 +4972,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>【无边�
 echo "<font color=red>【无边鬼】（魔尊）（已阵亡）</font></br>"; 	
 } 
 $tttid=360;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -5186,11 +4999,7 @@ include("maptop.php");//地图顶端
 $tttpdid1=359;
 $tttpdid2=360;
 $tttpdid3=361;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
 $cmid=$cmid+1;
 $cdid[]=$cmid;
 $clj[]=4;
@@ -5201,7 +5010,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=361;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -5225,7 +5034,7 @@ $map05="";//出口左
 $map06="";//出口右
 include("maptop.php");//地图顶端
 $tttid=362;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -5237,7 +5046,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>【无尽�
 echo "<font color=red>【无尽鬼】（魔尊）（已阵亡）</font></br>"; 	
 } 
 $tttid=363;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;
@@ -5264,12 +5073,8 @@ include("maptop.php");//地图顶端
 $tttpdid1=362;
 $tttpdid2=363;
 $tttpdid3=364;
-include("./ini/hd_ini.php");
-$pdid1=($iniFile->getItem('活动次数',$tttpdid1));
-$pdid2=($iniFile->getItem('活动次数',$tttpdid2));
-$pdid3=($iniFile->getItem('活动次数',$tttpdid3));
-if ($pdid1>=2&&$pdid2>=2&$pdid3>=2) {
-	echo "<font color=red>进入【通天塔混沌魔尊一层】（封印中）</font></a>"."<br>";
+if (xiyou_challenge_floor_complete($challengeCounts, array($tttpdid1, $tttpdid2, $tttpdid3))) {
+	echo "<font color=red>今日阴曹地府50层挑战已全部完成！</font><br>";
 	
 	/*
 $cmid=$cmid+1;
@@ -5283,7 +5088,7 @@ echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>进入【�
 
 
 $tttid=364;
-include("./rcrw/ttt.php");
+$hdcs = isset($challengeCounts[$tttid]) && $challengeCounts[$tttid] >= 2 ? 2 : 1;
 if ($hdcs==1&&$hdcs!="") {
 //cmd及超链接值
 $cmid=$cmid+1;

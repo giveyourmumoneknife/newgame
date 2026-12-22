@@ -1,5 +1,17 @@
 <?php
 
+require_once __DIR__ . '/../rcrw/challenge_state.php';
+$challengeObjective = xiyou_challenge_objective($npcc);
+if ($challengeObjective) {
+    include __DIR__ . '/../sql/mysql.php';
+    try {
+        xiyou_challenge_record_boss($conn, $wjid, $challengeObjective);
+    } catch (Exception $error) {
+        error_log($error->getMessage());
+        echo '挑战进度保存失败，请刷新确认。<br>';
+    }
+    return;
+}
 
 if($npcc >=738&&$npcc <=787||$npcc >=768&&$npcc <=797||$npcc >=801&&$npcc <=920||$npcc >=1017&&$npcc <=1076||$npcc >=1142&&$npcc <=1201||$npcc >=1211&&$npcc <=1313){//通天塔怪物id
 
