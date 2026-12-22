@@ -1,286 +1,128 @@
 <?php
-
-
-//阻塞代码防止出现脏数据
-$ininalock=$wjid."_lock".".txt";
-include("./ini/zsini.php");
-if($zsspd==1){
-$npcc1=$npcc;
-$sjcs=5;
-include("./ini/cl_ini.php");
-
-
-
-
-$npcc=$npcc1;
-
-if($npcc ==1){
-
-//需要扣得材料
-$cl1=22;
-$cl2=23;
-$cl3=24;
-$cl4=25;
-$cl5=26;
-$cl6=27;
-//需要扣得材料
-
-//得到的材料
-$cll1=31;
-$cll2=32;
-$cll3=33;
-$cll4=34;
-$cll5=35;
-$cll6=36;
-
-
-$clpl="<font color=red>对不起你的1级红黄蓝宝石水晶任意一样不满足5个</font><br>";
-include("./pz/ini_pzz028.php");//调用材料批量兑换
-
-
-
-} elseif($npcc ==2){
-
-//需要扣得材料
-$cl1=28;
-$cl2=29;
-$cl3=30;
-//需要扣得材料
-
-//得到的材料
-$cll1=37;
-$cll2=38;
-$cll3=39;
-
-$clpl="<font color=red>对不起你的1级金刚佛印玄武石任意一样不满足5个</font><br>";
-include("./pz/ini_pzz028.php");//调用材料批量兑换
-
-} elseif($npcc ==3){
-
-
-//需要扣得材料
-$cl1=31;
-$cl2=32;
-$cl3=33;
-$cl4=34;
-$cl5=35;
-$cl6=36;
-//需要扣得材料
-
-//得到的材料
-$cll1=40;
-$cll2=41;
-$cll3=42;
-$cll4=43;
-$cll5=44;
-$cll6=45;
-
-
-$clpl="<font color=red>对不起你的2级红黄蓝宝石水晶任意一样不满足5个</font><br>";
-include("./pz/ini_pzz028.php");//调用材料批量兑换
-
-
-
-} elseif($npcc ==4){
-
-//需要扣得材料
-$cl1=37;
-$cl2=38;
-$cl3=39;
-//需要扣得材料
-
-//得到的材料
-$cll1=46;
-$cll2=47;
-$cll3=48;
-
-$clpl="<font color=red>对不起你的2级金刚佛印玄武石任意一样不满足5个</font><br>";
-include("./pz/ini_pzz028.php");//调用材料批量兑换
-
-} elseif($npcc ==5){
-
-
-//需要扣得材料
-$cl1=40;
-$cl2=41;
-$cl3=42;
-$cl4=43;
-$cl5=44;
-$cl6=45;
-//需要扣得材料
-
-//得到的材料
-$cll1=49;
-$cll2=50;
-$cll3=51;
-$cll4=52;
-$cll5=53;
-$cll6=54;
-
-
-$clpl="<font color=red>对不起你的3级红黄蓝宝石水晶任意一样不满足5个</font><br>";
-include("./pz/ini_pzz028.php");//调用材料批量兑换
-
-
-
-} elseif($npcc ==6){
-
-//需要扣得材料
-$cl1=46;
-$cl2=47;
-$cl3=48;
-//需要扣得材料
-
-//得到的材料
-$cll1=55;
-$cll2=56;
-$cll3=57;
-
-$clpl="<font color=red>对不起你的3级金刚佛印玄武石任意一样不满足5个</font><br>";
-include("./pz/ini_pzz028.php");//调用材料批量兑换
-
-
-} elseif($npcc ==7){
-
-
-//需要扣得材料
-$cl1=49;
-$cl2=50;
-$cl3=51;
-$cl4=52;
-$cl5=53;
-$cl6=54;
-//需要扣得材料
-
-//得到的材料
-$cll1=58;
-$cll2=59;
-$cll3=60;
-$cll4=61;
-$cll5=62;
-$cll6=63;
-
-
-$clpl="<font color=red>对不起你的4级红黄蓝宝石水晶任意一样不满足5个</font><br>";
-include("./pz/ini_pzz028.php");//调用材料批量兑换
-
-
-
-} elseif($npcc ==8){
-
-//需要扣得材料
-$cl1=55;
-$cl2=56;
-$cl3=57;
-//需要扣得材料
-
-//得到的材料
-$cll1=64;
-$cll2=65;
-$cll3=66;
-
-$clpl="<font color=red>对不起你的5级金刚佛印玄武石任意一样不满足5个</font><br>";
-include("./pz/ini_pzz028.php");//调用材料批量兑换
-
-
-} elseif($npcc ==9){
-
-
-//需要扣得材料
-$cl1=58;
-$cl2=59;
-$cl3=60;
-$cl4=61;
-$cl5=62;
-$cl6=63;
-//需要扣得材料
-
-//得到的材料
-$cll1=67;
-$cll2=68;
-$cll3=69;
-$cll4=70;
-$cll5=71;
-$cll6=72;
-
-
-$clpl="<font color=red>对不起你的5级红黄蓝宝石水晶任意一样不满足5个</font><br>";
-include("./pz/ini_pzz028.php");//调用材料批量兑换
-
-
-
-} elseif($npcc ==10){
-
-//需要扣得材料
-$cl1=64;
-$cl2=65;
-$cl3=66;
-//需要扣得材料
-
-//得到的材料
-$cll1=73;
-$cll2=74;
-$cll3=75;
-
-$clpl="<font color=red>对不起你的3级金刚佛印玄武石任意一样不满足5个</font><br>";
-include("./pz/ini_pzz028.php");//调用材料批量兑换
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-} else{
-echo "<font color=red>没有找到这个页面</font><br>";
-
+require_once __DIR__ . '/../wp/material_gem.php';
+include __DIR__ . '/../sql/mysql.php';
+
+$gemRecipe = is_scalar($npcc) ? (string) $npcc : '';
+$gemSources = array();
+$gemMode = 'upgrade';
+$isBatch = preg_match('/^(?:[1-9]|10)$/D', $gemRecipe) === 1;
+if ($isBatch && xiyou_gem_location($wjid, 1, 15)) {
+    $gemSources = xiyou_material_gem_group((int) $gemRecipe);
+} elseif (preg_match('/^(upgrade|decompose)_([0-9]{2})$/D', $gemRecipe, $match)
+    && xiyou_gem_location($wjid, 23, 32)) {
+    $gemMode = $match[1];
+    $gemSource = (int) $match[2];
+    if (($gemMode === 'upgrade' && $gemSource >= 22 && $gemSource <= 66)
+        || ($gemMode === 'decompose' && $gemSource >= 31 && $gemSource <= 75)) {
+        $gemSources = array($gemSource);
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-echo "<br>";
-
-
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=2;
-$npc[]=0;
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>返回游戏</font></a>"."<br>";
-
-echo "<font color=black>----------------------</font>"."<br>";
-//cmd及超链接值
-include("fhgame.php");
-
-
-} else{	
+$gemNotice = '';
+$gemResult = null;
+$submitted = isset($_POST['gem_confirm']);
+if (!$gemSources) {
+    $gemNotice = '请选择有效的宝石配方并前往对应的宝石处理地点。';
+} elseif ($submitted) {
+    $validPost = isset($_POST['gem_recipe']) && $_POST['gem_recipe'] === $gemRecipe && $_POST['gem_confirm'] === '1';
+    $quantity = null;
+    $signature = null;
+    if ($isBatch) {
+        $signature = isset($_POST['gem_signature']) && is_string($_POST['gem_signature']) ? $_POST['gem_signature'] : '';
+        $validPost = $validPost && preg_match('/^[a-f0-9]{64}$/D', $signature);
+    } else {
+        $postedQuantity = isset($_POST['gem_quantity']) ? $_POST['gem_quantity'] : null;
+        $validPost = $validPost && is_string($postedQuantity) && preg_match('/^[1-9][0-9]{0,9}$/D', $postedQuantity)
+            && (float) $postedQuantity <= 2147483647;
+        if ($validPost) {
+            $quantity = (int) $postedQuantity;
+        }
+    }
+    if (!$validPost) {
+        $gemNotice = '宝石操作信息已变化，请重新选择。';
+    } else {
+        $gemLock = xiyou_template_lock(__DIR__ . '/../ache/' . (int) $wjid . '/' . (int) $wjid . '_lock.txt');
+        if (!$gemLock) {
+            $gemNotice = '背包正在处理中，请稍后重试。';
+        } else {
+            try {
+                $gemResult = xiyou_material_gem_apply($conn, $wjid, $gemSources, $gemMode, $quantity, $signature);
+                if (isset($gemResult['error'])) {
+                    $gemNotice = $gemResult['error'];
+                } else {
+                    echo '宝石' . ($gemMode === 'upgrade' ? '合成' : '分解') . '成功：<br>';
+                    foreach ($gemResult['plan'] as $conversion) {
+                        echo '消耗' . xiyou_material_gem_name($conversion['source']) . 'x' . $conversion['spent'] . '，获得';
+                        echo xiyou_material_gem_name($conversion['target']) . 'x' . $conversion['received'] . '<br>';
+                    }
+                }
+            } catch (Exception $error) {
+                error_log($error->getMessage());
+                $gemNotice = '宝石操作未能完成，请刷新后核对物品。';
+            } finally {
+                xiyou_template_unlock($gemLock);
+            }
+        }
+    }
 }
-//解锁当前使用的ini
-include("./ini/jsini.php");
-//解锁当前使用的ini
-
-
-?>
+if ($gemNotice !== '') {
+    echo htmlspecialchars($gemNotice, ENT_QUOTES, 'UTF-8') . '<br>';
+}
+if ($gemSources && (!$gemResult || isset($gemResult['error']))) {
+    try {
+        $stock = xiyou_material_gem_quantities(xiyou_material_gem_rows($conn, $wjid));
+        $plan = xiyou_material_gem_plan($stock, $gemSources, $gemMode);
+        if (!$plan) {
+            echo '背包中没有满足条件的宝石。<br>';
+        } else {
+            $cmid++;
+            $cdid[] = $cmid;
+            $clj[] = 304;
+            $npc[] = $gemRecipe;
+            $action = "xy.php?uid=$wjid&amp;cmd=$cmid&amp;sid=" . rawurlencode($a1);
+            if ($isBatch) {
+                echo '本次一键合成：<br>';
+                foreach ($plan as $conversion) {
+                    echo xiyou_material_gem_name($conversion['source']) . 'x' . $conversion['spent'] . ' → ';
+                    echo xiyou_material_gem_name($conversion['target']) . 'x' . $conversion['received'] . '<br>';
+                }
+            } else {
+                $conversion = $plan[0];
+                $unitCost = $gemMode === 'upgrade' ? 5 : 1;
+                $unitGain = $gemMode === 'upgrade' ? 1 : 4;
+                $maximum = (int) ($conversion['spent'] / $unitCost);
+                echo '每份：' . xiyou_material_gem_name($conversion['source']) . 'x' . $unitCost . ' → ';
+                echo xiyou_material_gem_name($conversion['target']) . 'x' . $unitGain . '<br>';
+                echo '最多可处理' . $maximum . '份。<br>';
+            }
+            ?>
+            <form action="<?php echo $action; ?>" method="post">
+                <input type="hidden" name="gem_confirm" value="1">
+                <input type="hidden" name="gem_recipe" value="<?php echo htmlspecialchars($gemRecipe, ENT_QUOTES, 'UTF-8'); ?>">
+                <?php if ($isBatch) { ?>
+                    <input type="hidden" name="gem_signature" value="<?php echo xiyou_material_gem_plan_signature($plan); ?>">
+                <?php } else { ?>
+                    份数：<input type="number" name="gem_quantity" value="1" min="1" max="<?php echo $maximum; ?>" id="search" required><br>
+                <?php } ?>
+                <input type="submit" id="search1" value="<?php echo $gemMode === 'upgrade' ? '确认合成' : '确认分解'; ?>">
+            </form>
+            <?php
+        }
+    } catch (Exception $error) {
+        error_log($error->getMessage());
+        echo '暂时无法读取宝石配方。<br>';
+    }
+}
+if ($gemSources) {
+    $cmid++;
+    $cdid[] = $cmid;
+    $clj[] = $isBatch ? 303 : 7;
+    $npc[] = $isBatch ? 0 : ($gemMode === 'upgrade' ? 284 : 285);
+    echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>返回宝石处理</a><br>";
+}
+$cmid++;
+$cdid[] = $cmid;
+$clj[] = 2;
+$npc[] = 0;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>返回游戏</a><br>";
+echo '----------------------<br>';
+include __DIR__ . '/fhgame.php';

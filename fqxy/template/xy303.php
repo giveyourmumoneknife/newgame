@@ -1,86 +1,36 @@
 <?php
+require_once __DIR__ . '/../wp/material_gem.php';
+include __DIR__ . '/../sql/mysql.php';
 
-
- echo "<font color=red>温馨提示:所有宝石升级全部为五升一全部最大化升请把要保留的宝石存在仓库</font>"."<br>"; 
-
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=304;
-$npc[]=1;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>1级红黄蓝宝石水晶一键升级</font></a>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=304;
-$npc[]=2;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>1级金刚佛印玄武石一键升级</font></a>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=304;
-$npc[]=3;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>2级红黄蓝宝石水晶一键升级</font></a>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=304;
-$npc[]=4;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>2级金刚佛印玄武石一键升级</font></a>"."<br>";
-
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=304;
-$npc[]=5;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>3级红黄蓝宝石水晶一键升级</font></a>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=304;
-$npc[]=6;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>3级金刚佛印玄武石一键升级</font></a>"."<br>";
-
-
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=304;
-$npc[]=7;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>4级红黄蓝宝石水晶一键升级</font></a>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=304;
-$npc[]=8;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>4级金刚佛印玄武石一键升级</font></a>"."<br>";
-
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=304;
-$npc[]=9;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>5级红黄蓝宝石水晶一键升级</font></a>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=304;
-$npc[]=10;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>5级金刚佛印玄武石一键升级</font></a>"."<br>";
-
-
-echo "<br>";
-
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=2;
-$npc[]=0;//需要改动
-echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>返回游戏</font></a>"."<br>";
-echo "<font color=black>----------------------</font>"."<br>";
-//cmd及超链接值
-include("fhgame.php");
-
-
-
-?>
+if (!xiyou_gem_location($wjid, 1, 15)) {
+    echo '请前往长安城青龙大街的宝石合成处。<br>';
+} else {
+    echo '材料宝石合成<br>同类同级宝石5个可合成高一级宝石1个，最高六级。<br>';
+    try {
+        $stock = xiyou_material_gem_quantities(xiyou_material_gem_rows($conn, $wjid));
+        for ($group = 1; $group <= 10; $group++) {
+            $level = (int) floor(($group - 1) / 2) + 1;
+            $family = $group % 2 === 1 ? '红黄蓝宝石及水晶' : '金刚佛印玄武石';
+            $plan = xiyou_material_gem_plan($stock, xiyou_material_gem_group($group), 'upgrade');
+            $amount = 0;
+            foreach ($plan as $conversion) {
+                $amount += $conversion['received'];
+            }
+            $cmid++;
+            $cdid[] = $cmid;
+            $clj[] = 304;
+            $npc[] = $group;
+            echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>" . $level . '级' . $family . '（可合成' . $amount . '个）</a><br>';
+        }
+    } catch (Exception $error) {
+        error_log($error->getMessage());
+        echo '暂时无法读取背包，请稍后重试。<br>';
+    }
+}
+$cmid++;
+$cdid[] = $cmid;
+$clj[] = 2;
+$npc[] = 0;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>返回游戏</a><br>";
+echo '----------------------<br>';
+include __DIR__ . '/fhgame.php';

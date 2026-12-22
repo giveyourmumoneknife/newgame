@@ -5947,31 +5947,15 @@ $npc[]=$npcc;echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=bl
 
   } elseif ($npcc==284) {
 $npcname="宝石升级";
-$npctake="宝石升级设计中";
-echo "<font color=red>$npcname</font>"."<br>";
-echo "<font color=black>$npctake</font>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=10;
-$npc[]=0;
-//echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>攻击$npcname</font></a>"."<br>";
-//
+echo "<font color=red>$npcname</font><br>";
+$gemNpcMode='upgrade';
+include __DIR__ . '/../template/material_gem_npc.php';
 
   } elseif ($npcc==285) {
 $npcname="宝石分解";
-$npctake="宝石分解设计中";
-echo "<font color=red>$npcname</font>"."<br>";
-echo "<font color=black>$npctake</font>"."<br>";
-//cmd及超链接值
-$cmid=$cmid+1;
-$cdid[]=$cmid;
-$clj[]=10;
-$npc[]=0;
-//echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=blue>攻击$npcname</font></a>"."<br>";
-//
-
-
+echo "<font color=red>$npcname</font><br>";
+$gemNpcMode='decompose';
+include __DIR__ . '/../template/material_gem_npc.php';
 
   } elseif ($npcc==286) {
 $npcname="守护天神";
