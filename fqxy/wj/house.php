@@ -68,3 +68,75 @@ function xiyou_rename_house($connection, $playerId, $houseId, $name)
     }
     return true;
 }
+
+function xiyou_furniture_type($furnitureId)
+{
+    $types = array(
+        1 => array(1, 2, 3, 4, 5, 6, 7, 22, 25, 36, 37),
+        2 => array(8, 9, 10, 11, 12, 13, 14, 23, 26, 27, 38, 39),
+        3 => array(15, 16, 17, 18, 19, 20, 21, 24, 28, 29, 30, 31, 32, 33, 34, 35, 40, 41)
+    );
+    foreach ($types as $type => $ids) {
+        if (in_array((int) $furnitureId, $ids, true)) {
+            return $type;
+        }
+    }
+    return 0;
+}
+
+function xiyou_furniture_level_cap($furnitureId, $type)
+{
+    $caps = array(1 => 3, 2 => 5, 3 => 10);
+    if (!isset($caps[(int) $type]) || xiyou_furniture_type($furnitureId) !== (int) $type) {
+        return 0;
+    }
+    if (in_array((int) $furnitureId, array(22, 23, 24, 36, 37, 38, 39, 40, 41), true)) {
+        return 1;
+    }
+    return $caps[(int) $type];
+}
+
+function xiyou_house_furniture($connection, $playerId, $furnitureId)
+{
+    $table = 'jj' . (int) $playerId;
+    $furnitureId = (int) $furnitureId;
+    $result = mysql_query("SELECT jjid,jjdj,jjbf FROM $table WHERE jjid=$furnitureId", $connection);
+    return $result ? mysql_fetch_assoc($result) : null;
+}
+
+function xiyou_furniture_invalidate($playerId, $attributes = true)
+{
+    $directory = __DIR__ . '/../ache/' . (int) $playerId;
+    $files = $attributes ? array('jj.ini', 'ztt.ini') : array('jj.ini');
+    foreach ($files as $name) {
+        $path = $directory . '/' . $name;
+        if (is_file($path) && !unlink($path)) {
+            throw new RuntimeException('无法更新家具缓存');
+        }
+    }
+}
+
+function xiyou_furniture_place($connection, $playerId, $furnitureId, $placed)
+{
+    $house = xiyou_owned_house($connection, $playerId);
+    if (!$house || !xiyou_inside_own_house($playerId, $house['fzfl'])) {
+        return '请在自己的住宅中管理家具。';
+    }
+    $furnitureId = (int) $furnitureId;
+    $furniture = xiyou_house_furniture($connection, $playerId, $furnitureId);
+    if (!$furniture) {
+        return '你尚未拥有这件家具。';
+    }
+    if ($placed && xiyou_furniture_type($furnitureId) !== (int) $house['fzfl']) {
+        return '这件家具与住宅类型不匹配。';
+    }
+    $expected = $placed ? 2 : 1;
+    $table = 'jj' . (int) $playerId;
+    $result = mysql_query("UPDATE $table SET jjbf=$expected WHERE jjid=$furnitureId", $connection);
+    if (!$result) {
+        return '家具操作失败，请稍后重试。';
+    }
+    // The next house/character page rebuilds both caches from saved furniture.
+    xiyou_furniture_invalidate($playerId);
+    return $placed ? '家具已摆放。' : '家具已取消摆放。';
+}
