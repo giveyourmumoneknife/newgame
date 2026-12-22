@@ -214,6 +214,21 @@ $djmg=$djmg+$zbmg;
 //防御
 $djfy=$djfy+$zbfy;
 
+require_once __DIR__ . '/../wp/pet_skills.php';
+include("./sql/mysql.php");
+try {
+    $skillPet = xiyou_pet_skill_pet($conn, $wjid, $cwidd);
+    if ($skillPet) {
+        $skillMask = (int) $skillPet['cwskills'];
+        $maxhp += xiyou_pet_skill_bonus($maxhp, $skillMask, 1);
+        $djgj += xiyou_pet_skill_bonus($djgj, $skillMask, 2);
+        $djmg += xiyou_pet_skill_bonus($djmg, $skillMask, 4);
+        $djfy += xiyou_pet_skill_bonus($djfy, $skillMask, 8);
+    }
+} catch (Exception $error) {
+    error_log($error->getMessage());
+}
+
 
 
 

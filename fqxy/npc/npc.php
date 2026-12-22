@@ -7281,7 +7281,14 @@ $npc[]=$npcc;echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'><font color=bl
 
 
 
-echo "宠物技能书还在努力建设中....."."<br>";
+require_once __DIR__ . '/../wp/pet_skill_catalog.php';
+foreach (xiyou_pet_skill_books() as $bookId => $book) {
+    $cmid++;
+    $cdid[] = $cmid;
+    $clj[] = 687;
+    $npc[] = $bookId;
+    echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>" . xiyou_pet_skill_book_name($book) . '</a>（500万银两，' . $book['attribute'] . '+5%）<br>';
+}
 
 
 //

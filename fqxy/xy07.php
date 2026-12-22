@@ -225,6 +225,12 @@ include("template/xy685.php");//详情
 } elseif($cmdd==686){
 include("template/xy686.php");//装备部位精炼
 
+} elseif($cmdd==687){
+include("template/xy687.php");//宠物技能书购买
+
+} elseif($cmdd==688){
+include("template/xy688.php");//宠物技能书学习
+
 
 } else{
 } 

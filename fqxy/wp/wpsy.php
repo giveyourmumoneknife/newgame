@@ -37,6 +37,14 @@ include("wpsy10.php");
 } elseif($npcc >=1001&&$npcc<=1100){
 include("wpsy11.php");
 
+} elseif($npcc >=1107&&$npcc<=1110){
+echo '请在宠物详情的技能书页面选择学习。<br>';
+$cmid++;
+$cdid[] = $cmid;
+$clj[] = 362;
+$npc[] = 0;
+echo "<a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>查看宠物列表</a><br>";
+
 } else{
 include("wpsyts.php");
 }

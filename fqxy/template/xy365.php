@@ -85,6 +85,12 @@ $zbid=$cwidd;
 include("./wj/cwztt.php");
 echo "<font color=red>品种：".$cw01x."</font>";
 
+$cmid++;
+$cdid[] = $cmid;
+$clj[] = 688;
+$npc[] = $cwidd;
+echo " <a href='xy.php?uid=$wjid&&cmd=$cmid&&sid=$a1'>技能书</a>";
+
 
 $zbid=$cwidd;
 //cmd及超链接值

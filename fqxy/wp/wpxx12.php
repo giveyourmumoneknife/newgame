@@ -78,6 +78,18 @@ $wpfl=4;//分类
 
 
 
+} elseif($npcc >=1107 && $npcc <=1110){
+require_once __DIR__ . '/pet_skill_catalog.php';
+$skillBooks = xiyou_pet_skill_books();
+$skillBook = $skillBooks[$npcc];
+$wpmz=xiyou_pet_skill_book_name($skillBook);
+$wpms='在宠物详情的技能书页面学习，永久提高该宠物' . $skillBook['attribute'] . '5%，同一技能仅能学习一次。';
+$wpjd=0;
+$wpjg=1000;
+$wpdj=1;
+$wpzl=1;
+$wpbd=0;
+$wpfl=4;
 } else{
 
 
