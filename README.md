@@ -22,13 +22,15 @@
 
 ### Windows 本地开发
 
-本机独立运行环境位于 `%LOCALAPPDATA%\XiyouDev`，其中包含 PHP、MySQL 和已初始化的数据库目录。手动启动时，在项目根目录运行：
+本机独立运行环境位于 `%LOCALAPPDATA%\XiyouDev`，其中包含 PHP、MySQL 和已初始化的数据库目录。双击项目根目录的 `一键启停.bat`，选择 1 启动、2 停止、3 查看状态。启动和停止会同时管理本项目的 PHP 网页服务与本地 MySQL 实例。
+
+需要在前台观察 PHP 输出时，也可以在项目根目录运行：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\dev\start.ps1
 ```
 
-然后访问 [http://127.0.0.1:8080/](http://127.0.0.1:8080/)。Web 和数据库默认使用本机 8080、3307 端口，按 Ctrl+C 可以结束 Web 服务。
+然后访问 [http://127.0.0.1:8080/](http://127.0.0.1:8080/)。Web 和数据库默认使用本机 8080、3307 端口，前台运行时按 Ctrl+C 可以结束 Web 服务。使用批处理的停止选项可以同时关闭数据库服务。
 
 `ache`、`fqxy/ache` 目录保存验证、地图、经验、血量等玩家数据。备份存档时应同时保留这些目录和 MySQL 数据库。
 
