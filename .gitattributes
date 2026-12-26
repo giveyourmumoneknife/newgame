@@ -8,3 +8,4 @@
 *.godot text eol=lf
 *.png binary
 *.ogg binary
+*.html text eol=lf

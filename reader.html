@@ -1,0 +1,2348 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>万象深渊 · 开发文档 V0.1</title>
+<style>
+:root{--bg:#f7f5ee;--ink:#192f35;--muted:#5b6867;--accent:#226860;--orange:#96552e;--line:#d6d9d0;--tint:#e9eee7;--surface:#fffdf9;--serif:"Source Han Serif SC","Noto Serif SC","Songti SC","SimSun",serif}
+*{box-sizing:border-box}body{margin:0;font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:var(--ink);background:var(--bg);text-rendering:optimizeLegibility}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dd9254;outline-offset:2px}#line{height:3px;position:fixed;z-index:6;top:0;left:0;background:#ddac6a;pointer-events:none}
+.shell{display:grid;grid-template-columns:278px minmax(0,1fr);max-width:1600px;margin:auto}
+aside{position:sticky;align-self:start;top:0;height:100vh;overflow:auto;background:#14272e;color:#fff;padding:36px 23px;display:flex;flex-direction:column;gap:19px}
+.logo{display:flex;align-items:center;gap:14px;color:#f3dfb4}.logo b{font-size:23px;font-family:var(--serif);letter-spacing:3px;line-height:1.4}.logo small{display:block;letter-spacing:4px;font-size:11px;color:#b9c8c5;margin-top:3px}.logo svg{width:38px}
+.search{margin-top:9px;position:relative}#q{border:1px solid #49616a;border-radius:5px;outline-offset:3px;width:100%;height:43px;background:#1d343d;color:#fbf4e4;font-size:14px;padding:0 12px}#q::placeholder{color:#afbfbe}
+#matches{display:none}#matches.on{display:block}.result{display:block;color:#f3dfb4;padding:10px 5px;font-size:14px;border-bottom:1px solid #455961;line-height:1.6}.result small{font-size:12px;color:#a7c1bf;display:block;margin-top:3px;overflow-wrap:anywhere}
+nav{padding-top:7px}nav small{display:block;font-size:11px;color:#9cb4b5;letter-spacing:3px;margin:0 0 10px 8px}.ch{display:flex;align-items:baseline;gap:12px;padding:12px 8px;font-size:14px;line-height:1.5;color:#cad6d6;border-left:2px solid transparent}.ch i{font-family:Georgia,serif;font-style:normal;font-size:14px;color:#bfa77e}.ch:hover,.ch.active{background:#223d43;color:#fff4df;border-color:#d3aa68;text-decoration:none}.asideFooter{margin-top:auto;padding-top:15px;border-top:1px solid #40565b;color:#b8c9c6;font-size:12px;line-height:2}.asideFooter button,.mobile button{border:none;padding:0;background:none;color:#edcf96}.asideFooter button+button{margin-left:15px}main{padding:28px clamp(25px,4vw,70px) 70px;min-width:0}
+.mast{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;font-size:12px;letter-spacing:1.3px;color:var(--muted)}.mast span{letter-spacing:1px}
+.hero{position:relative;isolation:isolate;overflow:hidden;color:#fff8e8;border-radius:4px;background:#10252e;padding:clamp(30px,4vw,64px);min-height:300px;display:flex;flex-direction:column;justify-content:center}
+.panorama{position:absolute;width:100%;height:100%;inset:0;z-index:-1}.hero b{color:#e9c484;letter-spacing:3px;font-size:13px;font-weight:500}.hero h1{font-family:var(--serif);font-size:clamp(46px,4.6vw,75px);letter-spacing:8px;margin:20px 0 15px;line-height:1.17}.hero p{color:#dbebe5;margin:0;font-size:15px;letter-spacing:3px}.hero:after{content:"";position:absolute;inset:10px;border:1px solid #ddc08253;pointer-events:none}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:27px 0 32px;gap:0;border-bottom:1px solid var(--line);padding-bottom:24px}.facts div{border-left:1px solid var(--line);padding-left:24px}.facts div:first-child{border:0;padding-left:4px}.facts strong{font-size:26px;display:block;font-family:Georgia,var(--serif);font-weight:500;color:var(--accent)}.facts span{color:var(--muted);font-size:13px;display:block;margin-top:6px}
+.intro{max-width:1040px;margin:auto}.intro p{text-wrap:pretty;font-size:16px;line-height:1.93}.intro b{color:var(--orange)}.links{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}.links a{border-bottom:1px solid var(--accent);padding:4px 0;font-weight:600;margin-right:18px;font-size:14px}
+article{margin:50px auto 0;max-width:1040px;padding-top:20px;border-top:2px solid var(--accent);font-size:16px;overflow-wrap:anywhere;line-height:1.94}
+header{display:flex;align-items:center;gap:22px;margin-bottom:20px}header label{font-size:14px;color:var(--orange);letter-spacing:2px}h2{font-family:var(--serif);font-size:clamp(26px,2.3vw,38px);line-height:1.35;margin:0}h3{font-size:22px;line-height:1.5;letter-spacing:.35px;margin:30px 0 13px}h3 span{font-family:Georgia;font-weight:400;color:var(--orange);padding-right:13px}h4{font-size:18px;margin:20px 0 7px;color:var(--accent)}p{margin:13px 0}strong{color:var(--ink)}article blockquote{border-left:3px solid #bd8e57;margin:14px 0 22px;padding:1px 21px;background:var(--tint);color:var(--ink)}article blockquote strong{color:var(--orange)}ol,ul{padding-left:1.65em;margin:15px 0}li{padding-left:.25em;margin:8px 0}li::marker{color:var(--accent);font-weight:bold}.subtoc{display:flex;gap:4px 19px;flex-wrap:wrap;font-size:13px;padding:5px 0 16px;border-bottom:1px dashed var(--line);color:var(--accent)}
+.wide{overflow:auto;border:1px solid var(--line);margin:18px 0 23px;border-radius:4px;scrollbar-width:thin}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.78;text-align:left;min-width:590px}th{background:#29464b;color:#f6f0dd;font-size:13px;font-weight:500;letter-spacing:.5px}td,th{padding:11px 14px;vertical-align:top}td{border-bottom:1px solid var(--line)}tr:last-child td{border:0}td:first-child,th:first-child{min-width:104px}td:first-child{color:var(--accent);font-weight:600}tbody tr:nth-child(odd){background:var(--surface)}tbody tr:hover{background:var(--tint)}
+pre{white-space:pre;overflow:auto;padding:24px;background:#14292e;color:#d4e8dd;border-radius:4px;font-size:14px;line-height:1.7}code{font-family:Consolas,"Microsoft YaHei",monospace}p code,li code,td code{font-size:.94em;color:var(--accent);background:var(--tint);padding:2px 4px;border-radius:2px}section,article{scroll-margin-top:22px}.calc{margin:24px 0;padding:23px 25px;background:var(--tint);border:1px solid var(--line);border-radius:5px}.calcTitle{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.calcTitle span,.calc small{font-size:12px;color:var(--muted)}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:12px}.controls label{font-size:13px}.controls input,.controls select{display:block;width:100%;margin-top:4px;border:1px solid var(--line);background:var(--surface);border-radius:3px;padding:8px;height:46px;font-size:15px}#out{display:flex;flex-wrap:wrap;gap:10px 30px;margin:18px 0 5px}#out span{font-size:13px;color:var(--muted)}#out b{display:block;font-family:Georgia;font-size:24px;color:var(--accent);line-height:1.3}
+.mobile,.veil{display:none}footer{border-top:1px solid var(--line);padding-top:25px;margin-top:50px;color:var(--muted);font-size:13px}footer a{float:right}
+.night{--bg:#18282e;--ink:#e9e8df;--muted:#b2c3c7;--accent:#8ad3c4;--orange:#ffbf76;--line:#385054;--tint:#223940;--surface:#1d3038}
+@media(max-width:1100px){.shell{grid-template-columns:245px minmax(0,1fr)}aside{padding:23px 14px}main{padding:24px}.hero{min-height:256px}.hero:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,#11232cd9 10%,transparent 75%)}.hero>*:not(svg){position:relative}.facts div{padding-left:12px}}
+@media(max-width:920px){.shell{display:block}.mobile{display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:sticky;top:0;z-index:3;height:51px;background:#14272e;color:#ffefc8;font-size:14px}.mobile span{font:14px Georgia}.mast{display:none}aside{display:none;position:fixed;left:0;bottom:0;top:0;width:min(310px,85vw);height:100dvh;z-index:5;padding:22px}.open aside{display:flex}.open .veil{display:block;position:fixed;inset:0;background:#0007;z-index:4}article,section{scroll-margin-top:70px}main{padding:18px}.facts span{font-size:12px}.facts strong{font-size:23px}}
+@media(max-width:610px){.hero{min-height:220px;padding:28px 21px}.hero h1{font-size:38px;letter-spacing:4px}.hero b{font-size:11px;letter-spacing:1px}.hero p{font-size:13px;letter-spacing:.5px}.hero .panorama{width:130%;left:2%}.hero:before{background:linear-gradient(90deg,#10222bf6 4%,#10222bbe 51%,transparent 100%)}.facts{grid-template-columns:1fr 1fr;row-gap:16px;margin:21px 0;padding-bottom:19px}.facts div:nth-child(odd){border:0;padding-left:6px}.facts strong{font-size:22px}.intro p,article{font-size:15px}.links{gap:8px}.links a{font-size:13px;margin-right:8px}header{display:block}header label{display:block;margin-bottom:8px}h3{font-size:19px}h2{font-size:25px}.controls{grid-template-columns:1fr 1fr}.controls label:first-child{grid-column:1/-1}.calc{padding:15px}.calcTitle{gap:4px}.wide:after{content:"向左滑动查看完整表格 →";display:block;font-size:11px;padding:5px 12px;color:var(--muted)}pre{font-size:13px;padding:14px}.subtoc{gap:4px 13px}article blockquote{padding:1px 14px}}
+@page{size:A4;margin:16mm}
+@media print{body,.night{--bg:white;--ink:#18282e;--line:#ccc;--muted:#34444b;--accent:#214a48;--orange:#6e3d1a;--surface:white;--tint:#f2f4f3}body{background:white;print-color-adjust:exact}aside,.links,.mobile,#line,.veil,.calc,.subtoc,footer,.wide:after{display:none!important}.shell{display:block}main{padding:0}.hero{min-height:240px}article{break-before:page;font-size:10pt;line-height:1.62;margin-top:0}.wide,pre{overflow:visible}pre{white-space:pre-wrap;font-size:8pt;break-inside:avoid}table{min-width:0;font-size:8pt}th{font-size:8pt}th,td{padding:5pt}th:first-child,td:first-child{min-width:0}tr,blockquote{break-inside:avoid}header,h3,h4{break-after:avoid}h3{font-size:14pt}h2{font-size:21pt}}
+</style>
+</head>
+<body id="top">
+<div id="line"></div><div class="mobile"><button id="open" aria-label="打开目录">☰　章节与搜索</button><a style="color:#f9e4b5" href="#top">万象深渊</a><span>V0.1</span></div>
+<div class="shell">
+<div class="veil"></div>
+<aside>
+<a href="#top" class="logo" aria-label="返回首页"><svg viewBox="0 0 50 64" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M25 2L47 32L25 62L3 32ZM25 13L39 32L25 51L11 32ZM2 32H48M25 1V63"/><circle cx="25" cy="32" r="6" fill="#14272e"/><circle cx="25" cy="32" r="2.4" fill="#d5804d"/></svg><div><b>万象深渊</b><small>游戏开发文档</small></div></a>
+<div class="search"><input type="search" id="q" placeholder="搜索规则、装备或技能" aria-label="搜索全部章节"></div>
+<div id="matches"></div>
+<nav><small>开发目录</small><!-- begin navigation -->
+<a href="#c1" class="ch"><i>01</i>首版定位与玩家旅程</a>
+<a href="#c2" class="ch"><i>02</i>战斗、构筑与宠物</a>
+<a href="#c3" class="ch"><i>03</i>装备、掉落与经济</a>
+<a href="#c4" class="ch"><i>04</i>地图、自动远征与离线结算</a>
+<a href="#c5" class="ch"><i>05</i>星图、终局与造神</a>
+<a href="#c6" class="ch"><i>06</i>界面、交互与视听反馈</a>
+<a href="#c7" class="ch"><i>07</i>Godot 4 工程与数据契约</a>
+<a href="#c8" class="ch"><i>08</i>实施计划、测试与发布</a>
+<!-- end navigation --></nav>
+<div class="asideFooter"><button id="theme">切换深色</button><button id="print">打印</button><br>设计基线　·　V0.1</div>
+</aside>
+<main>
+<div class="mast"><b>游戏设计与工程规格</b><span>GODOT 4　 /　 WINDOWS 单机</span></div>
+<section class="hero"><svg aria-hidden="true" viewBox="0 0 1160 320" preserveAspectRatio="xMaxYMid slice" class="panorama">
+<defs><radialGradient id="sky" cx=".74" cy=".49" r=".69"><stop stop-color="#548080"/><stop offset=".46" stop-color="#24434a"/><stop offset="1" stop-color="#122831"/></radialGradient><linearGradient id="dusk"><stop stop-color="#101f26"/><stop offset=".45" stop-color="#101f26" stop-opacity=".87"/><stop offset=".69" stop-color="#101f26" stop-opacity="0"/></linearGradient></defs>
+<rect fill="url(#sky)" width="1160" height="320"/><g fill="#e6d4a2"><circle cx="1089" cy="176" r="0.7" opacity="0.55"/><circle cx="695" cy="135" r="0.7" opacity="0.55"/><circle cx="296" cy="78" r="1.3" opacity="0.85"/><circle cx="983" cy="141" r="1.3" opacity="0.85"/><circle cx="796" cy="129" r="1.3" opacity="0.7"/><circle cx="155" cy="219" r="1" opacity="0.7"/><circle cx="543" cy="216" r="0.55" opacity="0.55"/><circle cx="934" cy="112" r="0.55" opacity="0.55"/><circle cx="859" cy="240" r="0.7" opacity="0.35"/><circle cx="802" cy="171" r="1" opacity="0.35"/><circle cx="190" cy="61" r="0.45" opacity="0.85"/><circle cx="82" cy="82" r="1.3" opacity="0.55"/><circle cx="896" cy="207" r="0.7" opacity="0.55"/><circle cx="1060" cy="65" r="1.3" opacity="0.7"/><circle cx="1039" cy="172" r="0.7" opacity="0.85"/><circle cx="82" cy="176" r="1.3" opacity="0.7"/><circle cx="761" cy="168" r="0.7" opacity="0.85"/><circle cx="461" cy="225" r="1.3" opacity="0.85"/><circle cx="468" cy="191" r="0.7" opacity="0.7"/><circle cx="907" cy="111" r="0.7" opacity="0.55"/><circle cx="642" cy="224" r="0.7" opacity="0.85"/><circle cx="1007" cy="132" r="0.55" opacity="0.7"/><circle cx="371" cy="211" r="0.7" opacity="0.55"/><circle cx="1056" cy="170" r="0.45" opacity="0.85"/><circle cx="599" cy="88" r="0.55" opacity="0.55"/><circle cx="643" cy="171" r="1" opacity="0.85"/><circle cx="348" cy="24" r="0.55" opacity="0.55"/><circle cx="867" cy="199" r="0.55" opacity="0.85"/><circle cx="749" cy="85" r="1" opacity="0.35"/><circle cx="247" cy="193" r="0.55" opacity="0.55"/><circle cx="810" cy="121" r="1.3" opacity="0.85"/><circle cx="276" cy="68" r="0.7" opacity="0.7"/><circle cx="296" cy="195" r="0.7" opacity="0.7"/><circle cx="864" cy="197" r="0.45" opacity="0.7"/><circle cx="673" cy="206" r="0.45" opacity="0.35"/><circle cx="825" cy="157" r="0.7" opacity="0.7"/><circle cx="40" cy="124" r="0.7" opacity="0.35"/><circle cx="776" cy="200" r="0.45" opacity="0.35"/><circle cx="414" cy="100" r="0.55" opacity="0.85"/><circle cx="639" cy="31" r="1" opacity="0.85"/><circle cx="669" cy="77" r="0.7" opacity="0.55"/><circle cx="192" cy="124" r="0.55" opacity="0.35"/><circle cx="226" cy="88" r="0.7" opacity="0.35"/><circle cx="349" cy="136" r="0.45" opacity="0.7"/><circle cx="602" cy="99" r="1.3" opacity="0.55"/><circle cx="490" cy="229" r="1" opacity="0.35"/><circle cx="1005" cy="121" r="0.45" opacity="0.55"/><circle cx="174" cy="181" r="0.7" opacity="0.85"/><circle cx="88" cy="212" r="0.45" opacity="0.35"/><circle cx="895" cy="175" r="0.55" opacity="0.85"/><circle cx="680" cy="199" r="0.55" opacity="0.85"/><circle cx="552" cy="71" r="1" opacity="0.55"/><circle cx="1048" cy="103" r="1.3" opacity="0.7"/><circle cx="1123" cy="56" r="0.45" opacity="0.85"/><circle cx="190" cy="39" r="1.3" opacity="0.7"/><circle cx="686" cy="52" r="0.55" opacity="0.35"/><circle cx="1105" cy="26" r="1.3" opacity="0.7"/><circle cx="272" cy="118" r="1.3" opacity="0.7"/><circle cx="503" cy="103" r="0.55" opacity="0.85"/><circle cx="752" cy="71" r="1.3" opacity="0.85"/><circle cx="204" cy="222" r="1" opacity="0.7"/><circle cx="833" cy="171" r="0.7" opacity="0.85"/><circle cx="86" cy="222" r="1.3" opacity="0.7"/><circle cx="969" cy="10" r="0.55" opacity="0.85"/><circle cx="329" cy="15" r="1" opacity="0.7"/><circle cx="223" cy="107" r="1.3" opacity="0.7"/><circle cx="922" cy="53" r="0.45" opacity="0.55"/><circle cx="754" cy="232" r="1" opacity="0.85"/><circle cx="636" cy="160" r="0.7" opacity="0.35"/><circle cx="213" cy="29" r="1" opacity="0.85"/><circle cx="219" cy="177" r="0.45" opacity="0.7"/><circle cx="1005" cy="185" r="0.7" opacity="0.7"/><circle cx="111" cy="100" r="0.55" opacity="0.55"/><circle cx="659" cy="65" r="1" opacity="0.85"/><circle cx="588" cy="68" r="1.3" opacity="0.85"/><circle cx="125" cy="69" r="0.45" opacity="0.35"/><circle cx="57" cy="19" r="0.55" opacity="0.55"/><circle cx="62" cy="33" r="0.55" opacity="0.85"/><circle cx="794" cy="10" r="1" opacity="0.7"/><circle cx="803" cy="221" r="1.3" opacity="0.7"/><circle cx="970" cy="95" r="0.55" opacity="0.85"/><circle cx="993" cy="231" r="0.45" opacity="0.7"/><circle cx="235" cy="184" r="1" opacity="0.55"/><circle cx="817" cy="16" r="1.3" opacity="0.55"/><circle cx="1033" cy="62" r="1.3" opacity="0.85"/><circle cx="195" cy="43" r="0.55" opacity="0.35"/><circle cx="658" cy="141" r="0.55" opacity="0.35"/><circle cx="1144" cy="27" r="1.3" opacity="0.7"/><circle cx="303" cy="87" r="1.3" opacity="0.35"/><circle cx="338" cy="43" r="0.55" opacity="0.55"/><circle cx="90" cy="180" r="0.7" opacity="0.85"/><circle cx="228" cy="133" r="0.55" opacity="0.35"/><circle cx="492" cy="223" r="0.7" opacity="0.55"/><circle cx="1022" cy="68" r="0.7" opacity="0.7"/><circle cx="740" cy="216" r="0.45" opacity="0.85"/><circle cx="384" cy="52" r="0.55" opacity="0.55"/><circle cx="784" cy="21" r="0.55" opacity="0.35"/><circle cx="287" cy="127" r="0.55" opacity="0.7"/><circle cx="417" cy="92" r="0.55" opacity="0.35"/><circle cx="45" cy="118" r="0.55" opacity="0.7"/><circle cx="812" cy="201" r="0.55" opacity="0.85"/><circle cx="193" cy="234" r="0.45" opacity="0.55"/><circle cx="754" cy="219" r="1" opacity="0.35"/><circle cx="383" cy="117" r="0.7" opacity="0.7"/><circle cx="779" cy="49" r="1.3" opacity="0.35"/><circle cx="584" cy="213" r="1" opacity="0.35"/><circle cx="912" cy="74" r="1" opacity="0.85"/><circle cx="414" cy="58" r="0.45" opacity="0.85"/><circle cx="924" cy="59" r="1.3" opacity="0.7"/><circle cx="737" cy="96" r="0.45" opacity="0.55"/><circle cx="256" cy="203" r="0.7" opacity="0.85"/><circle cx="136" cy="151" r="0.55" opacity="0.85"/><circle cx="619" cy="94" r="0.45" opacity="0.85"/><circle cx="1134" cy="194" r="0.55" opacity="0.85"/><circle cx="609" cy="61" r="0.45" opacity="0.85"/><circle cx="759" cy="90" r="1" opacity="0.35"/><circle cx="337" cy="82" r="1.3" opacity="0.55"/><circle cx="941" cy="63" r="1" opacity="0.55"/><circle cx="686" cy="126" r="0.7" opacity="0.7"/><circle cx="864" cy="211" r="0.55" opacity="0.85"/><circle cx="653" cy="103" r="0.55" opacity="0.7"/><circle cx="744" cy="60" r="1.3" opacity="0.7"/><circle cx="481" cy="167" r="1.3" opacity="0.7"/><circle cx="883" cy="178" r="0.7" opacity="0.55"/><circle cx="825" cy="208" r="0.7" opacity="0.35"/><circle cx="409" cy="14" r="1" opacity="0.85"/><circle cx="430" cy="190" r="0.55" opacity="0.85"/><circle cx="774" cy="55" r="0.7" opacity="0.55"/><circle cx="432" cy="121" r="0.45" opacity="0.55"/><circle cx="292" cy="21" r="0.7" opacity="0.85"/><circle cx="173" cy="21" r="0.45" opacity="0.35"/><circle cx="642" cy="241" r="1.3" opacity="0.35"/><circle cx="1072" cy="63" r="1" opacity="0.35"/><circle cx="1158" cy="15" r="0.45" opacity="0.7"/><circle cx="1123" cy="121" r="0.55" opacity="0.7"/><circle cx="231" cy="231" r="1.3" opacity="0.7"/><circle cx="163" cy="79" r="0.55" opacity="0.85"/><circle cx="219" cy="75" r="0.55" opacity="0.85"/><circle cx="696" cy="180" r="0.7" opacity="0.7"/><circle cx="815" cy="32" r="0.45" opacity="0.85"/><circle cx="984" cy="228" r="0.55" opacity="0.85"/><circle cx="79" cy="162" r="0.45" opacity="0.7"/><circle cx="593" cy="67" r="0.55" opacity="0.85"/><circle cx="208" cy="172" r="0.55" opacity="0.35"/><circle cx="425" cy="61" r="1.3" opacity="0.35"/><circle cx="782" cy="203" r="0.7" opacity="0.55"/><circle cx="1006" cy="97" r="0.45" opacity="0.7"/><circle cx="931" cy="142" r="0.55" opacity="0.85"/><circle cx="523" cy="186" r="0.55" opacity="0.7"/><circle cx="515" cy="126" r="0.45" opacity="0.85"/><circle cx="912" cy="232" r="1" opacity="0.85"/><circle cx="842" cy="29" r="0.7" opacity="0.85"/><circle cx="1146" cy="57" r="0.55" opacity="0.85"/><circle cx="259" cy="172" r="0.45" opacity="0.55"/><circle cx="370" cy="212" r="0.7" opacity="0.35"/><circle cx="571" cy="233" r="0.55" opacity="0.35"/><circle cx="188" cy="143" r="0.45" opacity="0.35"/><circle cx="337" cy="26" r="1" opacity="0.55"/><circle cx="401" cy="12" r="1.3" opacity="0.7"/><circle cx="236" cy="131" r="0.7" opacity="0.7"/><circle cx="393" cy="87" r="1.3" opacity="0.55"/><circle cx="764" cy="159" r="1" opacity="0.85"/><circle cx="402" cy="74" r="0.45" opacity="0.55"/><circle cx="826" cy="93" r="0.45" opacity="0.35"/><circle cx="378" cy="154" r="0.45" opacity="0.7"/><circle cx="188" cy="209" r="0.7" opacity="0.35"/><circle cx="713" cy="62" r="1" opacity="0.7"/><circle cx="466" cy="38" r="0.55" opacity="0.55"/><circle cx="1089" cy="228" r="0.7" opacity="0.7"/><circle cx="1133" cy="100" r="1.3" opacity="0.7"/><circle cx="739" cy="237" r="0.45" opacity="0.7"/><circle cx="465" cy="72" r="0.45" opacity="0.85"/><circle cx="990" cy="62" r="1.3" opacity="0.7"/><circle cx="582" cy="68" r="1" opacity="0.35"/><circle cx="106" cy="88" r="1" opacity="0.7"/><circle cx="1073" cy="18" r="0.7" opacity="0.55"/><circle cx="1144" cy="190" r="0.7" opacity="0.55"/><circle cx="132" cy="68" r="0.55" opacity="0.55"/><circle cx="824" cy="161" r="0.7" opacity="0.7"/><circle cx="406" cy="236" r="0.55" opacity="0.55"/><circle cx="900" cy="86" r="1.3" opacity="0.7"/><circle cx="891" cy="49" r="1.3" opacity="0.85"/><circle cx="869" cy="158" r="0.7" opacity="0.35"/><circle cx="977" cy="107" r="1.3" opacity="0.85"/><circle cx="686" cy="86" r="0.45" opacity="0.85"/><circle cx="987" cy="116" r="1" opacity="0.85"/><circle cx="403" cy="204" r="0.55" opacity="0.35"/><circle cx="647" cy="136" r="1.3" opacity="0.85"/><circle cx="275" cy="147" r="1" opacity="0.85"/><circle cx="340" cy="140" r="1.3" opacity="0.35"/><circle cx="863" cy="10" r="0.7" opacity="0.85"/><circle cx="1058" cy="232" r="0.55" opacity="0.85"/><circle cx="157" cy="156" r="1" opacity="0.85"/><circle cx="1063" cy="53" r="1.3" opacity="0.35"/><circle cx="482" cy="229" r="1.3" opacity="0.85"/><circle cx="272" cy="230" r="0.7" opacity="0.7"/><circle cx="584" cy="183" r="0.7" opacity="0.85"/><circle cx="463" cy="227" r="0.55" opacity="0.7"/><circle cx="358" cy="156" r="0.45" opacity="0.7"/><circle cx="1027" cy="64" r="0.45" opacity="0.7"/></g>
+<g fill="none" stroke="#dbbd80" stroke-width=".8" opacity=".83"><circle cx="850" cy="162" r="122"/><circle cx="850" cy="162" r="132"/><circle cx="850" cy="162" r="78"/><path transform="rotate(0 850 162)" d="M850 41v12"/><path transform="rotate(5 850 162)" d="M850 41v4"/><path transform="rotate(10 850 162)" d="M850 41v4"/><path transform="rotate(15 850 162)" d="M850 41v4"/><path transform="rotate(20 850 162)" d="M850 41v4"/><path transform="rotate(25 850 162)" d="M850 41v4"/><path transform="rotate(30 850 162)" d="M850 41v4"/><path transform="rotate(35 850 162)" d="M850 41v4"/><path transform="rotate(40 850 162)" d="M850 41v4"/><path transform="rotate(45 850 162)" d="M850 41v12"/><path transform="rotate(50 850 162)" d="M850 41v4"/><path transform="rotate(55 850 162)" d="M850 41v4"/><path transform="rotate(60 850 162)" d="M850 41v4"/><path transform="rotate(65 850 162)" d="M850 41v4"/><path transform="rotate(70 850 162)" d="M850 41v4"/><path transform="rotate(75 850 162)" d="M850 41v4"/><path transform="rotate(80 850 162)" d="M850 41v4"/><path transform="rotate(85 850 162)" d="M850 41v4"/><path transform="rotate(90 850 162)" d="M850 41v12"/><path transform="rotate(95 850 162)" d="M850 41v4"/><path transform="rotate(100 850 162)" d="M850 41v4"/><path transform="rotate(105 850 162)" d="M850 41v4"/><path transform="rotate(110 850 162)" d="M850 41v4"/><path transform="rotate(115 850 162)" d="M850 41v4"/><path transform="rotate(120 850 162)" d="M850 41v4"/><path transform="rotate(125 850 162)" d="M850 41v4"/><path transform="rotate(130 850 162)" d="M850 41v4"/><path transform="rotate(135 850 162)" d="M850 41v12"/><path transform="rotate(140 850 162)" d="M850 41v4"/><path transform="rotate(145 850 162)" d="M850 41v4"/><path transform="rotate(150 850 162)" d="M850 41v4"/><path transform="rotate(155 850 162)" d="M850 41v4"/><path transform="rotate(160 850 162)" d="M850 41v4"/><path transform="rotate(165 850 162)" d="M850 41v4"/><path transform="rotate(170 850 162)" d="M850 41v4"/><path transform="rotate(175 850 162)" d="M850 41v4"/><path transform="rotate(180 850 162)" d="M850 41v12"/><path transform="rotate(185 850 162)" d="M850 41v4"/><path transform="rotate(190 850 162)" d="M850 41v4"/><path transform="rotate(195 850 162)" d="M850 41v4"/><path transform="rotate(200 850 162)" d="M850 41v4"/><path transform="rotate(205 850 162)" d="M850 41v4"/><path transform="rotate(210 850 162)" d="M850 41v4"/><path transform="rotate(215 850 162)" d="M850 41v4"/><path transform="rotate(220 850 162)" d="M850 41v4"/><path transform="rotate(225 850 162)" d="M850 41v12"/><path transform="rotate(230 850 162)" d="M850 41v4"/><path transform="rotate(235 850 162)" d="M850 41v4"/><path transform="rotate(240 850 162)" d="M850 41v4"/><path transform="rotate(245 850 162)" d="M850 41v4"/><path transform="rotate(250 850 162)" d="M850 41v4"/><path transform="rotate(255 850 162)" d="M850 41v4"/><path transform="rotate(260 850 162)" d="M850 41v4"/><path transform="rotate(265 850 162)" d="M850 41v4"/><path transform="rotate(270 850 162)" d="M850 41v12"/><path transform="rotate(275 850 162)" d="M850 41v4"/><path transform="rotate(280 850 162)" d="M850 41v4"/><path transform="rotate(285 850 162)" d="M850 41v4"/><path transform="rotate(290 850 162)" d="M850 41v4"/><path transform="rotate(295 850 162)" d="M850 41v4"/><path transform="rotate(300 850 162)" d="M850 41v4"/><path transform="rotate(305 850 162)" d="M850 41v4"/><path transform="rotate(310 850 162)" d="M850 41v4"/><path transform="rotate(315 850 162)" d="M850 41v12"/><path transform="rotate(320 850 162)" d="M850 41v4"/><path transform="rotate(325 850 162)" d="M850 41v4"/><path transform="rotate(330 850 162)" d="M850 41v4"/><path transform="rotate(335 850 162)" d="M850 41v4"/><path transform="rotate(340 850 162)" d="M850 41v4"/><path transform="rotate(345 850 162)" d="M850 41v4"/><path transform="rotate(350 850 162)" d="M850 41v4"/><path transform="rotate(355 850 162)" d="M850 41v4"/><path d="M850 9V312M702 162H1002M850 30L982 162L850 294L718 162ZM756 68L944 256M756 256L944 68"/></g>
+<circle cx="850" cy="162" r="70" fill="#e4c686"/><circle cx="813" cy="156" r="55" fill="#b9845a" opacity=".4"/>
+<polygon fill="#38555a" points="0,330 -28,170 -14,164 0,158 14,161 28,145 42,140 56,126 70,139 84,138 98,134 112,129 126,127 140,132 154,129 168,137 182,150 196,142 210,149 224,156 238,160 252,180 266,168 280,173 294,185 308,170 322,191 336,170 350,166 364,180 378,171 392,173 406,158 420,159 434,155 448,137 462,147 476,131 490,127 504,141 518,126 532,127 546,138 560,129 574,131 588,150 602,142 616,145 630,158 644,168 658,174 672,174 686,167 700,185 714,194 728,173 742,187 756,179 770,188 784,184 798,186 812,179 826,167 840,181 854,157 868,153 882,156 896,137 910,152 924,143 938,145 952,132 966,133 980,134 994,136 1008,155 1022,151 1036,162 1050,165 1064,167 1078,184 1092,184 1106,187 1120,173 1134,187 1148,178 1162,174 1176,175 1190,175 1204,159 1218,157 1232,160 1246,152 1260,140 1274,132 1230,330"/><polygon fill="#28444c" points="0,330 -28,178 -14,163 0,170 14,184 28,169 42,179 56,176 70,194 84,188 98,190 112,201 126,210 140,229 154,222 168,219 182,224 196,225 210,211 224,221 238,226 252,213 266,201 280,200 294,205 308,201 322,196 336,173 350,184 364,184 378,161 392,175 406,173 420,184 434,182 448,190 462,177 476,195 490,189 504,197 518,195 532,199 546,227 560,209 574,231 588,220 602,222 616,229 630,215 644,209 658,208 672,212 686,200 700,202 714,189 728,196 742,179 756,194 770,183 784,192 798,201 812,201 826,201 840,188 854,204 868,192 882,192 896,206 910,205 924,216 938,210 952,218 966,212 980,221 994,220 1008,217 1022,219 1036,224 1050,221 1064,220 1078,207 1092,204 1106,193 1120,185 1134,176 1148,170 1162,178 1176,169 1190,181 1204,180 1218,170 1232,162 1246,165 1260,183 1274,182 1230,330"/><polygon fill="#1b353e" points="0,330 -28,234 -14,234 0,252 14,253 28,264 42,267 56,246 70,269 84,248 98,264 112,250 126,258 140,253 154,232 168,243 182,227 196,222 210,210 224,222 238,221 252,204 266,206 280,203 294,215 308,220 322,215 336,212 350,211 364,224 378,234 392,238 406,253 420,260 434,244 448,244 462,265 476,268 490,250 504,268 518,248 532,260 546,254 560,247 574,232 588,227 602,228 616,230 630,211 644,221 658,210 672,210 686,215 700,205 714,207 728,209 742,215 756,233 770,249 784,256 798,265 812,274 826,281 840,273 854,270 868,270 882,281 896,281 910,267 924,264 938,255 952,248 966,235 980,249 994,231 1008,225 1022,215 1036,223 1050,217 1064,217 1078,209 1092,200 1106,209 1120,219 1134,205 1148,218 1162,222 1176,238 1190,219 1204,227 1218,246 1232,248 1246,255 1260,254 1274,255 1230,330"/><polygon fill="#0b202a" points="0,330 -28,301 -14,286 0,288 14,295 28,294 42,271 56,276 70,258 84,258 98,250 112,259 126,249 140,240 154,254 168,241 182,246 196,245 210,259 224,251 238,276 252,271 266,283 280,274 294,282 308,278 322,295 336,291 350,310 364,292 378,299 392,302 406,295 420,290 434,283 448,290 462,283 476,273 490,268 504,261 518,250 532,260 546,238 560,241 574,257 588,243 602,254 616,248 630,251 644,253 658,278 672,284 686,273 700,293 714,287 728,299 742,291 756,296 770,309 784,316 798,318 812,304 826,311 840,311 854,301 868,295 882,285 896,289 910,258 924,268 938,266 952,250 966,248 980,240 994,237 1008,252 1022,256 1036,267 1050,253 1064,276 1078,280 1092,290 1106,279 1120,285 1134,282 1148,296 1162,291 1176,293 1190,301 1204,302 1218,293 1232,292 1246,293 1260,283 1274,267 1230,330"/><path fill="#10252c" stroke="#9e9369" stroke-width=".6" d="M685 296 V232 l-3 -5 v-8 h4 l12 -27 l12 27 h4 v8 l-3 5 V296Z"/><path stroke="#e7ae64" stroke-width="2" d="M694 239v6 m7 -6v6"/><path stroke="#e7ae64" stroke-width="2" d="M694 258v6 m7 -6v6"/><path fill="#10252c" stroke="#9e9369" stroke-width=".6" d="M730 296 V238 l-3 -5 v-8 h4 l8 -18 l8 18 h4 v8 l-3 5 V296Z"/><path stroke="#e7ae64" stroke-width="2" d="M735 245v6 m7 -6v6"/><path stroke="#e7ae64" stroke-width="2" d="M735 264v6 m7 -6v6"/><path stroke="#e7ae64" stroke-width="2" d="M735 283v6 m7 -6v6"/><path fill="#10252c" stroke="#9e9369" stroke-width=".6" d="M761 296 V211 l-3 -5 v-8 h4 l15 -33 l15 33 h4 v8 l-3 5 V296Z"/><path stroke="#e7ae64" stroke-width="2" d="M773 218v6 m7 -6v6"/><path stroke="#e7ae64" stroke-width="2" d="M773 237v6 m7 -6v6"/><path fill="#10252c" stroke="#9e9369" stroke-width=".6" d="M788 296 V175 l-3 -5 v-8 h4 l14 -31 l14 31 h4 v8 l-3 5 V296Z"/><path stroke="#e7ae64" stroke-width="2" d="M799 182v6 m7 -6v6"/><path stroke="#e7ae64" stroke-width="2" d="M799 201v6 m7 -6v6"/><path fill="#10252c" stroke="#9e9369" stroke-width=".6" d="M809 296 V203 l-3 -5 v-8 h4 l17 -37 l17 37 h4 v8 l-3 5 V296Z"/><path stroke="#e7ae64" stroke-width="2" d="M823 210v6 m7 -6v6"/><path stroke="#e7ae64" stroke-width="2" d="M823 248v6 m7 -6v6"/><path fill="#10252c" stroke="#9e9369" stroke-width=".6" d="M833 296 V130 l-3 -5 v-8 h4 l19 -42 l19 42 h4 v8 l-3 5 V296Z"/><path stroke="#e7ae64" stroke-width="2" d="M849 137v6 m7 -6v6"/><path stroke="#e7ae64" stroke-width="2" d="M849 156v6 m7 -6v6"/><path stroke="#e7ae64" stroke-width="2" d="M849 175v6 m7 -6v6"/><path fill="#10252c" stroke="#9e9369" stroke-width=".6" d="M865 296 V170 l-3 -5 v-8 h4 l16 -35 l16 35 h4 v8 l-3 5 V296Z"/><path stroke="#e7ae64" stroke-width="2" d="M878 177v6 m7 -6v6"/><path stroke="#e7ae64" stroke-width="2" d="M878 196v6 m7 -6v6"/><path fill="#10252c" stroke="#9e9369" stroke-width=".6" d="M903 296 V214 l-3 -5 v-8 h4 l15 -33 l15 33 h4 v8 l-3 5 V296Z"/><path stroke="#e7ae64" stroke-width="2" d="M915 221v6 m7 -6v6"/><path stroke="#e7ae64" stroke-width="2" d="M915 240v6 m7 -6v6"/><path fill="#10252c" stroke="#9e9369" stroke-width=".6" d="M941 296 V227 l-3 -5 v-8 h4 l10 -23 l10 23 h4 v8 l-3 5 V296Z"/><path stroke="#e7ae64" stroke-width="2" d="M948 234v6 m7 -6v6"/><path stroke="#e7ae64" stroke-width="2" d="M948 253v6 m7 -6v6"/><path fill="#10252c" stroke="#9e9369" stroke-width=".6" d="M976 296 V230 l-3 -5 v-8 h4 l11 -25 l11 25 h4 v8 l-3 5 V296Z"/><path stroke="#e7ae64" stroke-width="2" d="M984 237v6 m7 -6v6"/><path stroke="#e7ae64" stroke-width="2" d="M984 256v6 m7 -6v6"/><path stroke="#e7ae64" stroke-width="2" d="M984 275v6 m7 -6v6"/><path fill="#10252c" d="M565 332L725 238L756 239L790 205L814 206L832 180L877 187L912 234L945 214L1000 242L1060 303L1160 290V340Z"/>
+<path stroke="#d09e66" opacity=".6" fill="none" d="M842 192l-19 17 19 10-56 17 24 17-75 35 28 22-40 12"/><path fill="#0b1c22" d="M75 190l-7 29h4l-10 25h26l-10 -25h4Z"/><path fill="#0b1c22" d="M107 208l-7 17h4l-10 14h26l-10 -14h4Z"/><path fill="#0b1c22" d="M109 206l-7 24h4l-10 21h26l-10 -21h4Z"/><path fill="#0b1c22" d="M119 179l-7 36h4l-10 31h26l-10 -31h4Z"/><path fill="#0b1c22" d="M122 213l-7 19h4l-10 16h26l-10 -16h4Z"/><path fill="#0b1c22" d="M122 196l-7 28h4l-10 24h26l-10 -24h4Z"/><path fill="#0b1c22" d="M146 187l-7 30h4l-10 26h26l-10 -26h4Z"/><path fill="#0b1c22" d="M152 182l-7 36h4l-10 31h26l-10 -31h4Z"/><path fill="#0b1c22" d="M160 173l-7 36h4l-10 31h26l-10 -31h4Z"/><path fill="#0b1c22" d="M169 208l-7 25h4l-10 22h26l-10 -22h4Z"/><path fill="#0b1c22" d="M190 241l-7 12h4l-10 10h26l-10 -10h4Z"/><path fill="#0b1c22" d="M194 232l-7 16h4l-10 13h26l-10 -13h4Z"/><path fill="#0b1c22" d="M194 224l-7 17h4l-10 15h26l-10 -15h4Z"/><path fill="#0b1c22" d="M201 197l-7 35h4l-10 31h26l-10 -31h4Z"/><path fill="#0b1c22" d="M225 225l-7 14h4l-10 12h26l-10 -12h4Z"/><path fill="#0b1c22" d="M262 236l-7 17h4l-10 15h26l-10 -15h4Z"/><path fill="#0b1c22" d="M268 223l-7 26h4l-10 22h26l-10 -22h4Z"/><path fill="#0b1c22" d="M282 241l-7 18h4l-10 15h26l-10 -15h4Z"/><path fill="#0b1c22" d="M291 239l-7 15h4l-10 13h26l-10 -13h4Z"/><path fill="#0b1c22" d="M300 226l-7 20h4l-10 18h26l-10 -18h4Z"/><path fill="#0b1c22" d="M300 208l-7 30h4l-10 26h26l-10 -26h4Z"/><path fill="#0b1c22" d="M304 239l-7 14h4l-10 12h26l-10 -12h4Z"/><path fill="#0b1c22" d="M305 215l-7 26h4l-10 22h26l-10 -22h4Z"/><path fill="#0b1c22" d="M308 217l-7 28h4l-10 24h26l-10 -24h4Z"/><path fill="#0b1c22" d="M317 222l-7 23h4l-10 20h26l-10 -20h4Z"/><path fill="#0b1c22" d="M321 217l-7 33h4l-10 28h26l-10 -28h4Z"/><path fill="#0b1c22" d="M328 231l-7 21h4l-10 18h26l-10 -18h4Z"/><path fill="#0b1c22" d="M341 248l-7 17h4l-10 15h26l-10 -15h4Z"/><path fill="#0b1c22" d="M354 254l-7 12h4l-10 10h26l-10 -10h4Z"/><path fill="#0b1c22" d="M380 226l-7 27h4l-10 23h26l-10 -23h4Z"/><path fill="#0b1c22" d="M387 226l-7 27h4l-10 23h26l-10 -23h4Z"/><path fill="#0b1c22" d="M444 251l-7 21h4l-10 18h26l-10 -18h4Z"/><path fill="#0b1c22" d="M464 245l-7 26h4l-10 22h26l-10 -22h4Z"/><path fill="#0b1c22" d="M467 217l-7 35h4l-10 30h26l-10 -30h4Z"/><path fill="#0b1c22" d="M477 256l-7 21h4l-10 18h26l-10 -18h4Z"/><path fill="#0b1c22" d="M494 251l-7 22h4l-10 19h26l-10 -19h4Z"/><path fill="#0b1c22" d="M510 224l-7 37h4l-10 32h26l-10 -32h4Z"/><path fill="#0b1c22" d="M524 259l-7 24h4l-10 21h26l-10 -21h4Z"/><path fill="#0b1c22" d="M566 268l-7 24h4l-10 21h26l-10 -21h4Z"/><path fill="#0b1c22" d="M578 257l-7 21h4l-10 18h26l-10 -18h4Z"/><path fill="#0b1c22" d="M582 246l-7 35h4l-10 30h26l-10 -30h4Z"/><path fill="#0b1c22" d="M605 271l-7 19h4l-10 17h26l-10 -17h4Z"/><path fill="#0b1c22" d="M606 276l-7 20h4l-10 18h26l-10 -18h4Z"/><path fill="#0b1c22" d="M629 252l-7 35h4l-10 31h26l-10 -31h4Z"/><path fill="#0b1c22" d="M643 282l-7 13h4l-10 11h26l-10 -11h4Z"/><path fill="#0b1c22" d="M644 277l-7 15h4l-10 13h26l-10 -13h4Z"/><path fill="#0b1c22" d="M681 289l-7 21h4l-10 18h26l-10 -18h4Z"/><path fill="#0b1c22" d="M721 292l-7 13h4l-10 11h26l-10 -11h4Z"/><path fill="#0b1c22" d="M726 291l-7 15h4l-10 13h26l-10 -13h4Z"/><path fill="#0b1c22" d="M730 296l-7 13h4l-10 11h26l-10 -11h4Z"/><path fill="#0b1c22" d="M739 289l-7 19h4l-10 17h26l-10 -17h4Z"/><path fill="#0b1c22" d="M742 264l-7 36h4l-10 31h26l-10 -31h4Z"/><path fill="#0b1c22" d="M744 289l-7 22h4l-10 19h26l-10 -19h4Z"/><path fill="#0b1c22" d="M745 272l-7 26h4l-10 22h26l-10 -22h4Z"/><path fill="#0b1c22" d="M764 278l-7 26h4l-10 22h26l-10 -22h4Z"/><path fill="#0b1c22" d="M764 270l-7 32h4l-10 28h26l-10 -28h4Z"/><path fill="#0b1c22" d="M774 265l-7 33h4l-10 29h26l-10 -29h4Z"/><path fill="#0b1c22" d="M842 264l-7 35h4l-10 30h26l-10 -30h4Z"/><path fill="#0b1c22" d="M855 316l-7 18h4l-10 16h26l-10 -16h4Z"/><path fill="#0b1c22" d="M861 296l-7 20h4l-10 18h26l-10 -18h4Z"/><path fill="#0b1c22" d="M867 319l-7 13h4l-10 11h26l-10 -11h4Z"/><path fill="#0b1c22" d="M882 280l-7 32h4l-10 27h26l-10 -27h4Z"/><path fill="#0b1c22" d="M883 310l-7 16h4l-10 13h26l-10 -13h4Z"/><path fill="#0b1c22" d="M884 277l-7 32h4l-10 28h26l-10 -28h4Z"/><path fill="#0b1c22" d="M886 293l-7 21h4l-10 18h26l-10 -18h4Z"/><path fill="#0b1c22" d="M889 272l-7 37h4l-10 32h26l-10 -32h4Z"/><path fill="#0b1c22" d="M895 312l-7 15h4l-10 13h26l-10 -13h4Z"/><path fill="#0b1c22" d="M902 302l-7 22h4l-10 19h26l-10 -19h4Z"/><path fill="#0b1c22" d="M907 279l-7 24h4l-10 21h26l-10 -21h4Z"/><path fill="#0b1c22" d="M912 303l-7 21h4l-10 18h26l-10 -18h4Z"/><path fill="#0b1c22" d="M923 308l-7 15h4l-10 13h26l-10 -13h4Z"/><path fill="#0b1c22" d="M928 278l-7 24h4l-10 21h26l-10 -21h4Z"/><path fill="#0b1c22" d="M935 275l-7 28h4l-10 24h26l-10 -24h4Z"/><path fill="#0b1c22" d="M981 284l-7 25h4l-10 22h26l-10 -22h4Z"/><path fill="#0b1c22" d="M1016 263l-7 31h4l-10 27h26l-10 -27h4Z"/><path fill="#0b1c22" d="M1028 271l-7 26h4l-10 22h26l-10 -22h4Z"/><path fill="#0b1c22" d="M1042 268l-7 26h4l-10 22h26l-10 -22h4Z"/><path fill="#0b1c22" d="M1044 249l-7 34h4l-10 29h26l-10 -29h4Z"/><path fill="#0b1c22" d="M1056 277l-7 23h4l-10 20h26l-10 -20h4Z"/><path fill="#0b1c22" d="M1130 282l-7 16h4l-10 13h26l-10 -13h4Z"/><path fill="#0b1c22" d="M1130 277l-7 14h4l-10 12h26l-10 -12h4Z"/><path fill="#0b1c22" d="M1148 248l-7 31h4l-10 27h26l-10 -27h4Z"/><path fill="#0b1c22" d="M1150 240l-7 33h4l-10 28h26l-10 -28h4Z"/><path fill="#0b1c22" d="M1152 271l-7 12h4l-10 10h26l-10 -10h4Z"/><path fill="#0b1c22" d="M1153 289l-7 12h4l-10 10h26l-10 -10h4Z"/>
+<rect fill="url(#dusk)" width="1160" height="320"/></svg><b>研发手册　 /　 V0.1</b><h1>万象深渊</h1><p>横版放置 RPG　·　设计与实现</p></section>
+<div class="facts"><div><strong>03</strong><span>初始职业</span></div><div><strong>06 + 12</strong><span>主动技能与辅助符文</span></div><div><strong>05</strong><span>首测构筑</span></div><div><strong>20 Hz</strong><span>战斗模拟频率</span></div></div>
+<section class="intro"><p>初战守钟人，震铃打断了普通读条。重击落下时，震铃还在冷却。玩家看完战报，改成“只打断重击”，再次出发。</p>
+<p><b>首版要验证的事</b>　玩家能否看懂一次失败，做出有根据的调整，并在下一场看到差异。这份手册定义了首版玩法、Godot 4 实现方案与验收用例。数值是调试起点，完整游戏仍待开发。</p>
+<div class="links"><a href="#c1">开始阅读 ↘</a><a href="#c3-3">试算刷图收益 ↘</a><a href="#c5-4">查看造神实验 ↘</a><a href="#c8">查看开发计划 ↘</a></div></section>
+<!-- begin articles -->
+<article id="c1">
+<header><label>第 01 章</label><h2>首版定位与玩家旅程</h2></header>
+<div class="lead"><blockquote>
+<p><strong>首版要验证的判断</strong>　同一个角色换掉一枚辅助符文、调整一次打断时机，或带上另一只宠物后，玩家能从战斗和结算里看出变化，并愿意自己再试一局。第一个可玩包先把这条体验做好。</p>
+</blockquote>
+</div>
+<div class="subtoc">
+<a href="#c1-1">玩家扮演谁</a>
+<a href="#c1-2">范围与取舍</a>
+<a href="#c1-3">第一次进入游戏</a>
+<a href="#c1-4">成长节奏与经验核算</a>
+<a href="#c1-5">试玩成功的证据</a>
+</div>
+<section class="unit" id="c1-1"><h3><span>1.1</span>玩家扮演谁</h3>
+<p>深渊吞没了旧王国。守钟人曾靠钟声划出安全的归路，如今钟楼还在响，回来的只有怪物。玩家带着一只旅伴从余烬林地出发，夺回沉钟要塞，追踪裂隙祭司。每次远征都会留下可供复盘的战斗记录。击败祭司后，玩家带回一块空白神格，由此引出未来能亲手塑造敌人的终局。</p>
+<p>这是一款面向 Windows 桌面的单机、横版、实时自动战斗 RPG，使用 Godot 4 与 GDScript。角色独自出征，最多携带一只永久宠物，临时召唤物另算。借鉴同类游戏的构筑思路，自行创作世界、技能、数值、视觉与声音。先验证中文简体。存档留在本机，断网可玩。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>玩家场景</th>
+<th>玩家做的决定</th>
+<th>游戏替他处理</th>
+<th>结果要能回答</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>午休只玩五分钟</td>
+<td>换一件装备，选择安全地图</td>
+<td>拾取、按规则分解、连续远征</td>
+<td>今天攒够一次重铸了吗</td>
+</tr>
+<tr>
+<td>晚上研究构筑</td>
+<td>比较点燃与直击，调整打断</td>
+<td>固定条件复测，按来源汇总伤害</td>
+<td>换符文为何快了，代价是什么</td>
+</tr>
+<tr>
+<td>喜欢收集</td>
+<td>带幼龙打倒守钟人，追求特定传奇</td>
+<td>保存初获与宠物里程碑</td>
+<td>下一只旅伴如何获得</td>
+</tr>
+<tr>
+<td>长时间离线</td>
+<td>勾选离线重复，确认目标与失败退路</td>
+<td>结算已验证地图，保留溢出物</td>
+<td>刷了哪里，为什么换图，有多少待整理</td>
+</tr>
+</tbody>
+</table></div>
+
+</section>
+<section class="unit" id="c1-2"><h3><span>1.2</span>范围与取舍</h3>
+<p><strong>V0.1 是待开发的试玩规格。</strong> 本文中的伤害、掉率、时长、帧率与排期均为首轮候选或验收目标。只有随仓库运行的样例自检属于已验证的规则。后文“后续”“候选”“实验”均不计入首版交付。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>范围</th>
+<th>V0.1 要有</th>
+<th>明确延后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>角色与宠物</td>
+<td>1 个角色档，3 个职业起点，1～20 级，3 只旅伴可收齐、改名、随角色成长</td>
+<td>多角色并行、驯化、进化、派遣和宠物装备</td>
+</tr>
+<tr>
+<td>构筑</td>
+<td>6 主动、12 辅助、36 普通与 6 核心天赋，5 套可复现搭配</td>
+<td>大型共享星图、复杂触发编辑器、技能复制链</td>
+</tr>
+<tr>
+<td>刷宝</td>
+<td>8 部位、30 词缀、10 传奇，保留与分解，单条重铸</td>
+<td>市场、附魔、装备变异与多级制作材料</td>
+</tr>
+<tr>
+<td>冒险</td>
+<td>3 张地图、6 种常规敌人、2 名首领、8 地图词缀，战斗统计与自动退图</td>
+<td>完整主线、地图阶级、六类终局、多人排名</td>
+</tr>
+<tr>
+<td>系统</td>
+<td>1×／2×／4×、暂停、离线报告、迁移与备份、简体中文</td>
+<td>账号、云存档、移动端、创意工坊</td>
+</tr>
+<tr>
+<td>制作</td>
+<td>原创或具备授权的占位美术、可辨识特效与声音提示</td>
+<td>最终逐帧演出、配音与正式商店物料</td>
+</tr>
+</tbody>
+</table></div>
+<p>每加一个系统都先回答三个问题。它让玩家多做了哪个选择？效果能否在报告中被看见？如果关掉电脑，系统能否按同样的规则处理？首版不加入体力、强制签到、抽宠物或付费提速。买断、试玩与后续扩展是发行方向，价格和发售日期另行评估。</p>
+
+</section>
+<section class="unit" id="c1-3"><h3><span>1.3</span>第一次进入游戏</h3>
+<ol>
+<li><strong>选出发方式。</strong> 三张职业卡展示开局技能、长处和一次短循环预览。战士带盾击，法师带火球，游侠带疾射。职业决定起点，三者最终共享技能。初始武器为普通品质的余烬短剑，自动穿上。宠物三选一，预览里显示其贡献方式。</li>
+<li><strong>第一场就能看懂。</strong> 一键进入无词缀余烬林地。显示敌人下一击、宠物动作与主技能冷却。首次失败可看死因，立刻免费重试。禁止在首次胜利前反复弹教程。</li>
+<li><strong>让玩家亲手改一次。</strong> 首胜暂停连刷一次，固定开放全部主动、第一辅助槽与点燃、增链、迅捷、守御。选中技能只显示可装项，同时提供“显示不兼容”及原因。穿戴、换技、比较预计冷却后，提示重复同图。</li>
+<li><strong>第一次路线分歧。</strong> 解锁要塞后，玩家可先在林地补等级，或尝试守钟人。第一次失败的报告展示最后一击和未打断的读条。玩家可以在出发页直接改为保留震铃打断重击。</li>
+<li><strong>第一晚。</strong> 通关一张图后，出发页给出重复、自动推进与失败退路。返回桌面前提示当前生效配置、最近一次成功存档的时间、能否离线重复。下次启动，先给一屏结论，可直接继续原方案。</li>
+</ol>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>里程碑</th>
+<th>永久解锁</th>
+<th>设计理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>建档</td>
+<td>初始技能、旅伴、林地、基础背包与过滤预览</td>
+<td>第一场无需加点或阅读长教程</td>
+</tr>
+<tr>
+<td>林地首胜</td>
+<td>其余主动、四枚入门辅助、天赋页、自动重复、震铃与要塞</td>
+<td>各职业立刻能换打法，第一点天赋来自升级</td>
+</tr>
+<tr>
+<td>3 级</td>
+<td>第二主动槽、精准、反击、军团、集中</td>
+<td>可尝试召唤、反击和单体构筑</td>
+</tr>
+<tr>
+<td>5 级</td>
+<td>每个主动的第二辅助槽、蔓延、过载、狂热、汲取、重铸</td>
+<td>完成首版技能池，允许组合试错</td>
+</tr>
+<tr>
+<td>守钟人首胜</td>
+<td>裂隙祭坛、另选一只旅伴、已通关地图可加一条词缀</td>
+<td>使换宠物成为应对下一张图的选择</td>
+</tr>
+<tr>
+<td>祭司首胜</td>
+<td>最后一只旅伴、已通关地图最多两条词缀、空白神格剧情条目</td>
+<td>主流程有结局，留下可选挑战。神格不占格且不能消费</td>
+</tr>
+</tbody>
+</table></div>
+<p>里程碑并行判断，顺序不限。首领奖励使用一次性标志，选宠时取消会保留招募权。未选第二只就击败祭司则一次解锁全部。新奖励不会自动替换上阵宠物。首版辅助按解锁权限供两个主动分别使用，同一主动不得重复装同一枚。解锁提示可以稍后看，自动远征遇到需要人选的奖励照常继续。</p>
+
+</section>
+<section class="unit" id="c1-4"><h3><span>1.4</span>成长节奏与经验核算</h3>
+<p>角色从 1 级、0 经验开始。等级 L 升下一级需要 <strong>20 + 12 × L</strong> 经验。总经验达到 <strong>20 × (L−1) + 6 × L × (L−1)</strong> 即进到 L 级。达到 20 级需要 2,660 经验，累计获得 19 点天赋。经验溢出逐级结转，满级后停止计入成长。宠物同步角色等级。恢复出厂天赋免费，不退成长奖励。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>地图</th>
+<th style="text-align:right">通关经验</th>
+<th style="text-align:right">基础金币</th>
+<th style="text-align:right">物品数</th>
+<th>一次新存档核算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>余烬林地</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">1</td>
+<td>连胜 2 次升至 2 级，余 0 经验</td>
+</tr>
+<tr>
+<td>沉钟要塞</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">2</td>
+<td>累计 76 经验升至 3 级</td>
+</tr>
+<tr>
+<td>裂隙祭坛</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">2</td>
+<td>连胜 10 次获得 480 经验，测试时要考虑满级截断</td>
+</tr>
+</tbody>
+</table></div>
+<p>升级、解锁、首次掉落、进度与战利品在一场结束时一起提交，下一场按新等级重新构建角色。失败、撤退和演练均不发经验或资源。地图词缀只提高金币收益，角色经验和物品数量维持上表。首领首胜也使用正常掉落表。</p>
+<p><strong>例子。</strong> 从零开始连胜 5 次林地再赢 2 次要塞，累计 144 经验，4 级门槛为 132，故角色 4 级、当前 12／68 经验、累计 3 点天赋。未消费时有 180 金币、9 件新装备，另有开局武器。用这份结果核对在线、离线和读档三条路径。</p>
+
+</section>
+<section class="unit" id="c1-5"><h3><span>1.5</span>试玩成功的证据</h3>
+<p>先找 5 位未读文档的玩家各玩 20～30 分钟，观察后再访谈。小样本用于改界面和定位障碍，不推算市场留存。记录匿名编号、首次改装时间、第一次遇阻、是否找到失败原因与是否能独立安排下一轮远征，默认只留本地手工记录。</p>
+<ul>
+<li>至少 4 人能在 5 分钟内完成一轮“通关 → 改装 → 再出发”，并知道改动何时生效。</li>
+<li>至少 3 人能从自己的结算报告指出一项可调整的因素，经重试验证方向。若人人只看总伤害，先改报告的信息排序。</li>
+<li>至少 4 人在退出前能说出下次回来会得到什么、失败后自动刷哪里。读档必须能解释每一笔收益。</li>
+<li>五套候选构筑各自有可观察的优势情境。如果某套方案在清群、首领和稳定性上全部领先，先处理这个差距，再加新传奇。</li>
+</ul>
+
+</section>
+</article>
+<article id="c2">
+<header><label>第 02 章</label><h2>战斗、构筑与宠物</h2></header>
+<div class="subtoc">
+<a href="#c2-1">一场战斗里玩家决定什么</a>
+<a href="#c2-2">固定步长与事件顺序</a>
+<a href="#c2-3">主动技能与标签</a>
+<a href="#c2-4">辅助符文兼容矩阵</a>
+<a href="#c2-5">伤害计算与触发边界</a>
+<a href="#c2-6">共享天赋图</a>
+<a href="#c2-7">宠物与五套首测方案</a>
+<a href="#c2-8">本章验收</a>
+</div>
+<section class="unit" id="c2-1"><h3><span>2.1</span>一场战斗里玩家决定什么</h3>
+<p>战斗开始前，玩家决定至多两项主动技能、释放优先级、每项技能的辅助符文、天赋路径和一只宠物。战斗中角色自动寻敌、接近和施放。玩家可按第 04 章规则安排震铃打断。战后先看死亡原因和伤害构成，再调整下一场的方案。实时与离线远征共用以下规则。文中数值是首轮试算参数，实际强度须通过固定种子批量实测。</p>
+<p><strong>角色基线。</strong> 令 L 为角色等级，范围 1～20。所有职业共享生命上限 200 + 30 × (L − 1)、攻击力 20 + 4 × (L − 1)、护甲 30 + 5 × (L − 1)。攻击力同时影响武技、法术及骷髅。初始暴击率 5%、暴击伤害 150%、格挡率 5%，火抗、雷抗、速度加成为 0。三个职业均可装备全部技能和武器。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>职业</th>
+<th>固有加成</th>
+<th>首次体验的决策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>战士</td>
+<td>生命 +40、护甲 +30、格挡率 +5 个百分点</td>
+<td>在群怪的高频攻击下，比较格挡后的反击次数</td>
+</tr>
+<tr>
+<td>法师</td>
+<td>法术伤害提高 20%，火抗、雷抗各 +10 个百分点</td>
+<td>比较燃烧单体与闪电清群的首领用时</td>
+</tr>
+<tr>
+<td>游侠</td>
+<td>速度 +10%、暴击率 +5 个百分点</td>
+<td>用实际施放次数检验速度是否跨过下一帧门槛</td>
+</tr>
+</tbody>
+</table></div>
+<p>首版无魔力消耗和命中率判定。任一面板都要显示有效值、来源和溢出量。例如格挡率堆至 73%，应显示「65% 生效，超出上限 8 个百分点」。输出构筑摘要时保留原始值，避免卸下一件装备后无法还原。</p>
+
+</section>
+<section class="unit" id="c2-2"><h3><span>2.2</span>固定步长与事件顺序</h3>
+<p>纯逻辑每秒 20 个 tick，1 tick = 50 毫秒。首个战斗 tick 编号为 0。技能在 t 施放、冷却 C，下一次最早在 t + C 就绪。1、2、4 倍速只改变每秒推进的步数。暂停冻结模拟时钟。逻辑层不读动画帧、系统时间、物理碰撞和显示坐标。</p>
+<ol>
+<li><strong>时间推进。</strong> 接收本帧前已提交的指令，移除到期的护盾和召唤物，生成本帧敌人。持续伤害的最后一跳先入队再移除。根据排程先登记本帧开始的读条，随后处理震铃。动作锁定时跳过已取消的读条，包括恰好在本帧到期的技能。</li>
+<li><strong>移动与选敌。</strong> 单轴距离 0～1000，玩家固定在 0。先按怪物配置移动。只要装备盾击或旋风斩，最近敌人距离大于 180 时，每帧再缩短 10，最低缩到 180，表现为镜头跟随角色贴近。默认按距离、出生序号升序，范围判定包含边界。存在目标优先级时先按优先级分组，组内沿用上述排序。无合法目标不空放。</li>
+<li><strong>锁定动作。</strong> 在同一份存活快照上，由玩家、宠物、召唤物、敌人依次决定行动。同类单位按出生序号。玩家依次检查主槽、副槽，跳过冷却、距离或前置条件不满足者。首个成功动作占用公共间隔 8 帧，其他单位各用自己的时钟。两槽都为空时禁止保存，旧档损坏时补职业初始技并告知玩家。</li>
+<li><strong>结算。</strong> 同帧按持续伤害、已排定的多段攻击、新动作顺序处理。同组按来源序号、动作序号、段号、目标序号排序。动作一经锁定，即使来源同帧阵亡也生效。目标生命已归零则跳过，不产生额外统计。即时治疗只能作用于仍存活的单位。</li>
+<li><strong>收尾。</strong> 生成格挡、击杀等衍生事件，最快下帧生效。每个敌人记一次死亡。只有本帧锁定动作保留同帧生效权，已死单位的后续攻击撤销。玩家与末敌同帧倒下按失败处理，禁止同时发放通关奖励。地图结束清掉未释放的攻击与触发队列，存活怪物不能跨图带入。</li>
+</ol>
+<p>战斗与掉落分别取随机流。合法直击按暴击、格挡顺序，对允许判定的项目各取一个 0～9999 整数，小于对应概率即成功。未配置格挡的敌人不会格挡。表现抖动不得消耗这些随机数。诊断事件至少记录 tick、动作编号、来源、归属角色、技能、目标、标签、种子流位置、伤害各步和实际扣血。</p>
+
+</section>
+<section class="unit" id="c2-3"><h3><span>2.3</span>主动技能与标签</h3>
+<p>下表短名均补前缀 <code>skill.</code>。百分数表示攻击力系数。距离默认 1000，盾击和旋风斩为 180。直接命中自动附加 <code>hit</code> 标签。普通技能一律不打断首领，只有震铃能处理可打断的读条。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>技能与短名</th>
+<th style="text-align:right">基准冷却（帧）</th>
+<th>标签</th>
+<th>一次动作的行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>火球 <code>fireball</code></td>
+<td style="text-align:right">30</td>
+<td>fire、spell、projectile、area</td>
+<td>主目标及其前后 100 内最多 2 名其他敌人各受 160%，每个目标只中一次</td>
+</tr>
+<tr>
+<td>连锁闪电 <code>chain_lightning</code></td>
+<td style="text-align:right">30</td>
+<td>lightning、spell</td>
+<td>首击 150%，之后每跳保留上一跳基础的 80%，依次找距上个目标最近的未命中敌人，默认共 3 个目标，硬上限 6</td>
+</tr>
+<tr>
+<td>疾射 <code>rapid_shot</code></td>
+<td style="text-align:right">20</td>
+<td>physical、attack、projectile</td>
+<td>第 0、2、4 帧各射一箭，每箭 45%，逐箭重新锁定，可独立暴击</td>
+</tr>
+<tr>
+<td>盾击 <code>shield_bash</code></td>
+<td style="text-align:right">30</td>
+<td>physical、attack、melee</td>
+<td>近身单体 160%，施放时生成等于护甲 20% 的护盾，持续 30 帧，无盾牌要求</td>
+</tr>
+<tr>
+<td>唤骨 <code>raise_bones</code></td>
+<td style="text-align:right">60</td>
+<td>physical、minion、melee</td>
+<td>一次召 1 只骷髅，默认上限 2，只数满时跳过。持续 180 帧，出生后第 1 帧起每 20 帧造成 65% 单体伤害</td>
+</tr>
+<tr>
+<td>旋风斩 <code>whirlwind</code></td>
+<td style="text-align:right">30</td>
+<td>physical、attack、melee、area</td>
+<td>第 0、5、10、15 帧重新选取近身最多 5 个目标，各受 35%。无目标的段跳过</td>
+</tr>
+</tbody>
+</table></div>
+<p>唤骨施放距离为 1000，不要求主人近身，也不触发主人的贴近移动。melee 仅描述骷髅普攻。唤骨自身不造成命中。骷髅直接出现在目标旁，每击自动接近，独立寻敌，不承伤，不产生可用于击杀奖励的尸体。骷髅伤害归入唤骨，按角色属性计算一次。骷髅命中可以独立暴击，但不能触发主人的暴击事件。重复获得盾击护盾时，保留剩余量与新盾中的较大者并刷新时长。多段动作允许跨越下一次施放，但每个段号只执行一次。连锁每跳先把上一跳未增伤的整数基础乘保留率并向下取整，随后独立应用增伤、暴击与减伤，禁止上一跳暴击使后续基础翻倍。</p>
+
+</section>
+<section class="unit" id="c2-4"><h3><span>2.4</span>辅助符文兼容矩阵</h3>
+<p>按 1.3 节的进度逐步开放符文。林地首胜先开放点燃、增链、迅捷和守御。3 级开放第二主动槽，5 级时每项主动最多接两颗辅助。同一主动不能重复，两个主动槽不能装同名技能。符文按已解锁能力引用，允许两个不同主动同时使用同一辅助。下表短名补前缀 <code>support.</code>，「全部」指上述六项。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>辅助与短名</th>
+<th>兼容主动</th>
+<th>首版规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点燃 <code>ignite</code></td>
+<td>火球</td>
+<td>每个命中目标获得持续 60 帧的燃烧，每 20 帧结算一次，基础取本次火球基础的 30%</td>
+</tr>
+<tr>
+<td>蔓延 <code>spread</code></td>
+<td>火球，需同时装点燃</td>
+<td>燃烧中死亡的敌人把剩余燃烧复制给距离 200 内最近一个未燃烧目标。复制品不再传播</td>
+</tr>
+<tr>
+<td>增链 <code>chain</code></td>
+<td>连锁闪电</td>
+<td>目标上限 +2，整次动作伤害乘 90%</td>
+</tr>
+<tr>
+<td>过载 <code>overload</code></td>
+<td>连锁闪电</td>
+<td>首击伤害乘 140%，目标上限 −1，至少 1 个</td>
+</tr>
+<tr>
+<td>迅捷 <code>quick</code></td>
+<td>全部</td>
+<td>当前技能速度 +25%，当前技能伤害乘 90%。唤骨加速补充骷髅，不改变骷髅攻速</td>
+</tr>
+<tr>
+<td>精准 <code>precision</code></td>
+<td>疾射、旋风斩、盾击</td>
+<td>主动直击暴击率 +15 个百分点</td>
+</tr>
+<tr>
+<td>反击 <code>rebound</code></td>
+<td>盾击</td>
+<td>装备期间格挡后反击一次，见 2.5</td>
+</tr>
+<tr>
+<td>守御 <code>guard</code></td>
+<td>盾击</td>
+<td>装备期间格挡率 +15 个百分点，盾击直击伤害乘 80%</td>
+</tr>
+<tr>
+<td>军团 <code>legion</code></td>
+<td>唤骨</td>
+<td>召唤上限 +1，含传奇总上限 4。每只骷髅伤害乘 90%</td>
+</tr>
+<tr>
+<td>狂热 <code>frenzy</code></td>
+<td>唤骨</td>
+<td>骷髅每 15 帧攻击，寿命缩至 150 帧</td>
+</tr>
+<tr>
+<td>集中 <code>focus</code></td>
+<td>火球、旋风斩</td>
+<td>范围半径减半，直击伤害乘 135%。旋风斩改取最近近战目标为圆心，半径 90，仍限 180 内</td>
+</tr>
+<tr>
+<td>汲取 <code>vampire</code></td>
+<td>疾射、旋风斩、盾击</td>
+<td>实际扣血总量的 5% 转为治疗，按动作累计，每段只补差额，单动作最多恢复生命上限的 3%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>召唤样例。</strong> 同装军团、迅捷和白骨灯，且无其他速度修正，骷髅上限为 4。唤骨在第 0、48、96、144 帧补足 4 只，第 180 帧第一只离场，第 192 帧才能补回。只看面板上限会高估实际战力。</p>
+<p>更换技能前预览将失效的辅助，确认后摘回符文库。若摘掉点燃，蔓延同步摘下。校验按最终集合求值，交换辅助位置不能改变数值。每个不兼容槽给出确切原因，如「蔓延需要同槽点燃」。禁止静默吞掉符文。</p>
+
+</section>
+<section class="unit" id="c2-5"><h3><span>2.5</span>伤害计算与触发边界</h3>
+<p>生命、攻击、护甲的固定值字段依次为 <code>hp</code>、<code>atk</code>、<code>armor</code>，百分比提高追加 <code>_bp</code>。暴击率、暴伤倍率、格挡率、速度加成依次为 <code>crit_bp</code>、<code>crit_multi_bp</code>、<code>block_bp</code>、<code>speed_bp</code>，元素抗性为 <code>fire_res_bp</code>、<code>lightning_res_bp</code>。</p>
+<p>属性绝对值用整数，比例用万分比整数，10000 表示 100%。每行乘除用 64 位整数，对非负结果向下取整。先合并同类项再截断。百分比提高加算，独立倍率分项相乘。同一条修正匹配多个标签也只生效一次。条件同时含技能和标签时须全部匹配。</p>
+<ol>
+<li>基础属性先加固定值，再乘对应总提高。一次性转化读取此时的快照，结果不再参与其他转化。生命、攻击下限 1，护甲下限 0。</li>
+<li>冷却取 <code>ceil(基准帧 × 10000 / (10000 + 速度加成))</code>，至少 8 帧，速度加成限制在 −50%～+150%。冷却从施放帧开始，锁定后不追溯修改。</li>
+<li>取攻击力乘技能系数得到基础 B。伤害先乘 <code>max(0, 10000 + 匹配的 damage_bp 之和) / 10000</code>，再依次乘技能、辅助、天赋、装备的独立倍率，同类按规则 ID 排序。暴击率上限 90%，暴击时再乘暴伤倍率，倍率下限 100%。</li>
+<li>物理伤害乘 <code>max(25%, 300 / (护甲 + 300))</code>，按分数直接计算。火、雷伤害乘 <code>1 − 对应抗性</code>，抗性限制在 −50%～75%。每段只走一种减伤。格挡只对允许格挡的直击判定，概率上限 65%，成功后剩余伤害乘 40%。</li>
+<li>正伤害在减免后至少为 1，基础为 0 或被免疫时为 0。先扣护盾，再扣生命。实际扣血不能超过扣除前的生命。伤害占比、吸血按实际扣血计算，护盾吸收和过量伤害单列。</li>
+</ol>
+<p><strong>复算样例。</strong> 测试角色攻击力 100，火球有火伤 +50%、法术伤害 +100%、集中倍率 1.35。目标火抗 25%，无盾且生命充足。普通命中依次为 160 → 400 → 540 → 405。若暴伤 150% 且本击暴击，减抗前为 810，减抗后为 607。点燃每跳基础为 48，保留 fire、spell，追加 burn，移除 hit、projectile、area。集中只影响直击。每跳 48 × 2.5 × 0.75 = 90，三跳共 270。</p>
+<p><strong>持续伤害。</strong> 同来源、同目标最多一团火。重施取较高的每跳伤害，刷新到期时间，保留下一跳时刻，避免攻速越快越烧不起来。施加时记录来源加成，跳伤时读取目标抗性。蔓延复制下一跳和到期时间，无剩余跳数时不传播。</p>
+<p><strong>反击。</strong> 装备盾击且有反击符文或守势核心时，格挡后锁定 10 帧内置冷却，下一帧对距主人 180 内最近的至多 3 个敌人各结算一次，无目标仍消耗冷却，基础为 <code>floor((80 × 攻击力 + 30 × 护甲) / 100)</code>，归属盾击，标签 physical、counter、hit、area。两个来源只授予一次权限。反击与燃烧均不能暴击、吸血或触发其他命中效果。蔓延是限定的一次死亡效果。技能标记 <code>unblockable</code> 跳过格挡，<code>no_proc</code> 禁止衍生事件。派生事件携带原动作编号，禁止回写父事件。</p>
+
+</section>
+<section class="unit" id="c2-6"><h3><span>2.6</span>共享天赋图</h3>
+<p>中心为免费起点，六条分支各有六个普通节点和一个核心。第 i 支第 j 点编号为 N(6 × (i − 1) + j)，补足两位，如第二支第三点为 N09。核心编号 K01～K06。中心连每支第 1 点，支内顺序相连，第 3 点之间首尾连成一圈。每支第 6 点通向其核心。节点与核心各耗 1 点，1 级 0 点，此后每级 1 点，20 级共 19 点。退点后所有已点节点都必须连通中心，否则预览需一并退回的节点。营地免费重置，允许保留未用点数。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>分支</th>
+<th>第 1～6 点依次生效</th>
+<th>核心与代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 余火</td>
+<td>火伤 +8%、攻击 +2、法伤 +8%、燃烧 +15%、火抗 +5 点、燃烧 +20%</td>
+<td>K01 长明。燃烧乘 180%，火球直击乘 70%</td>
+</tr>
+<tr>
+<td>02 风暴</td>
+<td>雷伤 +8%、速度 +4%、法伤 +8%、雷抗 +5 点、雷伤 +10%、攻击 +3</td>
+<td>K02 电网。加 1 个连锁目标，跳跃保留率改为 95%，首击乘 80%</td>
+</tr>
+<tr>
+<td>03 猎手</td>
+<td>速度 +4%、暴击 +3 点、投射 +8%、暴伤 +12 点、速度 +6%、暴击 +4 点</td>
+<td>K03 断弦。暴伤 +100 点，未暴击的疾射伤害乘 80%</td>
+</tr>
+<tr>
+<td>04 守势</td>
+<td>护甲 +20、格挡 +4 点、生命 +30、护甲 +12%、反击 +15%、格挡 +5 点</td>
+<td>K04 铁鸣。授予反击，反击乘 150%，角色主动直击乘 75%</td>
+</tr>
+<tr>
+<td>05 白骨</td>
+<td>召唤 +10%、生命 +20、召唤 +10%、攻击 +3、生命 +5%、召唤 +15%</td>
+<td>K05 寄骨。骷髅伤害乘 150%，角色主动直击乘 50%</td>
+</tr>
+<tr>
+<td>06 血潮</td>
+<td>生命 +20、近战 +8%、物伤 +8%、护甲 +20、生命 +8%、范围 +10%</td>
+<td>K06 逆流。生命低于 50% 时近战直击乘 150%，最大生命乘 85%</td>
+</tr>
+</tbody>
+</table></div>
+<p>天赋表中的「+3 点」等概率和倍率加成按百分点计算，攻击、生命和护甲无百分号时为固定值。电网首击惩罚只作用于首击，后续跳跃仍由原始首击基础衰减。主动直击不含召唤、宠物、燃烧或反击。</p>
+
+</section>
+<section class="unit" id="c2-7"><h3><span>2.7</span>宠物与五套首测方案</h3>
+<p>每次远征仅带一只宠物，等级始终等于主人。宠物可改名，去掉首尾空白后限 1～12 个可见字符，空名还原物种名。跟随与待机动画只读玩家位置。首版宠物无法被选中攻击，无饥饿、死亡和独立经验。伤害按主人的最终攻击力计算，独立走目标减免，不继承标签增伤、暴击和触发。换宠下次远征生效，不得刷新本场冷却。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>宠物</th>
+<th>主动行为</th>
+<th>搭配价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>幽影狼</td>
+<td>主人直接暴击后下一帧撕咬最近敌人，物理 45%，内置冷却 40 帧</td>
+<td>主人暴击率 +3 个百分点，高频多段更易触发</td>
+</tr>
+<tr>
+<td>熔岩幼龙</td>
+<td>首次见敌后每 60 帧喷吐，最近两名敌人各受 35% 火伤</td>
+<td>主人燃烧伤害提高 15%，龙息不叠加点燃</td>
+</tr>
+<tr>
+<td>森林精灵</td>
+<td>主人生命不高于 50% 时立即恢复上限的 8%，冷却 160 帧</td>
+<td>每 20 帧恢复生命上限的 1%，以生存换清图速度</td>
+</tr>
+</tbody>
+</table></div>
+<p>以下五套配装用普通装备即可验证。先固定角色等级、装备总预算、地图和随机种子，只换一项条件。同时保留失败样本。若一套在单体、密集和高压环境都占优，先查重复计算，再调系数。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>主槽与辅助</th>
+<th>副槽与宠物</th>
+<th>核心</th>
+<th>对照观察</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>火焰燃烧</td>
+<td>火球／点燃／蔓延</td>
+<td>盾击／守御，幼龙</td>
+<td>K01</td>
+<td>单体换集中，记录跳伤次数和扩散击杀</td>
+</tr>
+<tr>
+<td>闪电清群</td>
+<td>连锁闪电／增链／迅捷</td>
+<td>火球／集中，幼龙</td>
+<td>K02</td>
+<td>对单改过载，比较有效命中目标数和首领用时</td>
+</tr>
+<tr>
+<td>高速暴击</td>
+<td>疾射／迅捷／精准</td>
+<td>旋风斩／汲取，狼</td>
+<td>K03</td>
+<td>取消精准，检查暴击率、每分钟撕咬次数</td>
+</tr>
+<tr>
+<td>护甲反击</td>
+<td>盾击／守御／反击</td>
+<td>旋风斩／汲取，精灵</td>
+<td>K04</td>
+<td>取得核心后卸反击应保持反击次数，再测高频与慢攻敌人</td>
+</tr>
+<tr>
+<td>亡灵召唤</td>
+<td>唤骨／军团／狂热</td>
+<td>火球／点燃，精灵</td>
+<td>K05</td>
+<td>比较短波次和长首领战的骷髅在场数量与占比</td>
+</tr>
+</tbody>
+</table></div>
+
+</section>
+<section class="unit" id="c2-8"><h3><span>2.8</span>本章验收</h3>
+<ul>
+<li><strong>时间。</strong> 对单个耐久目标仅装疾射，无速度加成。前 40 帧产生两次动作、六个箭段。4 倍速与 1 倍速的战斗事件序列一致。</li>
+<li><strong>状态。</strong> 用测试事件在第 0 帧点燃、第 15 帧重施，首次跳伤仍在第 20 帧。只有一名敌人时，装增链的闪电只能命中一次。</li>
+<li><strong>事件。</strong> 同帧格挡 5 次且双来源授予反击，下一帧只产生一次反击。反击击杀不会再次触发撕咬。玩家与首领同归于尽，只写一条失败记录。</li>
+<li><strong>配置。</strong> 逐一验证 6 × 12 种单辅助组合和蔓延的双槽前置。20 级不能提交第 20 点天赋。复制同一构筑、互换辅助位置后，固定种子战斗摘要不变。</li>
+<li><strong>后续。</strong> 宠物进化、独立符文、捕获、派遣和驯兽师留到首版验证后。引入复制法术或复活前，先扩展事件来源与触发预算测试。</li>
+</ul>
+
+</section>
+</article>
+<article id="c3">
+<header><label>第 03 章</label><h2>装备、掉落与经济</h2></header>
+<div class="subtoc">
+<a href="#c3-1">玩家要做的三个决定</a>
+<a href="#c3-2">装备实例与八个部位</a>
+<a href="#c3-3">通关结算与定向掉落</a>
+<a href="#c3-4">三十条词缀与抽取规则</a>
+<a href="#c3-5">十件传奇的行为契约</a>
+<a href="#c3-6">打造、分解与成本</a>
+<a href="#c3-7">过滤、仓满与待领</a>
+<a href="#c3-8">验收用例与扩展边界</a>
+</div>
+<section class="unit" id="c3-1"><h3><span>3.1</span>玩家要做的三个决定</h3>
+<p>玩家在余烬林地捡到一枚带有格挡的魔法戒指。他可以保留原来的暴击戒指刷林地，换上新戒指试打守钟人，或者在 5 级解锁重铸后尝试将新戒指的前缀洗成生命。界面应在换装前告诉他哪些技能会受影响、会损失多少暴击和这次改造要花多少资源。通过同一关的战报，他能验证换装是否值得。</p>
+<p>V0.1 先验证玩家能否判断留哪件、换哪件、改哪条。五种流派都能用常规装备起步。传奇提供有代价的选择。以下数值均为第一轮配表，战斗属性的判定和上限以第 02 章为准。</p>
+
+</section>
+<section class="unit" id="c3-2"><h3><span>3.2</span>装备实例与八个部位</h3>
+<p>每格装备一件。所有职业都能使用全部基底，副手二选一，戒指只有一格。物品等级决定隐含属性和可出现的词缀档位，没有人物等级穿戴限制。基底用 <code>base.</code> 加下表键名标识。三个数依次对应物品等级 5、12、20，同一基底同级的隐含属性相同。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>部位</th>
+<th>基底键</th>
+<th>显示名</th>
+<th>隐含属性</th>
+<th>5 / 12 / 20 级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>武器</td>
+<td>blade</td>
+<td>余烬短剑</td>
+<td>通用攻击力</td>
+<td>4 / 9 / 15</td>
+</tr>
+<tr>
+<td>副手</td>
+<td>shield</td>
+<td>黑铁圆盾</td>
+<td>格挡率，百分点</td>
+<td>4 / 6 / 8</td>
+</tr>
+<tr>
+<td>副手</td>
+<td>focus</td>
+<td>观星灯</td>
+<td>法术增伤，%</td>
+<td>8 / 12 / 16</td>
+</tr>
+<tr>
+<td>头部</td>
+<td>helm</td>
+<td>灰冠</td>
+<td>护甲</td>
+<td>8 / 18 / 30</td>
+</tr>
+<tr>
+<td>胸部</td>
+<td>coat</td>
+<td>旅人甲</td>
+<td>生命</td>
+<td>20 / 45 / 75</td>
+</tr>
+<tr>
+<td>手部</td>
+<td>gloves</td>
+<td>铁丝手套</td>
+<td>通用攻击力</td>
+<td>2 / 4 / 7</td>
+</tr>
+<tr>
+<td>脚部</td>
+<td>boots</td>
+<td>轻革靴</td>
+<td>速度，%</td>
+<td>2 / 4 / 6</td>
+</tr>
+<tr>
+<td>戒指</td>
+<td>ring</td>
+<td>刻纹戒</td>
+<td>暴击率，百分点</td>
+<td>1 / 2 / 3</td>
+</tr>
+<tr>
+<td>项链</td>
+<td>amulet</td>
+<td>碎晶坠</td>
+<td>生命</td>
+<td>12 / 27 / 45</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>实例契约。</strong> 生成时写入 <code>uid</code>、<code>base_id</code>、<code>ilvl</code>、<code>rarity</code>、<code>implicit</code>、<code>prefixes</code>、<code>suffixes</code>、<code>unique_id</code> 和 <code>locked</code>。词缀条目存 <code>id</code>、<code>tier</code>、<code>value</code>，固化实值。百分比与概率统一存万分比整数，如 5% 存 500。普通、魔法、稀有、传奇分别使用 <code>normal</code>、<code>magic</code>、<code>rare</code>、<code>unique</code>。非传奇的 <code>unique_id</code> 为空。数值来源标记为装备 UID，便于属性页展开追溯。</p>
+<p><strong>换装事务。</strong> 只从背包穿戴。用旧装备替换背包内新装备的原位置，背包满时也能交换。单独卸下需有空格。锁定只阻止重铸和分解。预览同时列出基础属性变化、受影响的技能及被上限抵消的数值。例如原格挡 62%，换装净加 8 个百分点，显示最终 65%，溢出 5 个百分点。切换触发配置版本更新，已开局的战斗继续使用原快照。</p>
+
+</section>
+<section class="unit" id="c3-3"><h3><span>3.3</span>通关结算与定向掉落</h3>
+<p>以整张地图胜利为单位结算。失败、中断或仅击败某一波均不发装备与金币。金币、分解尘初值均为 0。经验由进度系统单独计算并随同一次胜利提交。创建角色时赠送物品等级 5 的普通余烬短剑（<code>base.blade</code>，攻击力 +4），记录为该基底首获。下表品质顺序为普通 / 魔法 / 稀有 / 传奇，权重合计 10000。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>金币 / 件数</th>
+<th>物品等级</th>
+<th>每件品质权重</th>
+<th>倾向传奇</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>余烬林地</td>
+<td>20 / 1</td>
+<td>5</td>
+<td>6000 / 3500 / 480 / 20</td>
+<td>U01、U03、U07</td>
+</tr>
+<tr>
+<td>沉钟要塞</td>
+<td>40 / 2</td>
+<td>12</td>
+<td>3500 / 5000 / 1450 / 50</td>
+<td>U04、U06、U08</td>
+</tr>
+<tr>
+<td>裂隙祭坛</td>
+<td>60 / 2</td>
+<td>20</td>
+<td>2000 / 4900 / 3000 / 100</td>
+<td>U02、U05、U09、U10</td>
+</tr>
+</tbody>
+</table></div>
+<p>本表金币为无词缀基础值。<code>roll_clear</code> 只返回基础值，结算层按最终生效的地图词缀数量 0 / 1 / 2 条，对基础金币分别追加 0% / 25% / 50%。例如两条词缀的沉钟要塞共得 60 金币，装备件数和品质权重不变。</p>
+<ol>
+<li>调用纯函数 <code>roll_clear(map_id, clear_uid, loot_seed, rules_version)</code>，返回 <code>gold</code> 和有序 <code>items</code>。通关标识全存档唯一。物品 UID 由通关标识及从 0 开始的件序号生成。战斗、掉落、打造各自使用独立随机流。</li>
+<li>每件独立抽取品质。取 0 至 9999 的均匀整数，按左闭右开累计区间命中。传奇在 U01 至 U10 中按编号抽取，当前地图倾向项各权重 3，其余各 1。直接使用该传奇的指定基底和机制，无随机词缀。</li>
+<li>其余品质按上表从武器到项链等概率抽八个部位，副手再等概率二选一。普通没有随机属性。魔法生成一前一后，稀有生成两前两后。按前缀、后缀依次逐条抽取，每条先抽编号，再抽档位，最后抽值。相同输入应逐件得到完全相同的结果。</li>
+<li>应用 <code>apply_batch</code> 时按通关发生顺序及件序号处理。显示排序不得改变入账次序。离线统计模拟也只为确定的成功局生成掉落，失败局保留在战报内。</li>
+</ol>
+<p><strong>校准概率。</strong> 裂隙祭坛连续成功 20 次获得 1200 金币、40 件装备，期望稀有 12 件、传奇 0.4 件，至少见到一件传奇的概率约为 33.10%（1 − 0.99⁴⁰）。其中 U02 每件概率为 1% × 3 / 18，约 0.167%。玩家连续 20 次没看到传奇仍是常见结果。首版没有保底，不能用某件传奇卡住主线。测试应分别记录首次稀有、首次传奇、首次有效换装的中位数和第 90 百分位。</p>
+
+<section class="calc"><div class="calcTitle"><strong>刷图收益试算</strong><span>使用首版配表 · 按胜场统计</span></div>
+<div class="controls"><label>地图<select id="map"><option value="map.woods">余烬林地</option><option value="map.keep">沉钟要塞</option><option value="map.rift" selected>裂隙祭坛</option></select></label>
+<label>地图词缀<select id="aff"><option value="0">无词缀</option><option value="1">1 条</option><option value="2">2 条</option></select></label>
+<label>通关次数<input id="wins" type="number" value="20" min="0" max="99999" step="1"></label></div>
+<div id="out" aria-live="polite"></div><small>未计算分解、重铸和经验封顶。概率按每件独立抽取计算，实际结果会有波动。</small></section>
+</section>
+<section class="unit" id="c3-4"><h3><span>3.4</span>三十条词缀与抽取规则</h3>
+<p>所有部位临时共用词缀池，测试重点是构筑差异。前、后缀各 15 条，池内等权、按编号升序排列、同件按编号无放回。隐含属性不占词缀名额。两条不同的匹配增伤可以同时生效。下面每组按所列顺序逐一对应编号，区间含两端。按整数生命、攻击、护甲或整数百分数抽值，再转为运行时单位。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>前缀编号</th>
+<th>属性或适用标签，按顺序</th>
+<th>T3</th>
+<th>T2</th>
+<th>T1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P01</td>
+<td>生命 <code>hp</code></td>
+<td>8–15</td>
+<td>16–29</td>
+<td>30–45</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>攻击 <code>atk</code></td>
+<td>1–2</td>
+<td>3–4</td>
+<td>5–7</td>
+</tr>
+<tr>
+<td>P03</td>
+<td>护甲 <code>armor</code></td>
+<td>5–10</td>
+<td>11–20</td>
+<td>21–32</td>
+</tr>
+<tr>
+<td>P04、P05、P06</td>
+<td>生命、攻击、护甲提高，%</td>
+<td>2–3</td>
+<td>4–5</td>
+<td>6–8</td>
+</tr>
+<tr>
+<td>P07、P08、P09</td>
+<td>物理、火焰、闪电增伤，%</td>
+<td>4–7</td>
+<td>8–12</td>
+<td>13–18</td>
+</tr>
+<tr>
+<td>P10、P11、P12</td>
+<td>法术、攻击技能、召唤增伤，%</td>
+<td>3–5</td>
+<td>6–9</td>
+<td>10–14</td>
+</tr>
+<tr>
+<td>P13、P14、P15</td>
+<td>直击、点燃、反击增伤，%</td>
+<td>4–7</td>
+<td>8–12</td>
+<td>13–18</td>
+</tr>
+</tbody>
+</table></div>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>后缀编号</th>
+<th>属性或适用标签，按顺序</th>
+<th>T3</th>
+<th>T2</th>
+<th>T1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01</td>
+<td>暴击率增加，百分点</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>S02</td>
+<td>暴击伤害倍率增加，百分点</td>
+<td>4–6</td>
+<td>7–10</td>
+<td>11–16</td>
+</tr>
+<tr>
+<td>S03、S04</td>
+<td>火抗、雷抗增加，百分点</td>
+<td>3–5</td>
+<td>6–8</td>
+<td>9–12</td>
+</tr>
+<tr>
+<td>S05</td>
+<td>格挡率增加，百分点</td>
+<td>1</td>
+<td>2</td>
+<td>3–4</td>
+</tr>
+<tr>
+<td>S06</td>
+<td>速度提高，%</td>
+<td>1–2</td>
+<td>3–4</td>
+<td>5–6</td>
+</tr>
+<tr>
+<td>S07、S08、S09</td>
+<td>投射、范围、近战增伤，%</td>
+<td>4–7</td>
+<td>8–12</td>
+<td>13–18</td>
+</tr>
+<tr>
+<td>S10、S11、S12</td>
+<td>火球、连锁闪电、疾射增伤，%</td>
+<td>5–9</td>
+<td>10–16</td>
+<td>17–24</td>
+</tr>
+<tr>
+<td>S13、S14、S15</td>
+<td>盾击、唤骨、旋风斩增伤，%</td>
+<td>5–9</td>
+<td>10–16</td>
+<td>17–24</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>物品等级 5 只能抽 T3。等级 12 按 6500 / 3500 抽 T3 / T2。等级 20 按 4000 / 4500 / 1500 抽 T3 / T2 / T1。同件各条独立抽档，T1 表示最高档。</li>
+<li>P04–P06 分别映射 <code>hp_bp</code>、<code>atk_bp</code>、<code>armor_bp</code>。所有“增伤”加入 <code>damage_bp</code> 的对应条件。S10–S15 匹配伤害来源技能，盾击所属反击、唤骨所属骷髅普攻均适用。宠物使用独立来源。每一条在同一伤害事件中至多应用一次。</li>
+<li>例如一件 12 级稀有黑铁圆盾带 P03 护甲 +15、P15 反击 +10%、S05 格挡 +2 个百分点、S13 盾击 +12%。连同基底合计增加 8 个百分点格挡。盾击直击获得 12% 增伤，其反击获得 22% 增伤。未解锁反击时 P15 保留并标灰，提示解锁条件。</li>
+</ul>
+
+</section>
+<section class="unit" id="c3-5"><h3><span>3.5</span>十件传奇的行为契约</h3>
+<p>每件传奇保留同级基底隐含属性，占用该格全部随机词缀。每局重置计数，同局换波保留计数。下表“增伤”按正负号加减对应条件的 <code>damage_bp</code>。按技能动作计数时，仅统计实际施放的角色主动技能，连锁、投射物、宠物、反击和持续伤害都不会追加次数。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号与名称</th>
+<th>基底</th>
+<th>规则</th>
+<th>主要取舍</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U01 迟暮火</td>
+<td>focus</td>
+<td>火球点燃增伤 +65%，火球直击增伤 −15%</td>
+<td>对长战有利，短战可能少打伤害</td>
+</tr>
+<tr>
+<td>U02 孤星导线</td>
+<td>amulet</td>
+<td>连锁闪电命中首个目标时，若场上仅有一个存活敌人则增伤 +45%，最多命中两个目标</td>
+<td>单体优先，连锁上限在加成后生效</td>
+</tr>
+<tr>
+<td>U03 第九羽</td>
+<td>gloves</td>
+<td>每第三次疾射的全部箭矢增伤 +60%，其余疾射增伤 −10%</td>
+<td>首轮爆发较弱</td>
+</tr>
+<tr>
+<td>U04 沉钟扣</td>
+<td>shield</td>
+<td>格挡率 +8 个百分点，反击增伤 +35%，盾击主动直击增伤 −20%</td>
+<td>依赖敌人出手，仍需解锁反击</td>
+</tr>
+<tr>
+<td>U05 白骨灯</td>
+<td>focus</td>
+<td>骷髅上限 +1，最终不超过 4，召唤增伤 −15%</td>
+<td>要赶在首只消失前召出更多骷髅</td>
+</tr>
+<tr>
+<td>U06 转轮刃</td>
+<td>blade</td>
+<td>旋风斩每次动作第 4 段增伤 +80%，前三段分别增伤 −10%</td>
+<td>末段没有目标时失去收益</td>
+</tr>
+<tr>
+<td>U07 灰中芽</td>
+<td>ring</td>
+<td>每波首次施放火球时，该次直击增伤 +50%，角色火抗 −10 个百分点</td>
+<td>适合快速清波</td>
+</tr>
+<tr>
+<td>U08 驻锋冠</td>
+<td>helm</td>
+<td>每 20 点面板护甲提供 2% 近战增伤，上限 30%，速度 −5%</td>
+<td>取整组，护甲在转换前读取一次</td>
+</tr>
+<tr>
+<td>U09 裂纹甲</td>
+<td>coat</td>
+<td>生命低于上限一半时格挡率 +15 个百分点，最大生命提高 −8%</td>
+<td>按每次受击前生命判定</td>
+</tr>
+<tr>
+<td>U10 踏雷靴</td>
+<td>boots</td>
+<td>同一次连锁闪电从第 2 个目标起增伤 +40%，首个目标增伤 −10%</td>
+<td>不能消除连锁固有衰减</td>
+</tr>
+</tbody>
+</table></div>
+<p>传奇按“施放准备、目标确定、数值结算、状态创建”挂接到战斗事件。先限制目标数量，再逐目标计算，最后写点燃快照。没有任何一件传奇在造成伤害时自行重启技能。U02 与 U10 同穿且只剩一个敌人时，首击合计增伤 +35%，无需制造额外目标。U05 搭配军团、迅捷时，唤骨冷却 48 帧，第 0 / 48 / 96 / 144 帧各召 1 只，首只于第 180 帧到期，可短暂维持 4 只。该例只装备唤骨，且速度没有其他加成。</p>
+
+</section>
+<section class="unit" id="c3-6"><h3><span>3.6</span>打造、分解与成本</h3>
+<ul>
+<li><strong>分解。</strong> 普通、魔法、稀有、传奇分别得到 1 / 2 / 5 / 15 点分解尘。已穿戴、已锁定不可分解。传奇只允许单件手动操作，展示名称、特殊效果和所得，经过两次确认。首版没有出售、交易或材料兑换。</li>
+<li><strong>单条重铸。</strong> 背包中未锁定的魔法或稀有装备可选一条词缀，消耗 60 金币和 3 尘。候选从同侧词缀池排除原编号与其他已有编号，重新抽编号、档位和数值。保留其他词缀、基底、等级与 UID。任意次数都可换目标槽位。</li>
+<li><strong>确认与失败。</strong> 先展示旧条目、候选清单、档位概率和消耗，明确结果可能变差。点确认后直接替换，扣费、重铸序号递增、实例改动及落盘在同一事务完成。若资源不足、UID 变化或存档失败则整笔回滚。重试同一操作不能重复扣费。</li>
+<li><strong>费用样例。</strong> 在无词缀的裂隙祭坛打赢一次，若两件掉落为普通和魔法，分解后恰好有 60 金币和 3 尘，可对此前保留的一件稀有戒指重铸一次。若该戒两条后缀都不是 S05，重铸其中一条命中 S05 的概率为 1 / 13。戒指等级 20 时命中 T1 格挡的概率为 0.15 / 13，约 1.15%。不得提示“下一次必出”。</li>
+</ul>
+
+</section>
+<section class="unit" id="c3-7"><h3><span>3.7</span>过滤、仓满与待领</h3>
+<p>首版默认全保留。玩家可设品质、部位、词缀编号、最高档位阈值和最少匹配条数。同一规则内各条件同时满足，多选值取并集。档位“至少 T2”包含 T1 和 T2。规则由上到下首条命中即停，动作只有保留、高亮保留和分解。未命中一律保留。规则加载失败退回全保留并显示原因。</p>
+<ol>
+<li><strong>先保护。</strong> 传奇、锁定、已穿戴和档案首次获得的基底绕过自动分解。首次获得标记在该件提交时登记。同批下一件相同基底可按规则处理。首次获得项写入保护标记，直到玩家主动取消保护，避免整理旧物时误删。</li>
+<li><strong>再分流。</strong> 按该局出发时冻结的过滤规则版本依序处理。保留物品先入背包 60 格，再入仓库 120 格，最后进入有序待领批次。三处互斥，穿戴栏独立。自动分解直接计尘，不消耗格子。战斗持续运行。</li>
+<li><strong>待领持久化。</strong> 批次保存唯一标识、规则版本、有序实例和已处理位置。每批至多 100 件，满后另起一批。列表仅加载当前页。待领物品不设过期时间，领取时只移动所有权，不再生成掉落、不再发金币。空间不足时保留剩余实例。磁盘写入失败时暂停新结算并显示重试，不能将未保存批次视作已发。</li>
+<li><strong>整理旧物。</strong> 修改过滤规则只影响之后出发的局次。玩家可在背包、仓库、待领页分别发起批量预览。显示将保留、将分解的件数及预计所得，确认前再次检查锁定、保护标记和实例版本，发现变化重新预览。战报分别列出已入库、待领、自动分解及所得尘。</li>
+</ol>
+
+</section>
+<section class="unit" id="c3-8"><h3><span>3.8</span>验收用例与扩展边界</h3>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>输入与动作</th>
+<th>必须成立</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L01 品质边界</td>
+<td>林地品质抽数 5999、6000、9499、9500、9979、9980</td>
+<td>依次为普通、魔法、魔法、稀有、稀有、传奇</td>
+</tr>
+<tr>
+<td>L02 配表检查</td>
+<td>遍历 9 基底、3 等级、30 词缀、10 传奇</td>
+<td>引用有效，每件同侧编号不重，低等级无越档，传奇无随机条目</td>
+</tr>
+<tr>
+<td>L03 重放</td>
+<td>固定版本和种子，先逐局再分两批生成同一序列</td>
+<td>除展示时间外，UID、实值、入库顺序及资金相同</td>
+</tr>
+<tr>
+<td>L04 溢出</td>
+<td>背包 59、仓库 119，全保留，连续获得 5 件</td>
+<td>背包 60、仓库 120、待领 3。重启再领一次无重复</td>
+</tr>
+<tr>
+<td>L05 费用</td>
+<td>60 金币、2 尘申请重铸，再用 3 尘重试</td>
+<td>第一次无改动，第二次余额均为 0，仅所选条目变化</td>
+</tr>
+<tr>
+<td>L06 保护</td>
+<td>设置全分解，依次加入首件、同基底第二件普通、锁定件、传奇</td>
+<td>仅第二件分解，增加 1 尘</td>
+</tr>
+<tr>
+<td>L07 机制</td>
+<td>同穿 U02、U10，测试单目标与三目标</td>
+<td>单体首击 +35%，三目标最多命中两名，首个 −10%，第二个 +40%</td>
+</tr>
+<tr>
+<td>L08 原子性</td>
+<td>待领领取、分解、重铸分别模拟落盘失败并重试</td>
+<td>不丢实例、不重复得尘、不重复收费</td>
+</tr>
+</tbody>
+</table></div>
+<p>V0.1 之后再考虑部位限定池、三前缀三后缀、词缀锁定、研究保底及星图专属掉落。扩展前先从试玩档案统计首次有效换装间隔、自动分解占比、每小时净尘和待领积压量。若玩家每次回归都要花大量时间清仓，先改过滤预览与批量操作，再讨论提高掉率。</p>
+
+</section>
+</article>
+<article id="c4">
+<header><label>第 04 章</label><h2>地图、自动远征与离线结算</h2></header>
+<div class="lead"><blockquote>
+<p><strong>核心场景</strong>　昨晚刷祭坛失败了三次。今早打开游戏，玩家看到祭司第二次读条击穿了护盾，队伍已退回要塞继续赚取材料。玩家把震铃从“见读条就用”改成“只打断重击”，带着相同装备再次出发。</p>
+</blockquote>
+</div>
+<div class="subtoc">
+<a href="#c4-1">三张地图的节奏</a>
+<a href="#c4-2">首领与震铃</a>
+<a href="#c4-3">八个地图词缀</a>
+<a href="#c4-4">自动远征状态机</a>
+<a href="#c4-5">离线结算的工程路径</a>
+<a href="#c4-6">报告与指标</a>
+</div>
+<section class="unit" id="c4-1"><h3><span>4.1</span>三张地图的节奏</h3>
+<p>每张图是一个完整的经济结算单位。第 0 帧出第一波。最后一名敌人在 t 帧阵亡，下一波在 t + 21 帧生成，中间 20 帧继续计时。状态、护盾、召唤物与技能冷却跨波继承，不自动回满。开新图恢复满生命，清空护盾、临时单位、冷却及连击计数。战斗在第 3599 帧结算完仍未胜利即超时。死亡判定优先于胜利，胜利优先于超时。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>地图与 ID</th>
+<th>三波编成，按出生顺序</th>
+<th>首领</th>
+<th>主要考验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>余烬林地 <code>map.woods</code></td>
+<td>A×2 → A、B → A×2、B</td>
+<td>无</td>
+<td>认清冷却和前后排，发现溅射或连锁的价值</td>
+</tr>
+<tr>
+<td>沉钟要塞 <code>map.keep</code></td>
+<td>A×2、C → C、D×2 → C×2、B</td>
+<td>守钟人</td>
+<td>连续物理伤害、护甲与保留打断</td>
+</tr>
+<tr>
+<td>裂隙祭坛 <code>map.rift</code></td>
+<td>D、E×2 → C、F、E → E×2、F×2</td>
+<td>裂隙祭司</td>
+<td>混合伤害、抗性、优先打断哪次读条</td>
+</tr>
+</tbody>
+</table></div>
+<p>下表为敌人基础配置。区间一律写帧，伤害为减免前单次值。所有普通敌人不暴击、无格挡。每波第一个敌人距离为 420，之后每只增加 75，上限 900。近战每帧接近 8 单位，至 150 停步。远程原地攻击。第一次满足射程后等一个完整间隔才攻击，后续按间隔重复。所有直接攻击都可格挡。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>代号与名称</th>
+<th>生命 / 护甲</th>
+<th>类型与射程</th>
+<th>伤害 / 间隔</th>
+<th>防御或特殊行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 灰爪兽</td>
+<td>36 / 0</td>
+<td>物理，150</td>
+<td>6 / 36</td>
+<td>无抗性，贴身</td>
+</tr>
+<tr>
+<td>B 余火蝶</td>
+<td>42 / 0</td>
+<td>火，1000</td>
+<td>7 / 48</td>
+<td>火抗 10%，留在后排</td>
+</tr>
+<tr>
+<td>C 铁面卫</td>
+<td>118 / 75</td>
+<td>物理，150</td>
+<td>16 / 50</td>
+<td>高护甲，慢攻</td>
+</tr>
+<tr>
+<td>D 敲钟侍</td>
+<td>85 / 10</td>
+<td>物理，1000</td>
+<td>9 / 26</td>
+<td>每三击的第三击改为 15</td>
+</tr>
+<tr>
+<td>E 裂隙鳗</td>
+<td>196 / 20</td>
+<td>雷，1000</td>
+<td>22 / 44</td>
+<td>雷抗 15%</td>
+</tr>
+<tr>
+<td>F 烬甲兽</td>
+<td>265 / 90</td>
+<td>物理，150</td>
+<td>34 / 60</td>
+<td>火抗 20%，每三击的第三击改为火伤</td>
+</tr>
+</tbody>
+</table></div>
+<p>没有列出的抗性为零。每波按编成给出稳定出生序号，召唤、击杀与界面排序不能使其重排。上表用于第一轮调参。林地要用三职业 × 三初始宠物分别跑无操作样本，发现开局会卡死时先降前两波压力。要塞和祭坛允许先失败，再靠选择或成长通过。</p>
+
+</section>
+<section class="unit" id="c4-2"><h3><span>4.2</span>首领与震铃</h3>
+<p>首领生成在 160 距离，静止，普攻与特殊读条各用自己的时钟。下列时间相对首领出现的第 0 帧。读条期间仍可普攻。特殊技被打断只取消本次，下一次按照原排程。到期伤害为单次可格挡直击。首领均不暴击、无格挡，未列抗性为零。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>首领</th>
+<th>基础属性</th>
+<th>普攻</th>
+<th>普通读条</th>
+<th>重击读条</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>守钟人</td>
+<td>生命 980，护甲 90</td>
+<td>第 40 帧起每 40 帧物理 22</td>
+<td>第 30 帧起每 300 帧读条 30 帧，钟震造成物理 30</td>
+<td>第 130 帧起每 300 帧读条 40 帧，坠钟造成物理 125</td>
+</tr>
+<tr>
+<td>裂隙祭司</td>
+<td>生命 3250，护甲 45，火、雷抗各 10%</td>
+<td>第 36 帧起每 36 帧火 30</td>
+<td>第 20 帧起每 260 帧读条 30 帧，引电造成雷伤 55</td>
+<td>第 100 帧起每 260 帧读条 40 帧，裂隙坍缩造成雷伤 240</td>
+</tr>
+</tbody>
+</table></div>
+<p>震铃是一次公共打断，不占主动技能槽。每局开场就绪，使用成功后冷却 240 帧。读条可打断窗口包含开始帧和释放帧。自动策略每帧检查当前读条，优先重击，同级按到期时间和实体 ID 决定。手动预约优先于自动，命中指定读条后清除，读条已经消失则作废，不消耗冷却。预约只在在线时接受，已经提交到模拟器的指令随快照保存。</p>
+<ul>
+<li><strong>见读条就用。</strong> 新档默认值。守钟人第 30 帧被打断，第 270 帧才转好，故第 170 帧的坠钟命中。</li>
+<li><strong>只打断重击。</strong> 让第 60 帧的钟震生效，保留震铃打断第 130 帧开始的坠钟。报告对比实际承伤，标明挡掉了哪一次。</li>
+<li><strong>手动。</strong> 点击读条预约，可在暂停中选择，恢复时执行。离线设置需明确选定一种自动替代策略，未选则默认保留重击并在出发前提示。</li>
+</ul>
+<p>若打断后首领被秒杀，仍记录那次打断。不要将未发生的伤害写入已吸收量。失败页显示死亡前 200 帧的关键事件、技能和震铃是否就绪、护盾消耗、致死伤害来源及当时抗性。首版提供文字时间线，真正的录像和无奖励改装重演留给后续。</p>
+
+</section>
+<section class="unit" id="c4-3"><h3><span>4.3</span>八个地图词缀</h3>
+<p>首版用勾选来测试风险，无消耗、无随机洗图。只可为已通关的地图添加，最多两条，不可重复。词缀选好即显示敌人变化和胜利可得的总金币，未开放的词缀给出前置条件。每条额外提供基础金币的 25%，无其他隐性奖励。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>名称</th>
+<th>作用范围与数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M01</td>
+<td>厚皮</td>
+<td>所有敌人最大生命乘 1.35，出生时回满</td>
+</tr>
+<tr>
+<td>M02</td>
+<td>急袭</td>
+<td>所有敌人普攻间隔乘 0.8 向上取整，特殊读条不变</td>
+</tr>
+<tr>
+<td>M03</td>
+<td>铁幕</td>
+<td>所有敌人护甲 +90</td>
+</tr>
+<tr>
+<td>M04</td>
+<td>灼热</td>
+<td>所有敌人火抗 +25 个百分点</td>
+</tr>
+<tr>
+<td>M05</td>
+<td>导雷</td>
+<td>角色雷抗 −20 个百分点</td>
+</tr>
+<tr>
+<td>M06</td>
+<td>结群</td>
+<td>每个普通波末尾追加 2 只 A，首领波不变</td>
+</tr>
+<tr>
+<td>M07</td>
+<td>薄暮</td>
+<td>全部治疗量乘 0.6 取整，含汲取和宠物，护盾量不变</td>
+</tr>
+<tr>
+<td>M08</td>
+<td>重压</td>
+<td>敌人所有物理直击的基础伤害乘 1.3 取整</td>
+</tr>
+</tbody>
+</table></div>
+<p>先改编成，再改基础属性，最后套用第 02 章上限。M05 在没有雷伤的地图上禁选，M04 在缺少火伤的构筑上仍可选，明确提示当前无影响。允许玩家靠避开自身弱点提高收益。每种组合要记录通关率和每小时净收益，观察是否存在所有流派都会选的组合。</p>
+
+</section>
+<section class="unit" id="c4-4"><h3><span>4.4</span>自动远征状态机</h3>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>入口与动作</th>
+<th>退出条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>营地</td>
+<td>校验配装、解锁、目标、过滤版本、震铃策略和次数</td>
+<td>单次、重复或推进</td>
+</tr>
+<tr>
+<td>在途</td>
+<td>创建唯一局号，冻结本局配置，每帧运行战斗</td>
+<td>胜利、阵亡、超时、主动撤退</td>
+</tr>
+<tr>
+<td>结算</td>
+<td>生成确定性结果，整笔入账，失败只更新计数与战报</td>
+<td>持久化成功进入重整，失败暂停重试</td>
+</tr>
+<tr>
+<td>重整</td>
+<td>胜利 40 帧，阵亡或超时 100 帧。计入远征耗时，接受“本局后停”</td>
+<td>重复、解锁下一图、退图或回营</td>
+</tr>
+<tr>
+<td>安全重复</td>
+<td>关闭推进与全部地图词缀，只跑指定的简单图</td>
+<td>玩家重设或安全图失败后回营</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>单次模式打一局回营。重复可指定 N 次或不限，按尝试次数扣除，离线共享剩余次数。推进按林地、要塞、祭坛顺序，胜利后切至下一图并清空词缀，末图胜利转重复。无授权不自动开新图。</li>
+<li>同一配置连续 3 次阵亡或超时，依次尝试当前图去词缀、上一张已通关的无词缀图。选第一个较简单且可用的候选，转安全重复。没有候选就回营。安全重复失败一次即停。重设配置或获胜清空失败数。重整时优先处理停止请求、已用完次数，再处理路线选择。</li>
+<li>撤退直接回营，不发收益、不计入连败，不退本次次数。暂停不消耗时间。换装和改策略只改下一局，过滤规则也在出发时冻结。当前快照保留装备实值与技能，不会因仓库中同一物品被改造而改变。</li>
+<li>首胜引导只暂停一次。首次开新档默认关闭离线连刷，首胜说明后由玩家开启。首版离线只重复已有胜绩的地图，不能替玩家首通新地图。若关闭时正处在未通关图，保存该局并暂停，恢复后在线继续。推进时若下一图未通关，离线期间继续刷最近的可用通关图，返回时提示恢复推进。</li>
+</ul>
+
+</section>
+<section class="unit" id="c4-5"><h3><span>4.5</span>离线结算的工程路径</h3>
+<p><strong>先建立可信基准。</strong> 首版共用 20 Hz 逻辑并跳过渲染，保留开局快照、局内状态、随机流位置和剩余重整时间。速度 1×／2×／4× 作用于模拟时钟，离线继承退出时倍率。暂停、营地、未授权离线或首胜弹窗期间不计收益。跨自然日没有额外奖励，也不设每日领取上限。</p>
+<ol>
+<li>存档中写入上一次已处理的 UTC 毫秒、未满一帧余数、离线许可和活跃局。重新进入时用非负时间差，计算 <code>divmod(余数 + Δ毫秒 × 倍率, 50)</code> 得到逻辑帧与新余数。向后拨钟不产生负奖励，保留旧时间水位并提示时钟异常。在线每帧仅使用单调时间推进。</li>
+<li>创建带唯一编号的追赶任务，冻结终点、初始进度与配置版本。进入追赶界面后不再把计算消耗的时间反复加回同一任务。每处理一批就把剩余帧、当前战斗状态、入账序号和报告一起保存。再次启动先续完旧批，不能从头重算。</li>
+<li>用后台纯数据模拟，主线程只接收不可变批次。以 100 局或 20,000 帧中先达到者为一批，停在完整帧边界。允许暂退。退出先保存，同一份角色不能同时进行新战斗。长离线显示进度与剩余工作量。允许明确结束剩余模拟，确认页列出将放弃的时间。因安全策略停机时只报告有效时长和停机原因。</li>
+<li>每次胜利逐局升级、过滤、记账。剩余时间不足一局则保留在途状态，拒绝把半局折算成半件装备。终点与进度同时落盘后才展示完成报告。打开、关闭、重看报告都不会触发发奖。</li>
+<li>恢复在线时将时钟对齐到当前实际时间，计算界面期间计为暂停。未完成追赶时若又关闭了程序，续算后另处理真正离开应用的区间，用检查点记录各段起止。焦点切换只使用一条计时路径，系统睡眠恢复要排除已由单调时钟处理的重叠区间。</li>
+</ol>
+<p><strong>算例。</strong> 1× 离线 90.025 秒、起始余数 0，得到 1800 帧与 25 毫秒。夹具中林地每局恰好 560 帧战斗和 40 帧重整，则正好完成 3 局。若都成功，新增 48 经验、60 金币和 3 件装备。若离开时刚完成林地首胜，已有 16 经验和 20 金币，结算后共 64 经验、80 金币，角色为 2 级、余 32 经验。第二次读取同一终点应新增 0 帧、0 物品。实战每局用时由模拟器给出。</p>
+<p><strong>长离线的备选。</strong> 先测 8 小时与 72 小时吞吐。8 小时 1× 需要 576,000 帧，4× 需要 2,304,000 帧。若超出第 08 章预算，先做无事件区间快进、批量写盘和对象复用。再评估按相同版本、等级、配装、地图、宠物、策略分组的实测结果抽样。按整局联合抽取胜负与耗时，保留连败、升级、剩余局与过滤逻辑。条件变化或样本不足立即回到精确模拟。统计模式必须标“估算”，不生成伪造的逐帧死因。未经对照验收不启用。</p>
+
+</section>
+<section class="unit" id="c4-6"><h3><span>4.6</span>报告与指标</h3>
+<p>统计窗口从出发到重整结束，存下发生的真实耗时和模拟帧数。清图用时单列胜局的战斗时间中位数。通关率分母为胜、败与超时，撤退另列。战斗秒伤用所有实际扣血除以战斗模拟秒数，宠物、召唤、燃烧、反击分别归类，避免再算入主动直击。每小时收益用净收入除以有效现实秒数再乘 3600，含失败与重整，不含暂停，显示倍率。无分母显示“样本不足”。</p>
+<p>首屏按顺序展示离开时长、有效远征时长、胜负与退图、净资源和最值得查看的物品。次屏展示构成、最后三次真实死亡、战斗与重整占比、分解量和待领。两份战报对比时要标明等级、装备、词缀和样本数变化。建议按钮只指向可解释的行动，例如“坍缩命中 3 次，其中 2 次震铃仍在冷却 → 查看打断策略”。</p>
+
+</section>
+</article>
+<article id="c5">
+<header><label>第 05 章</label><h2>星图、终局与造神</h2></header>
+<div class="lead"><p><strong>目标体验</strong>　玩家想让召唤物退场时释放闪电。他先在图鉴里查到「雷葬」的来源，亲手配置一条会用尸体引雷的巨龙。第一次，他清空了骷髅群，也让三道雷同时落在自己身上。第二次，他改用集火，带森林精灵扛过零星攻击，击败巨龙。带回营地的神权让他的下一套召唤构筑有了起点。</p>
+</div>
+<div class="subtoc">
+<a href="#c5-1">版本边界与开放顺序</a>
+<a href="#c5-2">万象星图与地图经营</a>
+<a href="#c5-3">六类玩法与资源互通</a>
+<a href="#c5-4">造神实验的实现规格</a>
+<a href="#c5-5">宠物、营地与英雄传承</a>
+</div>
+<section class="unit" id="c5-1"><h3><span>5.1</span>版本边界与开放顺序</h3>
+<p>以下数值用于实验和估算，正式上线前需要战斗回归和经济回放。开发时按依赖逐步开放。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>玩家能做什么</th>
+<th>进入下一阶段的依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V0.1</td>
+<td>1～20 级，余烬林地、沉钟要塞、裂隙祭坛，2 位首领、8 种地图词缀。通关后可反复刷图和换构筑</td>
+<td>能解释一次失败，换装后能重试。此版没有星图、神权和造神入口</td>
+</tr>
+<tr>
+<td>V0.2 独立实验</td>
+<td>用测试角色在演练场拼装并挑战 18 种神明，试戴虚拟神权</td>
+<td>见 5.4。实验存档与正式进度隔离，入口由开发开关控制</td>
+</tr>
+<tr>
+<td>后续第一批</td>
+<td>增加主线终章、基础星图、地图加工、诸神殿堂。先做一条走得通的路线</td>
+<td>新角色能从通关走到首个定向奖励，材料耗尽仍可继续</td>
+</tr>
+<tr>
+<td>后续扩展</td>
+<td>视测试结果加入矿坑、高塔、裂隙，逐项验证自动策略，再把造神接入真实掉落</td>
+<td>每项提供不同决策，任何一项停用后基础远征仍能运转</td>
+</tr>
+<tr>
+<td>长线</td>
+<td>神兽外观与能力分支、英雄传承、营地陈列、挑战配置分享</td>
+<td>老角色与旧装备保留，存档迁移、版本兼容及回滚测试通过</td>
+</tr>
+</tbody>
+</table></div>
+
+</section>
+<section class="unit" id="c5-2"><h3><span>5.2</span>万象星图与地图经营</h3>
+<p><strong>首次进入。</strong> 正式主线终章首通时授予永久标记「世界之核」。营地打开星图，起点连接一条免费常驻地图。点亮节点显示相邻节点的危险、奖励倾向和首通目标。首通记录只写一次。完成该区两条不同支路中的任意一条就能挑战区域领主，胜利后开启下一圈。隐藏节点仅补充故事、收藏与捷径，不参与主路径判定。</p>
+<p><strong>难度曲线。</strong> 先用 T1～T3 试跑。完整候选为 T1～T10 获取流派核心，T11～T20 追求高阶基底，T21～T30 追求特殊加工和横向变化，T31～T40 用于高难挑战。常规词缀和基底上限在 T20 可达，避免每次解锁新难度都更换整套装备。未验证前不批量铺设 40 阶内容。</p>
+<p><strong>星图专精。</strong> 首次击败指定区域领主时获得档案内共享点数。首轮制作 12 个节点、最多 6 点，先检验「多精英」「定向打造」「寻觅伙伴」三条路线。后期上限设想为 300 个节点、100 点。允许营地免费重置，方案保存节点 ID，切换在下一张地图生效。新增宠物事件替换同一事件池中的普通事件，不额外生成整轮掉落。</p>
+<p><strong>自动加工。</strong> 每次出发先锁定区域、难度区间、星图方案和禁用词缀，按独立地图随机流生成候选。命中禁用词缀、未达最低收益或未满足勾选的优先词缀数量时重铸。允许每图最多重铸 5 次，每次消耗 1 尘。首张候选免费。若剩余尘不足以保留玩家设定的底线，或额度已用完，直接跑该区的免费无词缀地图，不继续抽取。每次扣费和生成结果一起保存，重启恢复同一候选。</p>
+<p>连续失败 3 次降低一阶并清空连续失败数，成功也清零。最低阶仍失败则退回最近一次通关的免费安全图。安全图再失败一次，停止付费循环，显示致死来源并提供返回营地按钮。没有安全图时直接回营。切换路线不会改写正在结算的地图。</p>
+<h3>收益算例与防通胀</h3>
+<p>以下是<strong>未来星图模式</strong>的测试账本。普通地图仍按第 03 章结算。风险等级之和为 d，每项危险词缀给 1～3 点，金币倍率取 <code>10000 + min(5000, 1000 × d)</code> 万分比，单图结算时向下取整。星图测试图胜利另给 2 尘。失败无掉落，已用重铸费不返还。装备件数、传奇概率、神权进度不乘此倍率。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>20 次出发的样本</th>
+<th style="text-align:right">免费安全图</th>
+<th style="text-align:right">风险图，d = 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>成功 / 失败</td>
+<td style="text-align:right">20 / 0</td>
+<td style="text-align:right">16 / 4</td>
+</tr>
+<tr>
+<td>用时，含重整和失败</td>
+<td style="text-align:right">960 秒</td>
+<td style="text-align:right">900 秒</td>
+</tr>
+<tr>
+<td>每胜金币</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">72</td>
+</tr>
+<tr>
+<td>总金币 / 折算每小时</td>
+<td style="text-align:right">1,200 / 4,500</td>
+<td style="text-align:right">1,152 / 4,608</td>
+</tr>
+<tr>
+<td>固定回收尘 − 重铸尘</td>
+<td style="text-align:right">40 − 0 = 40</td>
+<td style="text-align:right">32 − 30 = 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>风险图的小时金币只高 2.4%，固定净尘却接近零。想洗装备时，安全图可能更合适。面板分开显示自动分解、固定产出、地图加工和装备打造，统计分母用从出发到可再次出发的总时间。不得用胜场平均耗时推算整夜收益。</p>
+<p>版本平衡测试用固定的初成、成熟和极限构筑各跑 8 小时与 72 小时。比较净尘、金币、有效保留件数、目标装备首获时间的中位数和第 90 百分位。若同投入下某路线在这三类构筑上同时领先其他路线三项净产出 20% 以上，先排查重复乘算和遗失成本，再调整收益。对单机玩家不追缴历史收益。</p>
+
+</section>
+<section class="unit" id="c5-3"><h3><span>5.3</span>六类玩法与资源互通</h3>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>玩法</th>
+<th>核心选择</th>
+<th>自动处理与失败出口</th>
+<th>核心回报</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>深渊地图</td>
+<td>密度、危险与预算</td>
+<td>执行 5.2 的降阶和退路</td>
+<td>通用装备、金币、尘</td>
+</tr>
+<tr>
+<td>无尽矿坑</td>
+<td>深入、追矿脉或找遗迹</td>
+<td>路口按优先级，同分取稳定节点 ID。失败退回最后营站</td>
+<td>打造、营地材料和机械伙伴线索</td>
+</tr>
+<tr>
+<td>虚空裂隙</td>
+<td>每层从三项临时强化中选一项</td>
+<td>支持手选或按标签优先级选取，失败清除临时强化</td>
+<td>符文变化、遗物、外观</td>
+</tr>
+<tr>
+<td>诸神殿堂</td>
+<td>针对特定首领调整策略</td>
+<td>首通后允许重复挑战，失败可免费重试</td>
+<td>定向装备研究、神兽支线</td>
+</tr>
+<tr>
+<td>永恒高塔</td>
+<td>在特殊规则下挑战个人记录</td>
+<td>失败停在该层，允许回营换构筑重试</td>
+<td>首达外观、称号、本地纪录</td>
+</tr>
+<tr>
+<td>造神</td>
+<td>指定想夺取的机制，组合相应敌人</td>
+<td>首次由玩家确认配方，败后可保留或重配</td>
+<td>可切换的神权与挑战纪念</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>矿坑。</strong> 照明降低黑暗伤害，探测器能提前看一条岔路，矿车提高单次带回的材料量。先做这三项。每十层设营站。测试收益倍率为 <code>10000 + floor(5000 × 深度 ÷ (深度 + 500))</code> 万分比，500 层为 1.25 倍，极限趋近 1.5 倍。更深处可以提供新场景与纪念，基础材料无需深潜。</p>
+<p><strong>裂隙。</strong> 一局以 10 层、主动游玩 15～30 分钟为目标。第 5、10 层保底出现一项改变行为的强化，例如双重施法。奖励候选、选择和生效层数共同存档，断点恢复时不可重抽。临时效果写入本局属性层，退出清空。复制施法不能再次复制。自动路线缺省选通用生存项，候选里没有生存项时选第一项。</p>
+<p><strong>殿堂与高塔。</strong> 先做时间之神。回溯前 60 帧生成结晶，击破即可阻止首领回复。默认自动策略优先结晶，单体爆发构筑可尝试直接击杀。失败报告展示结晶存活时间及回溯回血量。高塔复用已通过测试的首领与环境，每十层一个固定规则组合，按规则版本分开记录最高层、无宠、无传奇与最快时间，不能重复领取里程碑。</p>
+<p><strong>减少重复劳动。</strong> 一个角色一次只运行一项主活动。定向玩法掉落对应素材，普通地图也提供研究进度。示例为每次在所属区域成功通关加 1 点，击败对应首领改为加 5 点，累计 30 点解锁基础配方。重复获得配方不换通用货币。所有进度永久保留，没有每日清单、次数补购和限时失效。</p>
+
+</section>
+<section class="unit" id="c5-4"><h3><span>5.4</span>造神实验的实现规格</h3>
+<p><strong>问题。</strong> 同一个角色只改一条目标优先级，能否改变一场战斗的结局？先用测试夹具验证这一点。V0.2 不读取正式背包，不消费材料，不发放正式神权。以下规则只在实验场生效。</p>
+<h3>配方与时序</h3>
+<p>配方保存规则版本、躯体、权能、领域三个枚举 ID 与测试种子。范围固定为 2 × 3 × 3。未知 ID 禁止开战并显示缺失项。首领、召唤敌人和玩家初始间距均在近战范围内，首领静止。使用第 02 章的 20 Hz 战斗、格挡与抗性规则。实验首领护甲及元素抗性为 0。表内均为减伤前的整数伤害，敌人不暴击，未列明的攻击均为可格挡直击。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>部件</th>
+<th>ID</th>
+<th>独立行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>巨龙</td>
+<td>dragon</td>
+<td>12,000 生命。第 40 帧起每 60 帧物理打击 36，每第三击替换为火焰 70</td>
+</tr>
+<tr>
+<td>石王</td>
+<td>stone</td>
+<td>14,000 生命。第 60 帧起每 100 帧物理重击 95，重击后 40 帧内承伤提高 25%</td>
+</tr>
+<tr>
+<td>雷葬</td>
+<td>storm</td>
+<td>每次领域脉冲产生 1 道雷，20 帧后造成雷伤 60，同帧最多排入 3 道</td>
+</tr>
+<tr>
+<td>焚心</td>
+<td>ember</td>
+<td>脉冲施加灼痕，每 20 帧受到火伤 12，共 3 次。最多 3 层，独立计时，满层丢弃新层，不可格挡</td>
+</tr>
+<tr>
+<td>回响</td>
+<td>echo</td>
+<td>每次脉冲在 30 帧后追加物理打击 45，同帧最多排入 3 次，不复制权能</td>
+</tr>
+<tr>
+<td>墓园</td>
+<td>tomb</td>
+<td>第 20 帧起每 160 帧补足 3 只骷髅。每只生命 180，生成后每 60 帧物理攻击 8。每只被击杀时产生 1 次脉冲</td>
+</tr>
+<tr>
+<td>铸炉</td>
+<td>forge</td>
+<td>第 60 帧起每 100 帧生成一枚生命 120 的炉心。40 帧内击破则安全，否则移除并发出 2 次脉冲</td>
+</tr>
+<tr>
+<td>双相殿</td>
+<td>twin</td>
+<td>第 140 帧起每 200 帧同时产生 2 次脉冲。随后 60 帧首领承伤提高 20%</td>
+</tr>
+</tbody>
+</table></div>
+<p>从第 0 帧开始，最多运行 1,800 帧。每帧先处理到期环境事件，再执行战斗动作，最后收集击杀生成脉冲。脉冲按来源实体 ID 排序入队。脉冲由领域持有，骷髅 ID 只用于追溯，骷髅死亡不会撤销已经排期的雷击。易伤从触发帧的下一帧开始，石王与双相殿同在时相加为 45%。玩家阵亡优先判负，玩家存活且首领死亡即胜，清空未到期队列，清场不触发死亡效果。第 1,799 帧结束仍未击败首领判超时。超时与阵亡分别统计。</p>
+<h3>从第一次失败到调整成功</h3>
+<ol>
+<li>选择「雷葬之主」配方 <code>dragon / storm / tomb</code>。界面预告骷髅死亡会延迟引雷，并显示三道雷同时命中的未减免伤害 180。</li>
+<li>选「清杂优先」。用事件夹具让三只骷髅在第 200 帧同时阵亡。第 220 帧应出现三条独立雷伤。若设雷抗 25%、格挡和护盾为零，三次各 45，合计 135。测试时关闭其他伤害源，剩余 130 生命会阵亡。</li>
+<li>同一夹具把雷抗改为 50%，三次各 30，剩余 40 生命。再回到完整战斗，切换「首领优先」降低骷髅死亡频率。范围伤害仍能误伤，未击杀的骷髅继续攻击。完整战斗的胜负由模拟决定。</li>
+<li>胜利后在实验场试戴「雷葬」。友方骷髅自然到期或阵亡时，朝存活敌人中生命最低者释放一次 80% 角色攻击力的雷击，同生命取实体 ID 最小者。全局冷却 20 帧，无目标不触发。取消召唤、替换、清场和宠物离场无效。若实验构筑缺少退场事件，提供定时退场的测试骷髅。</li>
+</ol>
+<h3>实验验收与正式接入</h3>
+<p>取第 02 章的五套固定构筑，冻结 20 级属性、装备与宠物，分别跑「首领优先」「清杂优先」「最低生命优先」。前两种按目标类别排序，炉心和敌方骷髅都归入杂兵。第三种按当前生命值升序，同优先级均按距离和出生序号排序。只改变主动技能的首选目标，后续连锁与范围规则保持。每种配方、构筑、策略使用相同的 30 个初始种子，共 8,100 场。战斗和环境随机流独立，记录胜率、中位用时、超时率、脉冲数、致死事件及配置版本。相同输入重跑要求事件摘要一致。双相殿没有副目标，三种策略同种子的结果必须一致。</p>
+<p>验收门槛为每种配方至少有一种组合胜率达到 60%，至少 6 种配方中存在同一构筑仅改策略胜率就相差 20 个百分点的情况。若失败，先检查索敌是否真正切换、事件是否可见，再调脉冲频率。全组合通用的最佳策略出现时，暂停扩充部件。以上均为测试要求，尚无实测成绩。</p>
+<p>正式接入时，已研究部件可以反复组装。预览列出危险和可夺取神权，胜利后解锁对应权能，角色只装备一枚。神权触发伤害统一禁止再次触发神权。后续再试验信徒与诅咒两个可选槽。配置分享只包含白名单 ID、规则版本和种子，不导入战绩、道具或脚本。</p>
+
+</section>
+<section class="unit" id="c5-5"><h3><span>5.5</span>宠物、营地与英雄传承</h3>
+<p>幽影狼、熔岩幼龙、森林精灵保留最初名字与共同冒险记录。后续分别通过死亡之神、万龙之祖、远古森林开启神兽路线。进化可切回旧外观，能力分支互斥且可重选。非出战宠物可探索已解锁区域，先限一支派遣队，只带回图鉴线索与外观材料。禁止同一伙伴同时出战和派遣，离线使用同一任务编号结算。</p>
+<p>营地的观星塔管理路线，训练场保存失败配方，图书馆追踪研究目标，英雄殿堂陈列通关时的角色、宠物与构筑快照。登记英雄后原角色继续可玩，新角色可继承已发现的符文目录和主线捷径。雕像不复制装备，不叠加永久伤害。旧规则失效时仍可查看纪念档案，镜像挑战须经当前版本校验才可启用。</p>
+
+</section>
+</article>
+<article id="c6">
+<header><label>第 06 章</label><h2>界面、交互与视听反馈</h2></header>
+<div class="subtoc">
+<a href="#c6-1">战场是常驻页面</a>
+<a href="#c6-2">页面流转与交互约定</a>
+<a href="#c6-3">输入与可访问性</a>
+<a href="#c6-4">战场图层与首批资产</a>
+<a href="#c6-5">失败恢复与验收</a>
+</div>
+<section class="unit" id="c6-1"><h3><span>6.1</span>战场是常驻页面</h3>
+<p>玩家打开游戏，先能回答三个问题。英雄正在打哪里？下一次重击能否挡住？换装要到哪一局才生效？首屏常驻地图、生命与护盾、首领读条、震铃和远征状态。掉落实物在结算入账后才出现，击杀普通敌人时只播放战斗反馈。</p>
+<p>下图为守钟人读条时的界面示意。玩家在手动模式暂停了战斗，已打开震铃的预约入口。</p>
+<pre><code class="language-text">万象深渊    战士  Lv.6     金币 240    分解尘 5     已保存    设置
+─────────────────────────────────────────────────────────────
+远征     沉钟要塞   首领战   暂停中                本局统计
+角色     守钟人   632 / 980                        战斗秒伤
+技能     重击 · 坠钟   还剩 1.5 秒    [预约打断]    来源占比
+天赋                                               格挡次数
+宠物       幽影狼  战士            守钟人           护盾吸收
+装备                                               上一局掉落
+战报     生命 276 / 390   护盾 17   震铃就绪        待领物品
+─────────────────────────────────────────────────────────────
+盾击   旋风斩    手动震铃    2×    [继续]    重复中    [本局后停]
+</code></pre>
+<p><strong>布局基准。</strong> 在 1600 × 900 下，四周留 24 像素，间距 16。纵向依次为 64 高的资源栏、624 高的内容区、132 高的操作栏。内容区分为 160 宽的导航、1024 宽的战场和 336 宽的统计。用 <code>MarginContainer</code>、<code>VBoxContainer</code> 和 <code>HBoxContainer</code> 管理尺寸，优先把多余宽度给战场。面板边框用九宫格，长标题允许两行。</p>
+<p><strong>紧凑布局。</strong> 窗口宽小于 1440 或高小于 810 时，外边距改为 16，间距 12，上下栏高 56 与 112。1280 × 720 下导航、战场、统计宽度分别为 96、904、224，内容高 496。隐藏统计明细，保留本局摘要和战报入口。大字模式空间不足时把右栏改为抽屉，底栏折成两行。首领读条不随列表滚动。125% 字号时允许框体增高，先缩减战场装饰区域，再降低像素画布的显示倍数。</p>
+
+</section>
+<section class="unit" id="c6-2"><h3><span>6.2</span>页面流转与交互约定</h3>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>页面</th>
+<th>主要操作</th>
+<th>必须保留的反馈</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>营地与远征</td>
+<td>选地图、词缀、单次或连刷、震铃与离线设置</td>
+<td>出发键旁显示每胜金币、剩余尝试、退图条件、离线倍率。未通关图明确写“关闭游戏后暂停本局”</td>
+</tr>
+<tr>
+<td>角色与天赋</td>
+<td>查看面板来源，点选路径或退点</td>
+<td>高亮受影响的关联节点，显示消耗、剩余点与变动值，保留取消入口</td>
+</tr>
+<tr>
+<td>技能与宠物</td>
+<td>选槽后点选符文，调整优先级，换宠或改名</td>
+<td>展示冷却帧数与秒数、作用目标和失效原因。宠物卡显示上局伤害、治疗或未触发的原因</td>
+</tr>
+<tr>
+<td>装备与打造</td>
+<td>从背包比较穿戴，查看仓库、待领、过滤与重铸</td>
+<td>统一使用物品唯一编号追踪选中项。预览旧值、新值、触顶溢出与受影响技能</td>
+</tr>
+<tr>
+<td>战报</td>
+<td>从死亡原因回到震铃或配装设置</td>
+<td>保留原报告和筛选，返回时定位到原事件。最后 10 秒用文字时间线标出命中、格挡、破盾和死亡</td>
+</tr>
+</tbody>
+</table></div>
+<p>战斗中打开侧页继续模拟，固定保留顶部预警与底部暂停。修改页区分“本局生效中”和“下一局方案”。未点应用时只改草稿，关闭前可放弃或继续编辑。提交时记录下一局的配置版本，成功后出现“已保存，下局启用”。若操作跨过开局边界，以实际受理的局号更新提示，禁止把新方案的伤害预估画进当前战报。</p>
+<p><strong>常用路径。</strong> 祭司战败后，玩家点击“裂隙坍缩命中”查看当时雷抗、剩余护盾和震铃冷却。点击“查看打断策略”直接展开三种策略，改为“只打断重击”并应用。再看两份报告时并排列出地图、词缀、等级、宠物、倍率与样本数。条件不同就标注差异，避免把幸存归因于单一改动。</p>
+<p><strong>高风险操作。</strong> 点击“本局后停”显示停止标记，重整结束前允许取消。“立即撤退”单独放在更多菜单，确认框注明本次无收益且不返还次数。分解传奇时第一次确认展示名称、唯一能力和所得 15 尘，第二次确认才执行，默认焦点在取消。重铸展示 60 金币、3 尘、旧词缀、候选池与概率。确认期间禁用重复提交，失败回到原物品。</p>
+
+</section>
+<section class="unit" id="c6-3"><h3><span>6.3</span>输入与可访问性</h3>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>输入</th>
+<th>行为</th>
+<th>边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空格</td>
+<td>暂停或继续战斗</td>
+<td>暂停后明确显示“关闭游戏也不会推进”</td>
+</tr>
+<tr>
+<td>1、2、4</td>
+<td>设置对应倍率</td>
+<td>按钮同步高亮，倍率影响离线时间换算</td>
+</tr>
+<tr>
+<td>R 或点击读条</td>
+<td>预约当前读条的震铃</td>
+<td>暂停可预约，恢复才执行。无目标或冷却中显示原因</td>
+</tr>
+<tr>
+<td>I、K、T、M、L</td>
+<td>装备、技能、天赋、远征、战报</td>
+<td>同键收起，保留列表位置</td>
+</tr>
+<tr>
+<td>Tab、方向键、回车、Esc</td>
+<td>切换焦点、选择、确认、逐层返回</td>
+<td>弹窗锁住焦点，关闭后返回触发控件</td>
+</tr>
+</tbody>
+</table></div>
+<p>通过 <code>InputMap</code> 绑定动作。文本输入、中文输入法选词和确认弹窗优先处理按键，忽略键盘长按重复。拖拽换槽同时提供“选中 → 移至”按钮。工具提示可由键盘聚焦或点击固定。默认正文 20 像素，紧凑布局至少 18，热区至少 40 × 40。提供 100% 与 125% 字号，正文与背景对比度目标至少 4.5∶1。</p>
+<p>所有品质都带文字与边框纹样。可打断显示开口铃和“可打断”，冷却显示闭合铃及剩余秒数。读条中的秒数按模拟时间标注，4× 下另列现实剩余时长。可关闭震屏、闪白、漂字和环境粒子，降低特效后仍保留首领技能名、进度、施法方向与命中反馈。</p>
+
+</section>
+<section class="unit" id="c6-4"><h3><span>6.4</span>战场图层与首批资产</h3>
+<p>采取暗黑奇幻像素风。深炭色 <code>#161A20</code> 承载面板，暖白 <code>#F1E8D4</code> 用于正文。黄铜 <code>#D6AE69</code> 标出已选与可操作项，余烬橙 <code>#FF8A55</code> 标出威胁，冷青 <code>#69D5D1</code> 标出护盾和成功打断。火球留短尾，闪电逐段标出跳跃，反击在盾面亮起一道弧线。战场一次只强调一个最高优先级预警。</p>
+<ol>
+<li><strong>像素场景。</strong> <code>SubViewport</code> 单独绘制远景、地表、地面预警、角色及命中特效。基准内部画布 320 × 160，紧凑模式 288 × 128，按可用空间做整数倍最近邻显示，余白用场景边饰填补。逻辑距离 0～1000 映射至画布宽度的 20%～92%。重叠敌人仅在表现层纵向错开。</li>
+<li><strong>信息层。</strong> 通过 <code>CanvasLayer</code> 绘制高分辨率姓名、血条、读条和交互。普通漂字合并同来源的短时多段伤害，鼠标事件穿透漂字。帧率目标 60 FPS，按 20 Hz 快照插值位置，命中与打断直接响应逻辑事件，播放结束信号不得决定伤害。</li>
+<li><strong>浮层。</strong> 提示、比较卡、确认窗依次在前一层之上。确认窗阻断底层点击。战场切图回收粒子与漂字，按局号丢弃上一局延迟到达的动画。</li>
+</ol>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>首版制作预算</th>
+<th>最先验收的特征</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>场景</td>
+<td>林地、要塞、祭坛各 3 层</td>
+<td>雾林树根、断钟轮廓、悬空石环，仅凭轮廓区分</td>
+</tr>
+<tr>
+<td>单位</td>
+<td>3 职业、3 旅伴、1 骷髅、6 普通敌人、2 首领</td>
+<td>共享待机、移动、攻击、受击与退场模板。首领各加两种读条姿态</td>
+</tr>
+<tr>
+<td>图标与特效</td>
+<td>6 主动、12 辅助、6 核心、8 部位、8 地图词缀，共 40 枚主图标</td>
+<td>装备基底可复用部位轮廓。先做六技能、震铃、破盾与传奇入账反馈</td>
+</tr>
+<tr>
+<td>音效</td>
+<td>首批 12 个短音，分战斗、警报、界面三路调音</td>
+<td>6 技能、2 种读条、打断、破盾、确认、传奇。支持单独静音</td>
+</tr>
+</tbody>
+</table></div>
+<p>优先播放重击预警，其次是打断、普通攻击和拾取。相同技能音在现实 80 毫秒内合并，高倍率不加速音高。静音时文字反馈齐全。音效与像素素材入库时登记作者、来源、许可和替换状态。</p>
+
+</section>
+<section class="unit" id="c6-5"><h3><span>6.5</span>失败恢复与验收</h3>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>玩家看到的文案</th>
+<th>可执行操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>领取时背包空间不足</td>
+<td>“已移入 3 件，剩余 5 件仍在待领。”</td>
+<td>前往整理，保留待领位置</td>
+</tr>
+<tr>
+<td>过滤规则损坏</td>
+<td>“无法读取过滤规则，本次将保留全部装备。”</td>
+<td>查看规则，恢复默认</td>
+</tr>
+<tr>
+<td>存档写入失败</td>
+<td>“未能保存，远征已暂停。请检查磁盘空间后重试。”</td>
+<td>重试原事务，未成功前不显示入账</td>
+</tr>
+<tr>
+<td>离线计算中</td>
+<td>“正在结算离线远征，进度已分批保存。”</td>
+<td>显示完成比例、剩余时间段。暂退可续算，主动放弃须确认损失</td>
+</tr>
+<tr>
+<td>读条已失效</td>
+<td>“这次施法已结束，震铃未消耗。”</td>
+<td>关闭提示，继续观察下一次</td>
+</tr>
+</tbody>
+</table></div>
+<p>使用 1280 × 720、1600 × 900、1920 × 1080 三档窗口分别检查两档字号。装入最长宠物名、满背包、四只骷髅、结群词缀和多行装备比较卡。验证底栏不越界，长列表可滚动，读条始终可点，暂停时键盘可完成预约。关闭声音和特效后再打一场守钟人。只要有一次重击无法靠视觉判断，或一次按钮操作穿透窗口触发第二项动作，就应修正后复测。</p>
+
+</section>
+</article>
+<article id="c7">
+<header><label>第 07 章</label><h2>Godot 4 工程与数据契约</h2></header>
+<div class="lead"><blockquote>
+<p><strong>工程约束</strong>　同一份角色、地图、指令、规则版本和随机状态，应该得到逐帧相同的结果。界面、动画、运行倍率、是否可见和检查点数量都不能参与战斗判定。</p>
+</blockquote>
+</div>
+<div class="subtoc">
+<a href="#c7-1">建工程的第一天</a>
+<a href="#c7-2">运行链与职责边界</a>
+<a href="#c7-3">固定时钟与确定性</a>
+<a href="#c7-4">表结构与校验</a>
+<a href="#c7-5">存档、迁移与恢复</a>
+<a href="#c7-6">诊断与性能边界</a>
+</div>
+<section class="unit" id="c7-1"><h3><span>7.1</span>建工程的第一天</h3>
+<p>目标平台为 Windows 10／11 x64，先选 Godot 4 稳定版标准构建与 GDScript。建项时记录完整引擎版本、相同版本的导出模板、渲染后端和测试设备。建议先用 Compatibility 后端，验证 2D 像素、粒子、中文字体和低配机器。项目的物理步长可保持渲染所需的设置，战斗时钟独立使用 20 Hz。</p>
+<p>仓库现阶段交付设计文档与 Python 参考用例。以下是<strong>待创建</strong>的 Godot 目录和接口。把编辑器项目放到 <code>game/</code>，避免引擎扫描文档和工具。首个提交应能从空存档启动到营地，也能在无窗口模式跑同一场林地遭遇。</p>
+<pre><code class="language-text">game/
+  project.godot
+  app/         main.tscn  game_session.gd  clock_driver.gd
+  domain/      battle/  builds/  items/  rewards/  routes/  progress/
+  content/     tables/  schemas/  compiled/  localization/
+  infra/       save_store.gd  migration/  offline_job.gd
+  view/        camp/  expedition/  hud/  panels/  components/
+  art/         actor/  effects/  world/  ui/  fonts/
+  audio/       sfx/  buses/
+  tests/       run.gd  cases/  fixtures/  golden/
+  licenses/    sources.csv
+</code></pre>
+<p>使用类型化脚本与小型数据对象。战斗和经济领域类继承 <code>RefCounted</code> 或用静态函数。它们只依赖输入数据，不引用节点树、物理空间、系统时间、全局单例或用户目录。配置由导入器校验后转为只读数据，装备实例和本局 Buff 不修改共享 Resource。第一版优先保留可读实现，采样后才决定是否改为数组存储或原生扩展。</p>
+
+</section>
+<section class="unit" id="c7-2"><h3><span>7.2</span>运行链与职责边界</h3>
+<pre><code class="language-text">主场景 Main
+  ├─ 输入与界面 → 命令队列 → GameSession（唯一存档写入者）
+  ├─ 战斗舞台 ← 只读快照、表现事件 ← 在线模拟
+  └─ 回归报告 ← 已保存的结算摘要
+
+GameSession → BuildCompiler → RunSnapshot
+            → RoutePolicy → BattleSim → RunResult
+            → LootRoller → RewardReducer → SaveStore
+            → OfflineJob（同一套模拟，隔离的工作副本）
+</code></pre>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>推荐接口</th>
+<th>约束与不变量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ContentDB</td>
+<td><code>load_and_validate(paths)</code></td>
+<td>校验并汇总错误，错误包含表名、行、字段和引用 ID</td>
+</tr>
+<tr>
+<td>BuildCompiler</td>
+<td><code>compile(loadout, content)</code></td>
+<td>输出带来源明细的角色快照，属性转化只读一次，禁止循环引用</td>
+</tr>
+<tr>
+<td>RoutePolicy</td>
+<td><code>next(plan, history)</code></td>
+<td>只做路线和停止判定，不发奖励，不读界面</td>
+</tr>
+<tr>
+<td>BattleSim</td>
+<td><code>begin(snapshot)</code>、<code>step(state, commands)</code></td>
+<td>每步只推进一帧，返回结束原因与事件。模拟层不写存档</td>
+</tr>
+<tr>
+<td>LootRoller</td>
+<td><code>roll_clear(map_id, clear_uid, loot_seed, rules_version)</code></td>
+<td>只在胜利时调用，返回基础金币和有序实例</td>
+</tr>
+<tr>
+<td>RewardReducer</td>
+<td><code>apply_batch(profile, results)</code></td>
+<td>检查序号，计算升级、奖励、过滤、仓位、首通与报告，返回候选新档</td>
+</tr>
+<tr>
+<td>SaveStore</td>
+<td><code>commit(candidate, expected_revision)</code></td>
+<td>版本不一致拒绝写入。校验成功才发布 UI 更新</td>
+</tr>
+<tr>
+<td>OfflineJob</td>
+<td><code>resume(checkpoint, tick_budget)</code></td>
+<td>使用独立工作副本，按批返回状态和进度，禁止直接操作场景节点</td>
+</tr>
+<tr>
+<td>Stats</td>
+<td><code>consume(events)</code></td>
+<td>按最终来源统计实际扣血、吸收、溢出和致死事件，不改变随机流</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>指令有生效边界。</strong> 界面提交 <code>command_id</code>、预期档案修订号、类型和参数。可立即生效的暂停与预约打断按接收顺序排到下一帧，换装、换宠、路线及过滤更改在下一局生效。重铸、分解、领取都需校验物品版本与所有权。发生冲突时丢弃旧预览并展示新费用，不能静默重试扣费。追赶期间冻结写操作，取消任务必须等已提交的批次落盘。</p>
+
+</section>
+<section class="unit" id="c7-3"><h3><span>7.3</span>固定时钟与确定性</h3>
+<p>显示帧将经过的单调微秒加入积累器，乘上当前速度，满 50,000 微秒推进一次。倍率切换前先记旧倍率对应的时间段，剩余量仍以模拟微秒保存。存档建议用微秒，界面按毫秒显示，第 04 章的毫秒公式等价。卡顿只允许延迟绘制或延后补算，不能扔掉已承诺的模拟步数。以下为流程伪码，省略对象构造与错误处理。</p>
+<pre><code class="language-gdscript">const TICK_US := 50_000
+const MAX_STEPS_PER_FRAME := 12
+
+func pump(elapsed_us: int) -&gt; void:
+    if session.paused or session.catching_up:
+        return
+    debt_us += elapsed_us * session.speed
+    var steps := 0
+    while debt_us &gt;= TICK_US and steps &lt; MAX_STEPS_PER_FRAME:
+        if not session.can_advance():
+            break
+        session.step_one_tick()
+        debt_us -= TICK_US
+        steps += 1
+    stage.present(session.read_view(), clampf(float(debt_us) / TICK_US, 0.0, 1.0))
+</code></pre>
+<p>当状态变为营地、暂停等待或次数耗尽，停止采集新时间，丢弃停机点之后的剩余墙钟时间。普通运行卡顿保留债务。暂停或恢复应用时刷新单调时钟基线，重整与战斗共用推进器。后台追赶时不得同时驱动在线时钟。到达终点后返回主线程再更新控件。</p>
+<ul>
+<li><strong>局号与流。</strong> 档案内使用单调递增的 <code>run_seq</code>，每次出发占一个号，失败和撤退也结清该号。通关标识拼接档案 ID 与局号。战斗、掉落、重铸、未来地图各持有独立状态。用于粒子的随机流不写档。固定种子回归测试需要记录引擎及随机算法版本。</li>
+<li><strong>稳定排序。</strong> 数据表按 ID，目标平局按出生序号，事件平局按第 02 章次序。不要依赖字典迭代、浮点比较、系统区域或帧率。改动随机抽取顺序即提升规则版本。多段伤害和触发递归设开发期计数器，若一帧衍生事件超过 1024 条，停止该局并导出诊断，不能截断后仍发奖。</li>
+<li><strong>整数。</strong> 比率用万分比，伤害每一步按规定方向取整。非负整数的向上除法用 <code>(a + b - 1) / b</code> 的整数运算，b 必须大于 0。配置导入时估算相乘的最大值，超出 64 位可表示范围拒绝导入。大整数种子和时钟以十进制字符串序列化，防止 JSON 跨工具读取损失精度。</li>
+<li><strong>对照。</strong> 第 02 章的火球用例是手算基准。Godot 版本必须输出 405 普通、607 暴击、90 每跳和 270 总点燃。Python 样例提供对照值，运行游戏时不依赖 Python。</li>
+</ul>
+
+</section>
+<section class="unit" id="c7-4"><h3><span>7.4</span>表结构与校验</h3>
+<p>配置与存档分离。用 UTF-8 JSON 管理初版策划数据，中文展示名通过本地化键解析。ID 一经发放不复用。示例文件 <code>examples/rules.v01.json</code> 仅包含经验、金币、品质和火球夹具，后续表按下列方式扩展。修改内容时同时提交配表、对应规则说明与固定输入输出。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>表</th>
+<th>必需字段</th>
+<th>加载时拒绝的情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>skills / supports</td>
+<td>id、标签、基础冷却、目标规则、效果列表、前置、互斥</td>
+<td>冷却非正、未知标签、前置闭环、无合法技能</td>
+</tr>
+<tr>
+<td>passives</td>
+<td>id、相邻节点、消耗、修正、代价</td>
+<td>孤岛、单向漏边、可无限自增的转化</td>
+</tr>
+<tr>
+<td>pets / monsters</td>
+<td>id、初始行为、间隔、射程、动作事件</td>
+<td>零间隔、未知事件、攻击不存在目标</td>
+</tr>
+<tr>
+<td>bases / affixes / uniques</td>
+<td>id、部位、档位区间、适用标签与静态或条件修正</td>
+<td>档位倒置、同侧候选不足、引用未知基底</td>
+</tr>
+<tr>
+<td>maps / waves / bosses</td>
+<td>id、波次、时间线、通关产出、品质权重、倾向表</td>
+<td>波次为空、敌人缺失、权重和不为 10000</td>
+</tr>
+<tr>
+<td>filters / route_plans</td>
+<td>执行序号、条件、动作、停止策略、版本</td>
+<td>空动作、未知字段、非法保护例外</td>
+</tr>
+</tbody>
+</table></div>
+<p>统一属性修正至少写明来源、目标属性、运算类别、整数值、标签条件与优先级。词缀通过白名单映射到加值、提高、独立乘算、封顶或事件处理器。新装备若只改属性则增一行配置。新触发规则先加有类型的处理器与用例，再引用 ID。配置不得执行字符串脚本。开发环境列出全部错误，发布包遇到不兼容存档时保持原文件不变。</p>
+<p><strong>扩展演练。</strong> 若需增加一条“火球直击提高 10%”修正，用同一来源的 <code>skill.fireball</code> 和 <code>hit</code> 两个条件联合匹配。攻击 100、无其他增伤、零火抗的木桩，直击应从 160 变为 176，点燃每跳仍为 48。给该装备增加另一条独立来源的 10% 时，直击变为 192。用此例识别重复匹配或把提高误写成独立倍率的错误。</p>
+
+</section>
+<section class="unit" id="c7-5"><h3><span>7.5</span>存档、迁移与恢复</h3>
+<p>用 <code>user://profiles/slot_01/</code> 隔离正式进度。演练档和测试档使用独立目录。保留 A、B 两份完整可校验快照与临时文件，额外保留跨版本迁移前的备份。一个存档由主清单和其引用的不可变待领分块组成。自动存档、手动保存和退出共用一个有序写队列。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>存储区</th>
+<th>关键字段</th>
+<th>恢复时必须成立</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>清单</td>
+<td>schema_version、rules_version、revision、profile_id、written_utc</td>
+<td>版本可读、内容完整、所有引用文件存在</td>
+</tr>
+<tr>
+<td>成长</td>
+<td>职业、总经验、天赋、宠物名与解锁、首胜和领取标志</td>
+<td>已用点不超等级可得点，已选宠物可用</td>
+</tr>
+<tr>
+<td>资产</td>
+<td>金币、尘、装备实例、穿戴、仓位、待领批次清单、初获标志</td>
+<td>资源非负，每件物品恰有一个归属</td>
+</tr>
+<tr>
+<td>远征</td>
+<td>plan、run_seq、last_settled_seq、局内状态、各随机流、下一局配置</td>
+<td>待结局号连续，已结清的局不得再次通关发奖</td>
+</tr>
+<tr>
+<td>时间</td>
+<td>时间水位、余数、速度、许可、任务 ID、终点、剩余帧</td>
+<td>任务至多一个，剩余量非负</td>
+</tr>
+<tr>
+<td>报告</td>
+<td>本批汇总、最后三次死亡摘要、最近命令回执</td>
+<td>已读标志只影响提示，不影响资产</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>写入顺序。</strong> 先在副本上完成全量检查，写入新批次块并关闭文件。生成非活动槽的临时清单，关闭后重读核验，再在同一目录完成替换。保留上一份已验证的活动槽，不能提前清理它引用的批次。启动时只读已提交的 A、B，按修订号降序选首份完整合法的快照。两份都损坏时提供导出诊断与选择备份，禁止自动新建空档覆盖。清理分块前要检查两个槽和迁移备份的全部引用。</p>
+<p><strong>触发点。</strong> 建档、首次通关、资产操作、切换下一局配置、离线批次、退出和每隔 30 秒的局内检查点都要求保存。普通在线结算先提交再展示奖励。断电重启最多回到最后已提交帧，恢复时依据同一时间水位补算。每次提交携带预期修订号，重复局号跳过，发现序号缺口则停止并回查。磁盘满时暂停写入与新局，展示“上次保存成功时间”和重试按钮，不能把候选值当作已获得物。</p>
+<p><strong>升级策略。</strong> 文件结构变化用逐级纯迁移函数，规则变化保留旧实例实际数值。先备份，再在副本迁移并验证所有引用，最后写入更高修订号。新版本档案被旧客户端打开时只提供只读说明。遇到未知装备放进隔离清单，显示原名与 ID，不自动分解。若升级后不能复现旧战斗，保留旧规则读取器完成追赶。缺少读取器时停止结算并提供恢复备份入口，不可按新规则静默补发。</p>
+
+</section>
+<section class="unit" id="c7-6"><h3><span>7.6</span>诊断与性能边界</h3>
+<p>诊断面板展示版本、局号、帧号、当前随机位置、活动单位数、待办事件数、每秒模拟帧数与最近写盘耗时。只保留滚动时间线和聚合数据。导出调试包需用户主动操作，默认剔除本机目录、宠物昵称和档案标识。无后台上传。</p>
+<ul>
+<li>先用采样器区分模拟、表现、写盘和界面刷新开销。飘字、投射物与粒子复用，列表分页，统计面板每秒最多刷新 4 次。逻辑事件照常产生。</li>
+<li>在线单局只复制必要显示字段。离线工作副本不持有任何节点、资源加载器或共享可变字典。主线程可在检查点请求取消并等待确认。</li>
+<li>20 Hz 是战斗规则的一部分。若性能不足，可降粒子数量、背景层和浮字密度，不降逻辑频率，不跳过燃烧、反击或掉落。</li>
+</ul>
+
+</section>
+</article>
+<article id="c8">
+<header><label>第 08 章</label><h2>实施计划、测试与发布</h2></header>
+<div class="subtoc">
+<a href="#c8-1">如何开始第一轮开发</a>
+<a href="#c8-2">里程碑与工期假设</a>
+<a href="#c8-3">可执行的参考检查</a>
+<a href="#c8-4">功能、回归与可靠性测试</a>
+<a href="#c8-5">性能预算与故障演练</a>
+<a href="#c8-6">发布门槛与反馈闭环</a>
+</div>
+<section class="unit" id="c8-1"><h3><span>8.1</span>如何开始第一轮开发</h3>
+<p>第一轮只让法师带熔岩幼龙进林地，使用火球，完成一局，收到一件装备并可重开。先用固定敌人和指定掉落。动画可以暂用色块，战报要能追溯每一段伤害。随后才接完整职业、首领、词缀与持久化。每个阶段都有可演示的版本。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>任务与依赖</th>
+<th>负责人角色</th>
+<th>工作内容</th>
+<th>完成的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A01 起步</td>
+<td>工程</td>
+<td>锁引擎版本与模板，建立入口、目录、测试运行器与首个自动导出</td>
+<td>干净目录能导入、启动、退出，空档进营地</td>
+</tr>
+<tr>
+<td>A02（依赖 A01）</td>
+<td>工程、数值</td>
+<td>接入数表校验、20 Hz 时钟、角色属性与独立随机流</td>
+<td>复算火球、等级和掉落边界，与参考脚本一致</td>
+</tr>
+<tr>
+<td>A03（依赖 A02）</td>
+<td>工程、界面</td>
+<td>林地三波、角色、宠物、战斗结算、重开</td>
+<td>持续演示三局，开关表现不改变结果</td>
+</tr>
+<tr>
+<td>B01（依赖 A03）</td>
+<td>系统、工程</td>
+<td>六主动、十二辅助、技能槽、天赋与三宠物</td>
+<td>五套构筑在同一存档可切换，失效项有原因</td>
+</tr>
+<tr>
+<td>B02（依赖 A02）</td>
+<td>数值、工程</td>
+<td>装备生成、穿戴、传奇、重铸、过滤与待领</td>
+<td>第 03 章 L01～L08 可重复执行</td>
+</tr>
+<tr>
+<td>B03（依赖 A03）</td>
+<td>关卡、工程</td>
+<td>三张图、六敌两首领、震铃、词缀和路线</td>
+<td>同一角色更换打断策略，战报显示不同结果</td>
+</tr>
+<tr>
+<td>C01（依赖 A02）</td>
+<td>工程</td>
+<td>A/B 存档、迁移和事务回滚。先做最小存档，随 B 组扩展</td>
+<td>每个写入阶段强制中断均能恢复一致状态</td>
+</tr>
+<tr>
+<td>C02（依赖 B 组与 C01）</td>
+<td>工程、测试</td>
+<td>离线追赶、统计、批次保存、报告</td>
+<td>同种子在线与离线对照、压力与断点测试通过</td>
+</tr>
+<tr>
+<td>D01（A03 后起步）</td>
+<td>美术、界面、音效</td>
+<td>皮肤、预警与按钮反馈，补齐素材登记</td>
+<td>两档字号、静音与减效模式仍能看懂重击</td>
+</tr>
+<tr>
+<td>D02（全部合入后）</td>
+<td>测试、制作人</td>
+<td>五人试玩、回归、平衡、导出、发布说明</td>
+<td>首版通过下述发布检查，附已知问题</td>
+</tr>
+</tbody>
+</table></div>
+<p>角色分工可由同一人承担。不同功能尽量小步提交，每次提交保留可运行入口和可重复案例。文档与数值表变化应与实现一起评审。</p>
+
+</section>
+<section class="unit" id="c8-2"><h3><span>8.2</span>里程碑与工期假设</h3>
+<p>按一人全职、熟悉 Godot 4、临时或已授权素材、只做 Windows 单机估算。开发日不等于自然日。设计阶段没有测速或实际产能数据。此前 3～5 周的估计适合作为压缩范围的内部试玩目标。若要求八章中全部首版规则、断电恢复与回归验收，需预留额外时间。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>累计里程碑</th>
+<th style="text-align:right">新增工作日</th>
+<th>交付内容</th>
+<th>需要重新估算的信号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M0 可复算</td>
+<td style="text-align:right">2～3</td>
+<td>A01、A02 与最小存档</td>
+<td>引擎、模板或中文导出异常</td>
+</tr>
+<tr>
+<td>M1 可玩一局</td>
+<td style="text-align:right">3～4</td>
+<td>A03、基础 UI、装备领取</td>
+<td>同种子结果漂移，或无法读懂受击</td>
+</tr>
+<tr>
+<td>M2 可比较构筑</td>
+<td style="text-align:right">7～10</td>
+<td>B 组主要内容、首领与过滤</td>
+<td>五套玩法只差数字，出现无法推进组合</td>
+</tr>
+<tr>
+<td>M3 可安心离开</td>
+<td style="text-align:right">5～8</td>
+<td>完整存档与恢复、离线、归来报告</td>
+<td>大批量待领、读写吞吐、迁移出错</td>
+</tr>
+<tr>
+<td>M4 可对外试玩</td>
+<td style="text-align:right">5～8</td>
+<td>交互与素材补齐、试玩回归、导出</td>
+<td>操作误解严重、资产许可缺失或阻断缺陷</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align:right">22～33</td>
+<td>约 4.4～6.6 个五日工作周</td>
+<td>以 M1 实测吞吐和待办量修正</td>
+</tr>
+</tbody>
+</table></div>
+<p>首轮可以把表现改成静态背景、让复杂过滤先采用预设、把十件传奇分批实现。若做此裁剪，应将交付包标为内部预览并列明缺口。存档一致性、收益可追溯、关键战斗提示和无惩罚退出必须保留。V0.2 的 18 种造神组合另开里程碑。</p>
+
+</section>
+<section class="unit" id="c8-3"><h3><span>8.3</span>可执行的参考检查</h3>
+<p>在仓库根目录，用 Python 3.10 或更高版本执行以下命令。脚本仅读取本仓库内 <code>examples/rules.v01.json</code>，不连接网络、不写存档。也可从 Python 导入 <code>verify()</code>，便于后续持续集成。</p>
+<pre><code class="language-powershell">python tools/verify_rules.py
+</code></pre>
+<p>当前基准为 <code>v0.1: 53 checks passed</code>。覆盖三图收益、等级门槛、品质边界、火球直击和点燃、20 次祭坛概率及非法输入。该结果只能说明示例与参考表匹配。游戏战斗、经济平衡、离线吞吐、界面和 Windows 导出均要在项目建成后另行验证。</p>
+<p>未来将 Godot 的稳定版可执行文件加入环境路径，建立第 07 章的项目和测试入口后，再使用以下命令。第二条要求运行器在失败时打印用例与种子并返回非零退出码。导出前需另建 Windows 导出预设。</p>
+<pre><code class="language-powershell">godot --headless --path game --import
+godot --headless --path game --script res://tests/run.gd
+</code></pre>
+
+</section>
+<section class="unit" id="c8-4"><h3><span>8.4</span>功能、回归与可靠性测试</h3>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>准备与动作</th>
+<th>必须成立</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01 新手起步</td>
+<td>三职业 × 三宠物，各跑种子 1～30，默认操作</td>
+<td>270 场林地测试均能通过，首胜门槛可达，首胜提示只出现一次</td>
+</tr>
+<tr>
+<td>F02 冷却</td>
+<td>盾击和疾射同时就绪，距离 500</td>
+<td>跳过盾击，疾射触发，公共间隔 8 帧内没有第二次主动</td>
+</tr>
+<tr>
+<td>F03 天赋</td>
+<td>从分支环线连到另一支，再退掉桥接节点</td>
+<td>孤立部分可预览，撤销不扣点，提交后所有已选可达</td>
+</tr>
+<tr>
+<td>F04 状态</td>
+<td>同帧点燃、格挡、死亡与宠物事件</td>
+<td>决议顺序符合 2.2，每名敌人只记一次击杀，无无限连锁</td>
+</tr>
+<tr>
+<td>F05 震铃</td>
+<td>固定让守钟人存活 180 帧，切换两种自动策略</td>
+<td>一份报告打断钟震，另一份打断坠钟，自动与离线结果相同</td>
+</tr>
+<tr>
+<td>F06 装备</td>
+<td>全部 30 个词缀覆盖三档，10 件传奇逐一装卸</td>
+<td>每件效果只注册一次，卸下后下一局恢复基线，L01～L08 全绿</td>
+</tr>
+<tr>
+<td>F07 退图</td>
+<td>两词缀祭坛连续失败 3 次，无词缀祭坛再失败一次</td>
+<td>先退无词缀，再回营，不消耗额外次数，不改变金币</td>
+</tr>
+<tr>
+<td>F08 冻结</td>
+<td>本局修改装备、过滤与宠物，在重整期退出</td>
+<td>当前局按旧版本结算，恢复后下一局用新配置，物品归属唯一</td>
+</tr>
+<tr>
+<td>F09 离线</td>
+<td>按 4.5 的 90.025 秒样例追赶，中途终止再恢复</td>
+<td>时间余数、金钱、物品和局号与一次性跑完一致</td>
+</tr>
+<tr>
+<td>F10 暂停与时钟</td>
+<td>暂停后关机、倒拨系统时间、跨时区、睡眠再唤醒</td>
+<td>无负收益、同一区间只计一次、异常有解释</td>
+</tr>
+<tr>
+<td>F11 存档</td>
+<td>临时文件写一半、最新槽损坏、磁盘满、双击领取</td>
+<td>能退到完整快照，不复制装备，不重复扣费，失败可重试</td>
+</tr>
+<tr>
+<td>F12 迁移</td>
+<td>上一版本、未来版本、未知装备和无法解析的过滤器</td>
+<td>旧档可回退，未来版本不写，隔离物品保留，默认全保留</td>
+</tr>
+<tr>
+<td>F13 种子一致</td>
+<td>1×、2×、4×、无渲染，推进同样数量逻辑帧</td>
+<td>比较结算摘要、掉落顺序与随机流游标，忽略表现时间</td>
+</tr>
+<tr>
+<td>F14 可访问性</td>
+<td>三档窗口、两档字号，关特效，静音，只用键盘</td>
+<td>读条与死因可见，主流程可完成，焦点不会卡在弹窗后</td>
+</tr>
+<tr>
+<td>F15 首通奖励</td>
+<td>暂不选择第二只宠物，继续击败祭司，再重复通关</td>
+<td>三只宠物均可用，剧情标记唯一，重开无需重复领取</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>基准构筑。</strong> 第 02 章五套方案依次选择法师、法师、游侠、战士、法师。全部使用 20 级、5 级普通余烬短剑、其他部位空、对应分支的 6 个普通点与 1 个核心点，余下 12 点暂不使用。固定“只打断重击”。这份低装备基线只比较机制。第二组换全套 20 级普通基底，副手按攻击型选盾、法术和召唤型选灯，第三组引入单件传奇。造神实验使用第二组起测，若生存压力妨碍比较，再另存成熟构筑，不覆盖基准。</p>
+<p><strong>平衡样本。</strong> 每组构筑用同一批种子 1～100，分别打无词缀林地、M06 林地、无词缀要塞、M02 + M08 要塞、无词缀祭坛、M05 + M07 祭坛。每组 3000 场，汇总通关率、中位数、P90 用时、所有尝试的净金币与有效掉落。若两种构筑在 100 场中仅差一两场胜利，扩大样本后再判断。造神另按 5.4 的 8100 场矩阵执行。</p>
+
+</section>
+<section class="unit" id="c8-5"><h3><span>8.5</span>性能预算与故障演练</h3>
+<p>测试时记录 CPU、内存、显卡、系统、引擎和导出模式。第一台参考机选 4 核、8 GB 内存、集成显卡、SSD。以下为目标预算，待首个 Windows 导出包实测。固定同一存档，先预热，再重复五次，记录中位数与最差值。</p>
+<div class="wide" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>测试条件</th>
+<th>初始目标与诊断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实时渲染</td>
+<td>1600 × 900、4×、结群、四骷髅、打开背包</td>
+<td>目标 60 FPS，95% 帧低于 20 毫秒。先关粒子定位瓶颈</td>
+</tr>
+<tr>
+<td>启动</td>
+<td>1 万件待领，关闭联网</td>
+<td>3 秒内先显示可操作或进度界面，按需加载物品页</td>
+</tr>
+<tr>
+<td>追赶</td>
+<td>8 小时、1×、常用过滤器</td>
+<td>目标 5 秒内结算，超过 0.5 秒显示进度。记录每秒处理帧数</td>
+</tr>
+<tr>
+<td>压力</td>
+<td>72 小时、4×、全保留，连续 3 次重启续算</td>
+<td>不溢出、重复或丢件。20,736,000 帧分批完成，无整仓重复写盘</td>
+</tr>
+<tr>
+<td>长跑</td>
+<td>自动远征 8 小时，反复换面板</td>
+<td>排除新增数据后无持续内存增长，日志与展示队列有界</td>
+</tr>
+</tbody>
+</table></div>
+<p>压力夹具按平均每局 10 模拟秒、每胜两件、全胜设置。应完成 103,680 局、获得 207,360 件。背包和仓库初始为空、无自动分解且中途不穿戴时，待领 207,180 件。每批 100 件，共需 2072 个待领批次，最后一批 80 件。用此核对清单、分页、领取游标和空间预算。统计估算方案只有在同一配置大样本下平均净收益误差小于 3%、通关率误差小于 2 个百分点，并能识别失败退路时才进入可选测试。</p>
+
+</section>
+<section class="unit" id="c8-6"><h3><span>8.6</span>发布门槛与反馈闭环</h3>
+<ol>
+<li><strong>冻结版本。</strong> 标定引擎、规则、存档格式和素材来源。检查未授权资源、用户档案、调试导出、构建缓存与本机路径均未混入发行包。保留发行说明、变化项与升级前备份方式。</li>
+<li><strong>在干净机器验收。</strong> 断网启动，中文目录安装，首次建档，清一张图，换技，关闭再启动，处理待领，尝试读旧档。确认开发入口关闭，存档目录可写。核验连续退出两次不会重新发奖。</li>
+<li><strong>判定是否发布。</strong> 进度损坏、异常复制、阻断主流程、反复崩溃为阻断级。伤害结算偏差、错误自动分解、离线重算为高优先级。两类必须清零。纯表现问题登记触发条件、影响和目标修复版。</li>
+<li><strong>试玩后复盘。</strong> 每条反馈保存版本、构筑、地图、种子、操作、预期和实际。先区分规则错误、信息看不懂和数值不平衡，再决定改界面、规则或配表。任何调整都要附一个能复现原问题的案例。</li>
+<li><strong>下一轮立项。</strong> 若玩家能主动换构筑且理解挂机结果，优先验证定向刷宝和造神实验。若玩家离开前仍不知道要改什么，就先修战报与交互。六类终局的扩充以首版证据为依据。</li>
+</ol>
+
+</section>
+</article>
+<!-- end articles -->
+<footer><a href="#top">返回顶部 ↑</a>万象深渊　/　V0.1 设计基线</footer>
+</main></div>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+// <!-- begin rules -->
+const r = {
+  "version": "0.1",
+  "progression": {
+    "max_level": 20,
+    "xp_base": 20,
+    "xp_per_level": 12
+  },
+  "affix_gold_bonus_bp": [
+    0,
+    2500,
+    5000
+  ],
+  "rarities": [
+    "normal",
+    "magic",
+    "rare",
+    "unique"
+  ],
+  "maps": {
+    "map.woods": {
+      "xp": 16,
+      "gold": 20,
+      "items": 1,
+      "weights": [
+        6000,
+        3500,
+        480,
+        20
+      ]
+    },
+    "map.keep": {
+      "xp": 32,
+      "gold": 40,
+      "items": 2,
+      "weights": [
+        3500,
+        5000,
+        1450,
+        50
+      ]
+    },
+    "map.rift": {
+      "xp": 48,
+      "gold": 60,
+      "items": 2,
+      "weights": [
+        2000,
+        4900,
+        3000,
+        100
+      ]
+    }
+  },
+  "fireball_example": {
+    "atk": 100,
+    "skill_bp": 16000,
+    "fire_bp": 5000,
+    "spell_bp": 10000,
+    "focus_bp": 13500,
+    "crit_multi_bp": 15000,
+    "target_fire_res_bp": 2500,
+    "burn_bp": 3000,
+    "ticks": 3
+  }
+};
+// <!-- end rules -->
+function recalc(){let n=Number($('#wins').value),m=r.maps[$('#map').value],f=Number($('#aff').value);let out=$('#out');out.replaceChildren();if(!Number.isInteger(n)||n<0||n>99999||$('#wins').value===''){out.textContent='请输入 0 到 99999 之间的整数。';return}
+let cnt=n*m.items;const prob=100*(1-Math.pow(1-m.weights[3]/10000,cnt));let a=[['原始经验',n*m.xp],['金币',n*Math.floor(m.gold*(10000+r.affix_gold_bonus_bp[f])/10000)],['装备件数',cnt],['传奇期望件数',(cnt*m.weights[3]/10000).toFixed(2)],['至少 1 件传奇',(prob>99.99?'＞99.99%':prob.toFixed(2)+'%')]];
+for(let [title,v] of a){let el=document.createElement('span');el.textContent=title;let b=document.createElement('b');b.textContent=v.toLocaleString('zh-CN');el.append(b);out.append(el)}}
+all('.controls input,.controls select').forEach(i=>i.addEventListener('input',recalc));recalc();
+const chapters=all('article'),items=all('.ch'),sections=all('.unit').map(s=>[s.id,s.querySelector('h3').textContent,s.textContent.replace(/\s+/g,' ')]);function update(){let current=0;chapters.forEach((c,i)=>{if(c.getBoundingClientRect().top<180)current=i});items.forEach((e,i)=>e.classList.toggle('active',i===current));$('#line').style.width=(100*window.scrollY/Math.max(1,document.documentElement.scrollHeight-window.innerHeight))+'%'}
+window.addEventListener('scroll',update,{passive:true});update();
+const q=$('#q'),matches=$('#matches');function search(){let k=q.value.trim().toLowerCase();matches.replaceChildren();matches.classList.toggle('on',!!k);$('nav').hidden=!!k;if(!k)return;let count=0;for(let [id,title,txt] of sections){let pos=txt.toLowerCase().indexOf(k);if(pos===-1)continue;count++;let a=document.createElement('a');a.href='#'+id;a.className='result';a.textContent=title.replace(/^(\d+\.\d+)/,'$1　');let s=document.createElement('small');s.textContent='…'+txt.slice(Math.max(0,pos-12),pos+k.length+22)+'…';a.append(s);matches.append(a)}if(!count)matches.textContent='未找到相关规则，请换一个词试试。'}
+q.addEventListener('input',search);q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&$('.result'))$('.result').click()});
+const closeMenu=()=>document.body.classList.remove('open');$('#open').onclick=()=>{document.body.classList.add('open');q.focus()};$('.veil').onclick=closeMenu;
+$('aside').addEventListener('click',e=>{if(e.target.closest('a')){closeMenu();if(q.value){q.value='';setTimeout(search,20)}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){q.value='';search();closeMenu()}});
+$('#theme').onclick=()=>{$('#theme').textContent=document.body.classList.toggle('night')?'切换浅色':'切换深色'};$('#print').onclick=()=>window.print();
+</script></body></html>
