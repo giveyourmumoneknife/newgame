@@ -1,0 +1,16 @@
+{
+  "version": "0.1",
+  "progression": {"max_level": 20, "xp_base": 20, "xp_per_level": 12},
+  "affix_gold_bonus_bp": [0, 2500, 5000],
+  "rarities": ["normal", "magic", "rare", "unique"],
+  "maps": {
+    "map.woods": {"xp": 16, "gold": 20, "items": 1, "weights": [6000, 3500, 480, 20]},
+    "map.keep": {"xp": 32, "gold": 40, "items": 2, "weights": [3500, 5000, 1450, 50]},
+    "map.rift": {"xp": 48, "gold": 60, "items": 2, "weights": [2000, 4900, 3000, 100]}
+  },
+  "fireball_example": {
+    "atk": 100, "skill_bp": 16000, "fire_bp": 5000, "spell_bp": 10000,
+    "focus_bp": 13500, "crit_multi_bp": 15000, "target_fire_res_bp": 2500,
+    "burn_bp": 3000, "ticks": 3
+  }
+}
