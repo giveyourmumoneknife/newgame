@@ -1,0 +1,56 @@
+万象深渊
+美术、字体与引擎致谢
+
+项目原创美术
+────────────
+剑客及其出剑动作、召唤兵、六种普通怪物（虾兵、蟹将、野猪精、长蛇精、
+鹿精、羊精）、两位首领（袁洪、虎力大仙）和三只灵宠（哮天犬、花狐貂、
+白鹿）均为本项目绘制的像素图。东海龙宫、梅山和车迟国的战斗背景以及
+剑光也为本项目绘制。上述角色、怪物、背景和剑光未使用第三方精灵图、
+地图图块或其他游戏的截图。故事题材与人物名称取自中国古典小说及民间传说。
+
+界面与图标
+──────────
+Pixel UI pack
+作者为 Kenney Vleugels（Kenney），Lynn Evers 协助制作。
+本项目使用了经调色和拼接的界面底板与装饰元素。
+许可为 Creative Commons Zero 1.0（CC0）。原说明见 kenney/License.txt。
+https://kenney.nl/
+https://opengameart.org/content/pixel-ui-pack-750-assets
+
+496 pixel art icons for medieval/fantasy RPG
+作者为 Henrique Lazarini（7Soul1）。部分装备、技能和功能图标取自该图集。
+许可为 Creative Commons Zero 1.0（CC0）。
+https://opengameart.org/content/496-pixel-art-icons-for-medievalfantasy-rpg
+
+以上两套美术素材的 CC0 法律文本
+https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+字体
+────
+Fusion Pixel Font（缝合像素字体）
+Copyright (c) 2022, TakWolf (https://takwolf.com).
+游戏界面采用简体中文等宽版，战斗飘字数字也由该字体栅格化生成。
+许可为 SIL Open Font License 1.1。版权声明及许可全文见 font/OFL.txt。
+上游项目所用字库的授权说明分别随附于 ark-pixel、boutique-bitmap-7x7、
+boutique-bitmap-9x9、cubic-11、galmuri、misaki 和 miseki-bitmap 目录。
+https://github.com/TakWolf/fusion-pixel-font
+
+Ma Shan Zheng（马善政楷书）
+游戏标题题字使用 Ma Shan Zheng 字体。感谢该字体项目的作者与贡献者。
+许可为 SIL Open Font License 1.1。版权声明及许可全文见 ma-shan-zheng.txt。
+https://fonts.google.com/specimen/Ma+Shan+Zheng
+https://github.com/google/fonts/tree/main/ofl/mashanzheng
+
+游戏引擎
+────────
+本游戏使用 Godot Engine 4 开发。
+Copyright (c) 2014-present Godot Engine contributors.
+Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur.
+Godot 引擎采用 MIT 许可。完整文本见 Godot.txt，第三方组件的版权声明与
+许可条款见 Godot-third-party.txt。
+https://godotengine.org/
+https://godotengine.org/license/
+https://github.com/godotengine/godot/blob/master/AUTHORS.md
+
+本说明列出的许可分别适用于对应的素材、字体和软件组件。

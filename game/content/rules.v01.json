@@ -1,0 +1,20 @@
+{
+  "version": "0.1",
+  "progression": {"max_level": 20, "xp_base": 20, "xp_per_level": 12},
+  "affix_gold_bonus_bp": [0, 2500, 5000],
+  "rarities": ["normal", "magic", "rare", "unique"],
+  "maps": {
+    "map.a": {"xp": 16, "gold": 20, "items": 1, "weights": [6000, 3500, 480, 20]},
+    "map.b": {"xp": 32, "gold": 40, "items": 2, "weights": [3500, 5000, 1450, 50]},
+    "map.c": {"xp": 48, "gold": 60, "items": 2, "weights": [2000, 4900, 3000, 100]}
+  },
+  "interrupt_example": {
+    "light_start": 30, "light_cast": 30, "heavy_start": 130, "heavy_cast": 40,
+    "interrupt_cd": 240, "ticks_per_second": 20
+  },
+  "poison_arrow_example": {
+    "atk": 100, "skill_bp": 16000, "poison_bp": 5000, "spell_bp": 10000,
+    "focus_bp": 13500, "crit_multi_bp": 15000, "target_poison_res_bp": 2500,
+    "dot_bp": 3000, "ticks": 3
+  }
+}
