@@ -2,16 +2,12 @@
 
 使用 Python 3.10+ 和 markdown-it-py 4。请在版本库中保留 reader.html。
 """
-import argparse
 import json
-import os
 import re
 from html import escape
 from pathlib import Path
-from urllib.parse import quote
 
 from markdown_it import MarkdownIt
-from check_sources import DEFAULT_LIBRARY, inspect_library, topics
 
 ROOT = Path(__file__).resolve().parents[1]
 READER = ROOT / "reader.html"
@@ -75,76 +71,61 @@ def switcher(group, labels, panels):
     return '\n'.join(['<div class="switcher">', *controls, '</div>', *body, '</div>'])
 
 
-def timeline_markup(timeline):
-    panels = []
-    for title, entries in timeline.items():
-        path = "时间线/" + title + ".md"
-        items = ''.join(f'<li>{escape(text)}</li>' for text in entries)
-        note = ""
-        if title == "龙汉初劫":
-            note = '<a href="#c1-2">第 8 条另有说法 ↘</a>'
-        if title == "封神大劫":
-            note = '<a href="#c1-2">第 11、12 条次序有异 ↘</a>'
-        panels.append(f'<ol class="events">{items}</ol><div class="origin"><code>{escape(path)}</code>'
-                      f' · 时序 · {len(entries)} 条　{note}</div>')
-    return switcher("时间线", timeline.keys(), panels)
+def game_markup(content, rules):
+    entries = content["entries"]
+    records = {row["id"]: row for row in entries}
 
+    def name(key):
+        return escape(records[key]["name"])
 
-def topic_markup():
-    labels, panels = [], []
-    for topic in topics():
-        labels.append(topic["topic"])
-        facts = []
-        for row in topic["facts"]:
-            path = escape(row["path"])
-            facts.append(f'<div class="refrow"><b>{escape(row["relation"])}</b>'
-                         f'<div>{escape(row["summary"])}<small><code>{path}</code>'
-                         f'　/　{escape(row["heading"])}</small></div></div>')
-        section = escape(topic["section"])
-        panels.append(f'<h3>{escape(topic["question"])}</h3>' + ''.join(facts)
-                      + f'<a class="detail" href="#{section}">查看对应章节 ↘</a>')
-    return switcher("专题", labels, panels)
+    def join_names(keys):
+        return "、".join(name(key) for key in keys)
 
+    def render_wave(wave):
+        return "、".join(name(k) + (f" × {wave.count(k)}" if wave.count(k) > 1 else "")
+                        for k in dict.fromkeys(wave))
 
-def local_copy(page, sources, library, target):
-    """仅在另存的本地页面加入题名、小节和相对链接，不拷贝资料正文。"""
-    links, rows = {}, []
-    for name, body in sources.items():
-        path = library / name
-        try:
-            url = quote(Path(os.path.relpath(path, target.resolve().parent)).as_posix(), safe='/')
-        except ValueError:
-            url = path.as_uri()
-        label = escape(name)
-        links[label] = f'<a class="src" href="{url}" target="_blank" rel="noopener"><code>{label}</code></a>'
-        headings = re.findall(r'(?m)^#{1,3}[ \t]+(.+)$', body)
-        clean = [re.sub(r'\[([^]]+)\]\([^)]*\)', r'\1', h).replace('**', '') for h in headings]
-        rows.append(f'<li>{links[label]}<small>{escape("　·　".join(clean))}</small></li>')
-    page = re.sub(r'<code>([^<\n]+\.md)</code>', lambda m: links.get(m[1], m[0]), page)
-    index = (
-        f'<details id="library"><summary>查本地资料　·　{len(sources)} 篇</summary>'
-        '<p>按文件名、目录或小节标题搜索。点文件名打开原始 Markdown。页面中的资料路径也可直接打开。'
-        '链接指向当前电脑的 honghuang-main 目录，移动文件后需重新生成。</p>'
-        '<label>检索目录 <input type="search" id="findsrc" placeholder="如　三霄、神通、量劫"></label>'
-        '<span id="srcCount" aria-live="polite"></span>'
-        '<ul id="srcList">' + '\n'.join(rows) + '</ul></details>'
+    stages = content["stages"]
+    cards = []
+    labels = []
+    for data in stages:
+        key = data["id"]
+        labels.append(records[key]["name"])
+        spec = rules["maps"][key]
+        boss = data["boss"]
+        enemy = "无首领，三波后结算"
+        if boss:
+            enemy = name(boss) + "　<em>" + join_names(records[boss]["casts"]) + "</em>"
+        wave3 = render_wave(data["waves"][-1])
+        items = join_names(data["featured"])
+        monsters = join_names(dict.fromkeys(k for wave in data["waves"] for k in wave))
+        cards.append(
+            f'<h3>{name(key)}　<span class="chName">每胜 {spec["xp"]} 经验　'
+            f'{spec["gold"]} 铜钱　{spec["items"]} 件装备</span></h3>'
+            '<div class="stagepanel">'
+            f'<div><b>普通怪物</b><p>{monsters}</p></div><div><b>首领与招式</b><p>{enemy}</p></div>'
+            f'<div><b>传世装备 · 权重提升</b><p>{items}</p></div>'
+            f'<div><b>第三波编队</b><p>{wave3}</p></div></div>'
+        )
+    counts = [(len(stages), "地图"), (sum(e["id"].startswith("skill.") for e in entries), "主动技能"),
+              (sum(e["id"].startswith("support.") for e in entries), "辅助技能"),
+              (sum(e["id"].startswith("U") for e in entries), "传世装备")]
+    facts = "".join(f"<div><strong>{n:02}</strong><span>{t}</span></div>" for n, t in counts)
+    return (
+        f'<div class="facts">{facts}</div><section class="intro" id="reference">'
+        '<h2>地图与掉落</h2>' + switcher("地图", labels, cards)
+        + '<p class="notes">三张地图都能掉落全部传世装备。选中地图的加权装备在传世池中各占 3 份，其余各占 1 份。</p>'
+        '<div class="minor"><h2>构筑示例</h2><span>撒豆成兵</span></div>'
+        '<p>撒豆成兵默认最多维持两个单位。配上身外化身，上限变为三个。再装备招妖幡，上限提高到四个，召唤增伤降低 15 个百分点。'
+        '要用满第四个名额，还要看施法间隔和召唤单位的存续时间。</p>'
+        '<div class="links"><a href="#c2-3">主动技能 ↘</a><a href="#c2-4">辅助搭配 ↘</a>'
+        '<a href="#c2-7">宠物与构筑 ↘</a><a href="#c3-5">传世装备 ↘</a>'
+        '<a href="#c3-3">收益试算 ↘</a><a href="#c5-1">终局玩法 ↘</a></div></section>'
     )
-    return page.replace('<!-- local index -->', index)
-
 
 
 def build():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--library", type=Path, default=DEFAULT_LIBRARY, help="本地参考目录")
-    parser.add_argument("--local", type=Path, help="另存一份含本地资料链接的 HTML")
-    args = parser.parse_args()
-    library = args.library.resolve()
-    if args.local and (args.local.suffix.lower() != ".html" or
-                       args.local.resolve().is_relative_to(ROOT) or
-                       args.local.resolve().is_relative_to(library)):
-        parser.error("本地索引请另存到仓库和资料库以外的 HTML 文件。")
-    if (args.local or library != DEFAULT_LIBRARY) and not library.is_dir():
-        parser.error(f"Missing reference directory: {library}")
+
     page = READER.read_text(encoding="utf-8")
     calculator = re.search(r'<section class="calc">.*?</section>', page, re.S)
     if not calculator:
@@ -163,17 +144,16 @@ def build():
     page = replace_block(page, "navigation", "\n".join(navigation))
     page = replace_block(page, "articles", html)
     page = replace_block(page, "rules", f"const r = {data};")
-    page = replace_block(page, "topics", topic_markup())
-    if library.is_dir():
-        sources, _, timeline = inspect_library(library)
-        page = replace_block(page, "timeline", timeline_markup(timeline))
-    elif "<!-- begin timeline -->" not in page:
-        raise ValueError("Missing cached timeline")
+    content = json.loads((ROOT / "examples/content.v01.json").read_text(encoding="utf-8"))
+    page = replace_block(page, "content", game_markup(content, rules))
+    options = "".join(
+        '<option value="' + escape(z["id"]) + '"' + (" selected" if i == 2 else "")
+        + '>' + escape(next(e["name"] for e in content["entries"] if e["id"] == z["id"])) + '</option>'
+        for i, z in enumerate(content["stages"])
+    )
+    page = re.sub(r'<select id="map">.*?</select>', lambda _: '<select id="map">' + options + '</select>', page)
     READER.write_text(page, encoding="utf-8", newline="\n")
-    if args.local:
-        local = local_copy(page, sources, library, args.local)
-        args.local.write_text(local, encoding="utf-8", newline="\n")
-        print(f"Local copy: {args.local.name} ({len(sources)} files)")
+
     print(f"Updated {READER.name} from {len(chapters)} chapters.")
 
 
