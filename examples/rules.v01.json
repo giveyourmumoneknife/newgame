@@ -4,12 +4,12 @@
   "affix_gold_bonus_bp": [0, 2500, 5000],
   "rarities": ["normal", "magic", "rare", "unique"],
   "maps": {
-    "map.tongbai": {"xp": 16, "gold": 20, "items": 1, "weights": [6000, 3500, 480, 20]},
-    "map.huai_ferry": {"xp": 32, "gold": 40, "items": 2, "weights": [3500, 5000, 1450, 50]},
-    "map.guishan": {"xp": 48, "gold": 60, "items": 2, "weights": [2000, 4900, 3000, 100]}
+    "map.a": {"xp": 16, "gold": 20, "items": 1, "weights": [6000, 3500, 480, 20]},
+    "map.b": {"xp": 32, "gold": 40, "items": 2, "weights": [3500, 5000, 1450, 50]},
+    "map.c": {"xp": 48, "gold": 60, "items": 2, "weights": [2000, 4900, 3000, 100]}
   },
-  "ferry_example": {
-    "stone_start": 30, "stone_cast": 30, "tree_start": 130, "tree_cast": 40,
+  "interrupt_example": {
+    "light_start": 30, "light_cast": 30, "heavy_start": 130, "heavy_cast": 40,
     "interrupt_cd": 240, "ticks_per_second": 20
   },
   "poison_arrow_example": {

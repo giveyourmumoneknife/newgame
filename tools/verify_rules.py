@@ -31,8 +31,8 @@ def load_rules(path=RULES_PATH):
     data = json.loads(Path(path).read_text(encoding="utf-8-sig"))
     if data["version"] != "0.1" or data["rarities"] != ["normal", "magic", "rare", "unique"]:
         raise ValueError("Expected rules v0.1 and normal/magic/rare/unique in order")
-    if set(data["maps"]) != {"map.tongbai", "map.huai_ferry", "map.guishan"}:
-        raise ValueError("Expected map.tongbai, map.huai_ferry and map.guishan")
+    if set(data["maps"]) != {"map.a", "map.b", "map.c"}:
+        raise ValueError("Expected map.a, map.b and map.c")
     for key in ("max_level", "xp_base", "xp_per_level"):
         integer(data["progression"][key], key, 1)
     if len(data["affix_gold_bonus_bp"]) != 3:
@@ -108,33 +108,19 @@ def poison_arrow_example():
     return hit * res // BP, crit * res // BP, dot, dot * f["ticks"]
 
 
-def ferry_example(heavy_only):
-    """固定长右撑过第一轮读条，返回被打断的动作、树是否倒下和推树开始时的冷却。"""
+def interrupt_example(heavy_only, ready=0):
+    """场景 B 第一轮。返回被打断的读条、执行帧与下一次可用帧。"""
     if type(heavy_only) is not bool:
         raise ValueError("heavy_only must be True or False")
-    f = RULES["ferry_example"]
-    ready = 0
-    cancelled = None
-    for name in ("stone", "tree"):
-        start = f[name + "_start"]
-        end = start + f[name + "_cast"]
-        if name == "tree":
-            remaining = max(ready - start, 0)
-        if (not heavy_only or name == "tree") and ready <= end:
-            cancelled = name
-            ready = max(ready, start) + f["interrupt_cd"]
-    return cancelled, cancelled != "tree", remaining
-
-
-def crossing(previous, won, tree_fell, rehearsal=False):
-    """主图只接受第一次正式胜利的结果，不使用角色承受的伤害判定树是否倒下。"""
-    if previous not in ("unknown", "mulberry", "shallows"):
-        raise ValueError("Unknown landing")
-    if not all(type(v) is bool for v in (won, tree_fell, rehearsal)):
-        raise ValueError("crossing flags must be bool")
-    if previous != "unknown" or rehearsal or not won:
-        return previous
-    return "shallows" if tree_fell else "mulberry"
+    integer(ready, "ready")
+    f = RULES["interrupt_example"]
+    for name in ("light", "heavy"):
+        start = integer(f[name + "_start"], name + "_start")
+        end = start + integer(f[name + "_cast"], name + "_cast", 1)
+        if ready <= end and (not heavy_only or name == "heavy"):
+            tick = max(ready, start)
+            return name, tick, tick + integer(f["interrupt_cd"], "interrupt_cd", 1)
+    return None, None, ready
 
 
 def verify():
@@ -146,45 +132,45 @@ def verify():
             raise AssertionError(f"{name}: expected {expected!r}, got {actual!r}")
         count += 1
 
-    tongbai, ferry, guishan = "map.tongbai", "map.huai_ferry", "map.guishan"
-    for key, expected in [(tongbai, (16, 20, 1)), (ferry, (32, 40, 2)), (guishan, (48, 60, 2))]:
+    scene_a, scene_b, scene_c = "map.a", "map.b", "map.c"
+    for key, expected in [(scene_a, (16, 20, 1)), (scene_b, (32, 40, 2)), (scene_c, (48, 60, 2))]:
         check(reward(key), expected, key)
         check(reward(key, 2, False), (0, 0, 0), key + " loss")
-    check(reward(ferry, 1), (32, 50, 2), "one affix")
-    check(reward(ferry, 2), (32, 60, 2), "two affixes")
-    route = [reward(tongbai)] * 5 + [reward(ferry)] * 2
+    check(reward(scene_b, 1), (32, 50, 2), "one affix")
+    check(reward(scene_b, 2), (32, 60, 2), "two affixes")
+    route = [reward(scene_a)] * 5 + [reward(scene_b)] * 2
     check(tuple(map(sum, zip(*route))), (144, 180, 9), "sample route")
     for xp, expected in [(0, (1, 0, 0)), (31, (1, 31, 0)), (32, (2, 0, 1)),
                          (76, (3, 0, 2)), (144, (4, 12, 3)), (2659, (19, 247, 18)),
                          (2660, (20, 0, 19)), (9999, (20, 0, 19))]:
         check(progress(xp), expected, f"xp {xp}")
-    for key, cuts in [(tongbai, [6000, 9500, 9980]), (ferry, [3500, 8500, 9950]),
-                      (guishan, [2000, 6900, 9900])]:
+    for key, cuts in [(scene_a, [6000, 9500, 9980]), (scene_b, [3500, 8500, 9950]),
+                      (scene_c, [2000, 6900, 9900])]:
         bounds = [0] + cuts + [BP]
         for index, label in enumerate(RULES["rarities"]):
             for draw in (bounds[index], bounds[index + 1] - 1):
                 check(rarity(key, draw), label, f"{key} draw {draw}")
     check(poison_arrow_example(), (405, 607, 90, 270), "poison_arrow")
-    check(unique_chance(guishan, 0), 0, "zero wins")
-    check(round(unique_chance(guishan, 20) * 100, 2), 33.10, "unique percent")
-    weights = map_spec(guishan)["weights"]
+    check(unique_chance(scene_c, 0), 0, "zero wins")
+    check(round(unique_chance(scene_c, 20) * 100, 2), 33.10, "unique percent")
+    weights = map_spec(scene_c)["weights"]
     check([Fraction(w * 40, BP) for w in weights[2:]], [12, Fraction(2, 5)], "expected items")
-    for fn, args in [(rarity, (tongbai, -1)), (rarity, (tongbai, BP)), (reward, (tongbai, 3)),
-                     (reward, ("map.unknown",)), (reward, (tongbai, True)), (progress, (-1,)),
-                     (progress, (5.0,)), (unique_chance, (guishan, -1))]:
+    for fn, args in [(rarity, (scene_a, -1)), (rarity, (scene_a, BP)), (reward, (scene_a, 3)),
+                     (reward, ("map.unknown",)), (reward, (scene_a, True)), (progress, (-1,)),
+                     (progress, (5.0,)), (unique_chance, (scene_c, -1))]:
         try:
             fn(*args)
         except ValueError:
             count += 1
         else:
             raise AssertionError(f"{fn.__name__}{args} should raise ValueError")
-    check(ferry_example(False), ("stone", True, 140), "spend early")
-    check(ferry_example(True), ("tree", False, 0), "reserve for the tree")
-    check(crossing("unknown", True, False), "mulberry", "tree retained")
-    check(crossing("unknown", True, True), "shallows", "tree fell even if blocked")
-    check(crossing("unknown", False, True), "unknown", "failed attempt")
-    check(crossing("unknown", True, False, True), "unknown", "rehearsal")
-    check(crossing("mulberry", True, True), "mulberry", "preserve first landing")
+    check(interrupt_example(False), ("light", 30, 270), "spend early")
+    check(interrupt_example(True), ("heavy", 130, 370), "reserve for heavy")
+    check(interrupt_example(False, 60), ("light", 60, 300), "last light frame")
+    check(interrupt_example(False, 61), ("heavy", 130, 370), "light expired")
+    check(interrupt_example(True, 170), ("heavy", 170, 410), "last heavy frame")
+    check(interrupt_example(True, 171), (None, None, 171), "both expired")
+    check(RULES["interrupt_example"]["ticks_per_second"], 20, "logic rate")
     return count
 
 
