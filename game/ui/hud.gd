@@ -2,15 +2,19 @@ extends "res://ui/pixel_ui.gd"
 
 func draw_header() -> void:
 	text(375,29,"Lv.%d"%p.level,24,GOLD)
-	var required = 20+12*p.level
-	text(607,30,"已满级" if p.level==20 else "%d / %d"%[p.xp,required],20,"ccdfca","r")
-	gauge(375,48,232,14,1.0 if p.level==20 else float(p.xp)/required,"5ad0b4","4c6259")
+	var required=game.threshold(p.level)
+	text(607,30,"已满级" if p.level==game.LEVEL_CAP else "%d / %d"%[p.xp,required],20,"ccdfca","r")
+	gauge(375,48,232,14,1.0 if p.level==game.LEVEL_CAP else float(p.xp)/required,"5ad0b4","4c6259")
 	zone(292,8,324,64,"role","查看角色与已装备物品")
-	text(967,40,"铜钱",20,"bcc9bd")
-	text(1026,40,str(p.gold),24,CREAM)
-	text(1204,40,"碎料",20,"bcc9bd")
-	text(1262,40,str(p.dust),24,CREAM)
-	zone(1427,16,45,46,"manage","待领 %d 件  ·  分解与过滤"%p.pending.size())
+	btn(703,15,156,49,"通货仓库","vault",1,21,"C  查询通货和兑换金币")
+	for j in 2:
+		var x=900+235*j
+		rect(x,14,225,51,"142027")
+		icon(["goods/copper","goods/gold"][j],x+24,39,36)
+		text(x+50,39,["铜币","金币"][j],19,MUTED)
+		fit(x+213,39,compact([p.copper,p.gold][j]),111,23,CREAM,"r")
+		zone(x,14,225,51,"vault","查看通货与铜币兑换")
+	zone(1427,16,45,46,"manage","待领 %d 件  ·  回收与过滤"%p.pending.size())
 	zone(1480,16,45,46,"sound","音效开关")
 	zone(1535,16,45,46,"settings","设置与存档")
 	if not p.volume:
@@ -28,7 +32,7 @@ func draw_header() -> void:
 		icon([123,4,93,377,266,p.pet,136][i],64,y+34,47)
 		var t = ["远征","角色","背包","技能","天赋","灵宠","战报"][i]
 		text(64,y+79,t,20,CREAM if i==0 else "d7dac9","c")
-		zone(21,y,86,102,["map","role","bag","skill","talent","pet","report"][i],["地图和连刷设置","穿戴与属性","待领、过滤与批量分解","主动与辅助技能","分配或退回天赋点","切换出战灵宠","最近 50 局记录"][i])
+		zone(21,y,86,102,["map","role","bag","skill","talent","pet","report"][i],["地图和连刷设置","穿戴与属性","待领、过滤与批量回收","主动与辅助技能","分配或退回天赋点","切换出战灵宠","最近 50 局记录"][i])
 		if (i==4 and game.points()>0) or (i==2 and not p.pending.is_empty()) or (i==5 and p.cleared==2 and p.pets.size()==1):
 			rect(89,y+11,10,10,"ef6945")
 
@@ -42,16 +46,15 @@ func draw_stage() -> void:
 	rect(148,114,188,77,"0c1825",0.8)
 	sym("map",172,139,32)
 	text(199,139,nm(stage.id),24,CREAM)
-	for i in (4 if stage.boss!=null else 3):
-		if i>0: rect(155+i*22,169,17,2,"58746d")
-		var px=170+i*22
-		var c=Color("ff8754" if i==b.wave else AQUA if i<b.wave else "5f7483")
-		draw_colored_polygon(PackedVector2Array([Vector2(px,163),Vector2(px+6,169),Vector2(px,175),Vector2(px-6,169)]),c)
-	text(264,169,"首领" if b.wave==3 else "第%d波"%(b.wave+1),20,CREAM)
+	var waves=stage.waves.size()
+	var is_boss=b.wave>=waves
+	var phase="首领" if is_boss else "波次 %d/%d"%[b.wave+1,waves]
+	text(161,170,phase,19,CREAM)
+	text(322,170,"普通" if not p.tier else "%d 阶"%p.tier,18,AQUA,"r")
 	zone(148,114,188,77,"map","切换地图与远征模式")
 	if not b.enemies.is_empty():
 		var enemy=b.enemies[0]
-		var boss=b.wave==3
+		var boss=is_boss
 		if not boss:
 			for e in b.enemies:
 				if e.dist<enemy.dist: enemy=e
@@ -149,12 +152,12 @@ func draw_records() -> void:
 		var y=736+i*36
 		if log_tab==0:
 			text(155,y,row[0],20,MUTED)
-			text(226,y,row[1],20,row[2])
+			fit(226,y,row[1],449,20,row[2])
 		else:
 			text(154,y,"第%d局"%row[0],20,MUTED)
 			text(271,y,nm(row[1]))
-			text(399,y,nm(row[2]),20,QCOL[row[3]])
-			text(672,y,"已分解" if row[4] else QUAL[row[3]],20,QCOL[row[3]],"r")
+			fit(399,y,row[5] if row.size()>5 else nm(row[2]),167,20,QCOL[row[3]])
+			text(672,y,"已回收" if row[4] else QUAL[row[3]],20,QCOL[row[3]],"r")
 	if lines.is_empty(): text(405,785,"通关后记录掉落" if log_tab else "等待交战",20,MUTED,"c")
 	text(772,683,"伤害占比",20,CREAM)
 	text(1065,683,"本局",20,MUTED,"r")
@@ -173,11 +176,13 @@ func draw_records() -> void:
 
 
 func draw_bag() -> void:
-	icon(93,1163,136,37)
-	text(1198,136,"背包",24,CREAM)
-	text(1268,137,"%d / 60"%p.bag.size(),20,"bdc8b7")
-	btn(1374,116,84,42,"整理","sort")
-	btn(1468,116,90,42,"管理","manage",0,20,"领取、自动过滤、分解")
+	icon(93,1156,136,32)
+	text(1180,136,"背包",22,CREAM)
+	text(1233,137,"%d/60"%p.bag.size(),19,MUTED)
+	var filtered=bag_min>0 or bag_max<100 or bag_base>=0 or bag_q>=0 or bag_stat>=0 or bag_best<8
+	btn(1307,115,78,43,"筛选","search",1 if filtered else 0)
+	btn(1394,115,78,43,"整理","sort")
+	btn(1481,115,78,43,"管理","manage",0,20,"领取、自动回收与保护")
 	for k in 4:
 		var x=1138+109*k
 		if bag_tab==k:
@@ -190,7 +195,7 @@ func draw_bag() -> void:
 	var pages=maxi(1,ceili(items.size()/24.0))
 	bag_page=clampi(bag_page,0,pages-1)
 	var shown=items.slice(bag_page*24,bag_page*24+24)
-	if not shown.is_empty() and not shown.any(func(it):return it.uid==gear_uid):
+	if panel not in ["craft","auto_forge","confirm","materials","compare","vault"] and not shown.is_empty() and not shown.any(func(it):return it.uid==gear_uid):
 		gear_uid=shown[0].uid
 	for i in 24:
 		var x=1138+72*(i%6)
@@ -199,9 +204,12 @@ func draw_bag() -> void:
 			mini_slot(x,y,"",-1)
 			continue
 		var it=shown[i]
-		mini_slot(x,y,it.id,it.rarity,gear_uid==it.uid)
+		mini_slot(x,y,gear_art(it),it.rarity,gear_uid==it.uid)
+		rect(x+2,y+43,32,19,"0b1217",0.95)
+		text(x+18,y+52,str(it.ilvl),16,CREAM,"c")
 		if it.locked:sym("lock",x+54,y+10,16)
-		zone(x,y,64,64,"item:"+str(it.uid),QUAL[it.rarity]+"  "+nm(it.id)+"   Lv."+str(it.ilvl))
+		if it.get("mutated",false):text(x+52,y+51,"异",16,ORANGE,"c",1)
+		zone(x,y,64,64,"item:"+str(it.uid),QUAL[it.rarity]+"  "+label_item(it)+"   Lv."+str(it.ilvl))
 	if pages>1:
 		rect(1260,528,180,32,DARK)
 		btn(1265,528,40,32,"<","prev")
@@ -209,13 +217,14 @@ func draw_bag() -> void:
 		btn(1395,528,40,32,">","next")
 	if shown.is_empty():
 		icon(93,1350,630,74)
-		text(1350,704,"暂无装备" if bag_tab else "背包还是空的",24,CREAM,"c")
-		text(1350,750,"通关后获得装备，首件自动上锁",20,MUTED,"c")
-		btn(1200,806,300,52,"查看已装备","role",1)
+		text(1350,704,"没有符合条件的装备" if filtered else "暂无装备" if bag_tab else "背包还是空的",24,CREAM,"c")
+		text(1350,750,"筛选只影响显示，装备仍在背包中" if filtered else "通关后获得装备，首件自动上锁",20,MUTED,"c")
+		btn(1200,806,300,52,"清空筛选" if filtered else "查看已装备","reset_search" if filtered else "role",1)
 		return
 	var it=item_for(gear_uid)
-	mini_slot(1142,567,it.id,it.rarity,false,82)
-	text(1241,587,nm(it.id),24,QCOL[it.rarity])
+	if it.is_empty():return
+	mini_slot(1142,567,gear_art(it),it.rarity,false,82)
+	fit(1241,587,label_item(it),167,23,QCOL[it.rarity])
 	text(1448,587,QUAL[it.rarity],20,QCOL[it.rarity],"c")
 	text(1241,630,PARTS[SLOTS.find(it.slot)]+"   等级 "+str(it.ilvl),20,"c8ccc0")
 	btn(1432,612,123,37,"装备对比","compare:"+str(it.uid))
@@ -228,12 +237,16 @@ func draw_bag() -> void:
 	if not current.is_empty() and current.implicit.stat==it.implicit.stat:
 		var delta = it.implicit.value-current.implicit.value
 		text(1542,677,"基底 %s%d"%["+" if delta>=0 else "",delta],20,AQUA if delta>0 else RED if delta<0 else MUTED,"r")
-	for j in range(1,lines.size()):
-		text(1150,687+25*j,lines[j],20,ORANGE if it.rarity==3 else QCOL[it.rarity])
-	if lines.size()==1:
-		text(1150,727,"普通装备没有额外词缀",20,MUTED)
-	if not current.is_empty() and lines.size()<4:
-		text(1150,777,"已穿戴   "+nm(current.id),20,MUTED)
-	btn(1140,808,112,52,"分解","salvage:"+str(it.uid),3 if it.locked else 0)
-	btn(1262,808,110,52,"改制","craft:"+str(it.uid),0 if it.rarity in [1,2] else 3)
+	if lines.size()>5:
+		for j in range(1,lines.size()):
+			var dx=(j-1)%2
+			var dy=floori((j-1)/2.0)
+			fit(1143+211*dx,710+25*dy,lines[j],206,18,ORANGE if j>6 else QCOL[it.rarity])
+	else:
+		for j in range(1,lines.size()):
+			fit(1150,684+26*j,lines[j],402,20,ORANGE if it.rarity==3 else QCOL[it.rarity])
+		if lines.size()==1:text(1150,729,"普通装备可用灵芝点化",20,MUTED)
+		if not current.is_empty() and lines.size()<4:fit(1150,778,"已穿戴   "+label_item(current),393,20,MUTED)
+	btn(1140,808,112,52,"回收","salvage:"+str(it.uid),3 if it.locked else 0)
+	btn(1262,808,110,52,"改制","craft:"+str(it.uid),0 if it.rarity!=3 and not it.get("mutated",false) else 3)
 	btn(1382,808,175,52,"装备","equip:"+str(it.uid),1,24,"换装在下一局生效")

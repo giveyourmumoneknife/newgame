@@ -1,4 +1,4 @@
-extends "res://ui/details.gd"
+extends "res://ui/transactions.gd"
 
 var batch_end := -1
 var quit_retry_until := 0
@@ -11,9 +11,9 @@ var audio_next := 0
 var last_sound := {}
 var lock_dir := ""
 var test_mode := false
-var bag_marker := -1
 
 func _ready() -> void:
+	store.prefix="user://v02"
 	test_mode = "--isolated" in OS.get_cmdline_user_args()
 	if test_mode:
 		store.prefix="user://qa_%d"%OS.get_process_id()
@@ -30,7 +30,13 @@ func _ready() -> void:
 		get_window().size=Vector2i(1600*ratio,900*ratio)
 		get_window().move_to_center()
 	_audio_init()
-	var saved = store.read()
+	var saved=store.read()
+	var legacy=false
+	if not test_mode and saved.is_empty() and store.message.is_empty():
+		var old=preload("res://core/save_store.gd").new()
+		saved=old.read()
+		if saved.is_empty() and not old.message.is_empty():store.message=old.message
+		else:legacy=not saved.is_empty()
 	if saved.is_empty():
 		if not store.message.is_empty():
 			error_text="未能安全读取存档，请保留原文件并检查备份。"
@@ -39,9 +45,19 @@ func _ready() -> void:
 		game.create(0,0,1)
 		panel="new"
 	else:
-		if saved.get("schema",0)!=1 or not saved.p.has("runs") or not saved.b.has("stage"):
+		if saved.get("schema",0)!=(1 if legacy else 2) or not saved.p.has("runs") or not saved.b.has("stage"):
 			error_text="当前版本不支持这份存档，请保留原文件。"
 			panel="failed"
+			return
+		if legacy:
+			game.upgrade(saved.p,saved.b)
+			is_new=false
+			stamp=_now()
+			last_run=p.runs
+			arena.reduced=p.reduced
+			if p.tutorial:panel="first"
+			if save_game():message("旧存档已保留。已转换铜币并补发首胜通货，本局暂停，旧版离线时间未补算。",9.0)
+			queue_redraw()
 			return
 		game.p=saved.p
 		game.b=saved.b
@@ -57,6 +73,7 @@ func _ready() -> void:
 		elif not store.message.is_empty():message("已恢复最近的可用存档",4)
 	last_run=p.runs
 	arena.reduced=p.reduced
+	arena.crits_only=p.crits_only
 	set_process(true)
 	queue_redraw()
 
@@ -100,23 +117,28 @@ func _prepare_return(delta_ms:int) -> void:
 	if off.is_empty():
 		if frames<1:return
 		off={"left":0,"total":0,"seconds":0.0,"wins":p.wins.reduce(_sum,0),"losses":p.losses.reduce(_sum,0),
-			"gold":p.gold,"dust":p.dust,"xp":p.earned_xp,"found":p.found,"speed":p.speed}
+			"gold":p.gold,"copper":p.copper,"recycle":p.recycle_total,"received":p.received.reduce(_sum,0),
+			"used":p.used.reduce(_sum,0),"xp":p.earned_xp,"found":p.found,"speed":p.speed}
 	off.left+=frames
 	off.total+=frames
 	off.seconds+=delta_ms*0.001
 	panel="catch"
 	save_game()
 
+func save_order() -> bool:
+	return save_game()
+
 func save_game() -> bool:
 	if is_new or panel=="failed":
 		return false
 	stamp=maxi(stamp,_now())
-	var ok=store.write({"schema":1,"p":p,"b":b,"unix_ms":stamp,"carry":clock_carry,
+	var ok=store.write({"schema":2,"p":p,"b":b,"unix_ms":stamp,"carry":clock_carry,
 		"manual":game.manual,"logs":show_logs,"away":off if panel=="catch" else {}})
 	if ok:
 		game.dirty=false
 		next_save=5.0
 	else:
+		game.dirty=false
 		p.paused=true
 		message("存档失败，远征已暂停。请检查磁盘后重试。",6)
 		next_save=5.0
@@ -196,7 +218,9 @@ func _advance() -> void:
 		b.logged=true
 		if b.result=="win":
 			_sound("drop")
-			if bag_marker==-1 and p.bag.size()>0:gear_uid=p.bag.back().uid
+			if bag_marker==-1 and panel=="" and p.bag.size()>0:gear_uid=p.bag.back().uid
+			if not p.history.is_empty():
+				_log("通货   "+game.economy.summary(p.history[0].goods),AQUA)
 		else:
 			_sound("loss")
 	if p.tutorial:
@@ -218,7 +242,7 @@ func _record(e:Dictionary) -> void:
 		"block": _log("格挡 "+t+"，抵消 %d 点伤害"%e.amount,AQUA)
 		"hurt":
 			if e.amount>0:_log(t+" 造成 %d 点伤害"%e.amount,RED)
-		"wave": _log("迎战首领" if b.wave==3 else "第 %d 波"%e.amount,GOLD)
+		"wave": _log("迎战首领" if b.wave>=b.stage.waves.size() else "第 %d 波"%e.amount,GOLD)
 		"cast":
 			if e.source.begins_with("cast."):
 				_log("首领开始施放 "+t,ORANGE)
@@ -243,7 +267,7 @@ func _draw() -> void:
 		draw_bag()
 	if not panel.is_empty():draw_panel()
 	if toast_time>0:
-		var w=clampi(int(F10.get_string_size(toast,HORIZONTAL_ALIGNMENT_LEFT,-1,20).x)+70,380,1450)
+		var w=clampi(int(reading_font.get_string_size(toast,HORIZONTAL_ALIGNMENT_LEFT,-1,20).x)+70,380,1450)
 		rect(800-w*0.5,90,w,49,"09141c",0.98)
 		edge(800-w*0.5,90,w,49,GOLD)
 		text(800,113,toast,20,CREAM,"c")
@@ -297,15 +321,12 @@ func _unhandled_key_input(e: InputEvent) -> void:
 		_act("settings" if panel=="" else "close")
 		return
 	if panel in ["confirm","offline"]:return
-	var keys={KEY_SPACE:"pause",KEY_R:"interrupt",KEY_M:"map",KEY_I:"manage",KEY_K:"skill",KEY_T:"talent",KEY_L:"report",KEY_1:"rate:1",KEY_2:"rate:2",KEY_4:"rate:4"}
+	var keys={KEY_SPACE:"pause",KEY_R:"interrupt",KEY_M:"map",KEY_I:"manage",KEY_C:"vault",KEY_F:"search",KEY_K:"skill",KEY_T:"talent",KEY_L:"report",KEY_1:"rate:1",KEY_2:"rate:2",KEY_4:"rate:4"}
 	if e.keycode in keys:
 		_act("close" if panel==keys[e.keycode] else keys[e.keycode])
 
 func _confirm(action:String,t:String) -> void:
-	pending_action=action
-	confirm_back=panel
-	confirm_text=t
-	panel="confirm"
+	prompt(action,t)
 
 func _operation(result:String,ok_text:String,build:=false) -> bool:
 	if result!="":
@@ -324,7 +345,9 @@ func _act(code:String) -> void:
 	if not is_new:_sound("click")
 	if cmd=="close" or cmd=="cancel":
 		if panel in ["catch","first","new","failed"]:return
-		panel={"confirm":confirm_back,"timeline":"report","plans":"skill","atlas":detail_back,"help":"settings"}.get(panel,"")
+		panel={"confirm":confirm_back,"timeline":"report","plans":"skill","atlas":detail_back,"help":"settings",
+			"materials":"craft","auto_forge":"craft","vault":vault_back,"targets":option_back,
+			"map_forge":"map","protect":"manage","search":search_from,"rewards":"report"}.get(panel,"")
 		zones.clear()
 		return
 	if cmd=="yes":
@@ -352,6 +375,11 @@ func _act(code:String) -> void:
 			if panel=="report":report_index=0
 		"bag":panel="manage"
 		"map":
+			trial_tier=p.tier
+			trial_recipe=0
+			trial_uses=1
+			trial_gold=p.reserve_gold
+			trial_units=p.reserve_units
 			trial_stage=p.stage
 			trial_mods=p.mods.duplicate()
 			trial_mode=p.mode
@@ -360,6 +388,9 @@ func _act(code:String) -> void:
 		"stage":
 			if arg>p.cleared:message("请先通关"+nm(game.MAPS[arg-1]))
 			else:
+				if trial_stage!=arg:
+					trial_tier=0
+					trial_recipe=0
 				trial_stage=arg
 				trial_mods=p.mods.duplicate() if arg==p.stage else []
 		"mod":
@@ -378,14 +409,29 @@ func _act(code:String) -> void:
 			panel=""
 			message("本局结束后停止" if p.stop else "已取消停止")
 		"depart":
-			if b.result=="" and b.tick>0:_confirm("depart_now","立即前往"+nm(game.MAPS[trial_stage])+"？")
+			if trial_recipe>0:
+				_confirm("depart_now","前往%s，最多付费改制 %d 局？"%[nm(game.MAPS[trial_stage]),trial_uses])
+			elif b.result=="" and b.tick>0:_confirm("depart_now","立即前往"+nm(game.MAPS[trial_stage])+"？")
 			else:_act("depart_now")
 		"depart_now":
-			game.depart(trial_stage,trial_mods,trial_mode,trial_count)
-			arena.reset()
+			var old_p=game.p.duplicate(true)
+			var old_b=game.b
+			var old_carry=clock_carry
+			var old_manual=game.manual
+			game.depart(trial_stage,trial_mods,trial_mode,trial_count,trial_tier,trial_recipe,trial_uses,trial_gold,trial_units)
 			clock_carry=0.0
-			panel=""
-			save_game()
+			if save_game():
+				arena.reset()
+				panel=""
+				if b.bill.reason!="":message(b.bill.reason)
+				elif b.bill.quality>0:message("本局消耗   "+game.economy.cost_text(b.bill.quality))
+			else:
+				game.p=old_p
+				game.b=old_b
+				p.paused=true
+				game.manual=old_manual
+				clock_carry=old_carry
+				message("存档失败，已取消出发并还原费用",5)
 		"first_bag","first_go":
 			p.tutorial=false
 			p.paused=cmd=="first_bag"
@@ -524,7 +570,7 @@ func _other(cmd:String,arg:int,param:String) -> void:
 			var it=item_for(arg)
 			if it.is_empty():return
 			var old=p.gear.get(it.slot,{}).get("uid",-1)
-			if _operation(game.loot.equip(p,arg),"已装备 "+nm(it.id)+"，下局生效",true):
+			if _operation(game.loot.equip(p,arg),"已装备 "+label_item(it)+"，下局生效",true):
 				gear_uid=old
 				bag_marker=old
 				selected_slot=it.slot
@@ -534,48 +580,18 @@ func _other(cmd:String,arg:int,param:String) -> void:
 			if it.locked:
 				message("已锁定，点击装备名称右侧的锁即可解锁")
 				return
-			var detail=QUAL[it.rarity]+" · "+nm(it.id)
+			var detail=QUAL[it.rarity]+" · "+label_item(it)
 			var action="rare_check:" if it.rarity==3 else "scrap:"
-			_confirm(action+param,"分解%s，获得 %d 份碎料？"%[detail,game.loot.DUST[it.rarity]])
+			operation_uid=arg
+			_confirm(action+param,"回收%s，获得 %d 铜币？"%[detail,game.loot.price(it)])
 		"rare_check":
 			var it=item_for(arg)
-			if not it.is_empty():_confirm("scrap:"+param,"这是传世装备，确定永久分解"+nm(it.id)+"？")
+			if not it.is_empty():_confirm("scrap:"+param,"这是传世装备，确定永久回收"+label_item(it)+"？")
 		"scrap":
-			var prev=p.dust
+			if arg!=operation_uid:return
+			var old=_checkpoint(["bag","copper"])
 			var err=game.loot.salvage(p,arg)
-			_operation(err,"已分解，碎料 +%d"%(p.dust-prev))
-		"craft":
-			var it=item_for(arg)
-			if it.is_empty():return
-			if p.level<5:message("达到 5 级后开放改制")
-			elif it.rarity not in [1,2]:message("只能改制精制或稀有装备")
-			elif it.locked:message("改制前请先点击装备名称右侧的锁")
-			else:
-				gear_uid=arg
-				bag_marker=arg
-				panel="craft"
-		"reroll":
-			if p.gold<60 or p.dust<3:
-				message("需要 60 铜钱与 3 份碎料")
-				return
-			var it=item_for(gear_uid)
-			if it.is_empty():return
-			_confirm("replace:"+param,"消耗 60 铜钱和 3 份碎料，重抽第 %d 条词缀？"%(arg+1))
-		"replace":
-			var it=item_for(gear_uid)
-			if it.is_empty():return
-			var original=it.duplicate(true)
-			var err=game.loot.reroll(p,gear_uid,arg)
-			if err!="":
-				message(err)
-			elif save_game():
-				message("改制完成")
-			else:
-				it.clear()
-				it.merge(original)
-				p.gold+=60
-				p.dust+=3
-				message("存档失败，已还原装备并退还材料",5.0)
+			_finish_order(old,err,"回收铜币 +%d"%(p.copper-old.copper))
 		"claim":
 			var prev=p.bag.size()
 			var err=game.loot.claim(p)
@@ -589,18 +605,19 @@ func _other(cmd:String,arg:int,param:String) -> void:
 			var value=0
 			for group in [p.bag,p.pending]:
 				for it in group:
-					if game.loot._can_auto_salvage(it,arg):
+					if game.loot._can_auto_salvage(it,arg,p.keep):
 						count+=1
-						value+=game.loot.DUST[it.rarity]
+						value+=game.loot.price(it)
 			if count==0:
 				message("没有符合条件的未锁定装备")
 				return
 			batch_end=p.next_uid
-			_confirm("salvage_low:"+param,"分解 %d 件未锁定装备，获得 %d 份碎料？"%[count,value])
+			_confirm("salvage_low:"+param,"回收 %d 件未锁定装备，获得 %d 铜币？"%[count,value])
 		"salvage_low":
-			var prev=p.dust
+			var old=_checkpoint(["bag","pending","copper"])
 			var err=game.loot.salvage_low(p,arg,batch_end)
-			_operation(err,"批量分解完成，碎料 +%d"%(p.dust-prev))
+			_finish_order(old,err,"批量回收铜币 +%d"%(p.copper-old.copper))
+		_:_work(cmd,arg)
 
 # Generate short one-shot UI and action sound effects. The audio never feeds back into simulation.
 func _audio_init() -> void:

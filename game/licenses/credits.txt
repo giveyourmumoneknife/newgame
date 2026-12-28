@@ -11,6 +11,9 @@
 
 界面与图标
 ──────────
+V0.2 新增的 40 张分阶装备图标、16 张通货图标以及铜币、金币图标由本项目绘制。
+装备与通货等名称参考本地 honghuang-main 资料库。名称出处随游戏配表记录。
+
 Pixel UI pack
 作者为 Kenney Vleugels（Kenney），Lynn Evers 协助制作。
 本项目使用了经调色和拼接的界面底板与装饰元素。
@@ -28,9 +31,11 @@ https://creativecommons.org/publicdomain/zero/1.0/legalcode
 
 字体
 ────
+正文优先调用操作系统已安装的微软雅黑等中文字体。安装包不分发这些系统字体。
+
 Fusion Pixel Font（缝合像素字体）
 Copyright (c) 2022, TakWolf (https://takwolf.com).
-游戏界面采用简体中文等宽版，战斗飘字数字也由该字体栅格化生成。
+简体中文等宽版用于系统字体缺字时回退，战斗飘字数字也由该字体栅格化生成。
 许可为 SIL Open Font License 1.1。版权声明及许可全文见 font/OFL.txt。
 上游项目所用字库的授权说明分别随附于 ark-pixel、boutique-bitmap-7x7、
 boutique-bitmap-9x9、cubic-11、galmuri、misaki 和 miseki-bitmap 目录。

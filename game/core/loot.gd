@@ -3,27 +3,28 @@ extends RefCounted
 ## Values sent to combat are integers. For a percentage, 5 means 5%.
 
 const BAG_SIZE := 60
-const DUST := [1, 2, 5, 15]
+const PRICE_HALVES := [1, 3, 10, 40]
 const SLOTS := ["blade", "offhand", "helm", "coat", "gloves", "boots", "ring", "amulet"]
 const LEVELS := {"map.a": 5, "map.b": 12, "map.c": 20}
 const UNIQUE_IDS := ["U01", "U02", "U03", "U04", "U05", "U06", "U07", "U08", "U09", "U10"]
 const BASES := {
-	"base.blade": ["blade", "atk", 4, 9, 15],
-	"base.shield": ["offhand", "block", 4, 6, 8],
-	"base.focus": ["offhand", "spell", 8, 12, 16],
-	"base.helm": ["helm", "armor", 8, 18, 30],
-	"base.coat": ["coat", "hp", 20, 45, 75],
-	"base.gloves": ["gloves", "atk", 2, 4, 7],
-	"base.boots": ["boots", "speed", 2, 4, 6],
-	"base.ring": ["ring", "crit", 1, 2, 3],
-	"base.amulet": ["amulet", "hp", 12, 27, 45],
+	"base.blade": ["blade", "atk", 4, 9, 15, 25],
+	"base.bow": ["blade", "projectile", 12, 18, 24, 36],
+	"base.shield": ["offhand", "block", 4, 6, 8, 12],
+	"base.focus": ["offhand", "spell", 8, 12, 16, 25],
+	"base.helm": ["helm", "armor", 8, 18, 30, 55],
+	"base.coat": ["coat", "hp", 20, 45, 75, 130],
+	"base.gloves": ["gloves", "atk", 2, 4, 7, 12],
+	"base.boots": ["boots", "speed", 2, 4, 6, 10],
+	"base.ring": ["ring", "crit", 1, 2, 3, 5],
+	"base.amulet": ["amulet", "hp", 12, 27, 45, 80],
 }
 const UNIQUE_TEXT := {
 	"U01": ["毒雾化形中毒增伤 +65%", "直击增伤 −15%"],
 	"U02": ["五雷正法至多命中两人", "仅剩一敌时首击增伤 +45%"],
 	"U03": ["射日神箭每第三次增伤 +60%", "其余两次增伤 −10%"],
 	"U04": ["格挡率 +8%", "反击增伤 +35%", "干戚之舞直击增伤 −20%"],
-	"U05": ["召唤上限 +1（最多四个）", "召唤增伤 −15%"],
+	"U05": ["召唤上限 +1（含异变最多五个）", "召唤增伤 −15%"],
 	"U06": ["三头六臂第四段增伤 +80%", "前三段增伤 −10%"],
 	"U07": ["每波首次毒雾化形", "直击增伤 +50%", "毒抗 −10%"],
 	"U08": ["每20护甲近战增伤 +2%", "最多 +30%，速度 −5%"],
@@ -31,38 +32,55 @@ const UNIQUE_TEXT := {
 	"U10": ["五雷正法首击增伤 −10%", "后续跳跃增伤 +40%"],
 }
 
-# ID -> stat, inclusive T3 / T2 / T1 intervals. A side cannot roll the same ID twice.
+# Each row lists the relative weights from T8 to the best unlocked tier.
+# The original three brackets retain their old values and probabilities.
+const TIER_LEVELS := [1, 10, 20, 30, 40, 55, 70, 85]
+const TIER_WEIGHTS := [
+	[100],
+	[65,35],
+	[40,45,15],
+	[25,35,25,15],
+	[16,24,30,20,10],
+	[10,18,24,24,16,8],
+	[6,12,18,24,20,14,6],
+	[4,8,13,19,20,18,13,5],
+]
+# ID -> stat, then inclusive min/max pairs for T8, T7, ... T1.
 const AFFIXES := {
-	"P01": ["hp", 8,15, 16,29, 30,45],
-	"P02": ["atk", 1,2, 3,4, 5,7],
-	"P03": ["armor", 5,10, 11,20, 21,32],
-	"P04": ["hp_pct", 2,3, 4,5, 6,8],
-	"P05": ["atk_pct", 2,3, 4,5, 6,8],
-	"P06": ["armor_pct", 2,3, 4,5, 6,8],
-	"P07": ["physical", 4,7, 8,12, 13,18],
-	"P08": ["poison", 4,7, 8,12, 13,18],
-	"P09": ["lightning", 4,7, 8,12, 13,18],
-	"P10": ["spell", 3,5, 6,9, 10,14],
-	"P11": ["attack", 3,5, 6,9, 10,14],
-	"P12": ["minion", 3,5, 6,9, 10,14],
-	"P13": ["hit", 4,7, 8,12, 13,18],
-	"P14": ["dot", 4,7, 8,12, 13,18],
-	"P15": ["counter", 4,7, 8,12, 13,18],
-	"S01": ["crit", 1,1, 2,2, 3,3],
-	"S02": ["crit_multi", 4,6, 7,10, 11,16],
-	"S03": ["poison_res", 3,5, 6,8, 9,12],
-	"S04": ["lightning_res", 3,5, 6,8, 9,12],
-	"S05": ["block", 1,1, 2,2, 3,4],
-	"S06": ["speed", 1,2, 3,4, 5,6],
-	"S07": ["projectile", 4,7, 8,12, 13,18],
-	"S08": ["area", 4,7, 8,12, 13,18],
-	"S09": ["melee", 4,7, 8,12, 13,18],
-	"S10": ["skill.poison_arrow", 5,9, 10,16, 17,24],
-	"S11": ["skill.chain_lightning", 5,9, 10,16, 17,24],
-	"S12": ["skill.rapid_shot", 5,9, 10,16, 17,24],
-	"S13": ["skill.shield_bash", 5,9, 10,16, 17,24],
-	"S14": ["skill.summon", 5,9, 10,16, 17,24],
-	"S15": ["skill.sweep", 5,9, 10,16, 17,24],
+	"P01": ["hp", 8,15, 16,29, 30,45, 46,62, 63,80, 81,100, 101,125, 126,150],
+	"P02": ["atk", 1,2, 3,4, 5,7, 8,10, 11,13, 14,17, 18,21, 22,25],
+	"P03": ["armor", 5,10, 11,20, 21,32, 33,45, 46,60, 61,78, 79,98, 99,120],
+	"P04": ["hp_pct", 2,3, 4,5, 6,8, 9,10, 11,13, 14,16, 17,19, 20,22],
+	"P05": ["atk_pct", 2,3, 4,5, 6,8, 9,10, 11,13, 14,16, 17,19, 20,22],
+	"P06": ["armor_pct", 2,3, 4,5, 6,8, 9,10, 11,13, 14,16, 17,19, 20,22],
+	"P07": ["physical", 4,7, 8,12, 13,18, 19,24, 25,30, 31,37, 38,45, 46,55],
+	"P08": ["poison", 4,7, 8,12, 13,18, 19,24, 25,30, 31,37, 38,45, 46,55],
+	"P09": ["lightning", 4,7, 8,12, 13,18, 19,24, 25,30, 31,37, 38,45, 46,55],
+	"P10": ["spell", 3,5, 6,9, 10,14, 15,19, 20,25, 26,31, 32,38, 39,45],
+	"P11": ["attack", 3,5, 6,9, 10,14, 15,19, 20,25, 26,31, 32,38, 39,45],
+	"P12": ["minion", 3,5, 6,9, 10,14, 15,19, 20,25, 26,31, 32,38, 39,45],
+	"P13": ["hit", 4,7, 8,12, 13,18, 19,24, 25,30, 31,37, 38,45, 46,55],
+	"P14": ["dot", 4,7, 8,12, 13,18, 19,24, 25,30, 31,37, 38,45, 46,55],
+	"P15": ["counter", 4,7, 8,12, 13,18, 19,24, 25,30, 31,37, 38,45, 46,55],
+	"S01": ["crit", 1,1, 2,2, 3,3, 4,4, 5,5, 6,6, 7,7, 8,8],
+	"S02": ["crit_multi", 4,6, 7,10, 11,16, 17,22, 23,28, 29,35, 36,42, 43,50],
+	"S03": ["poison_res", 3,5, 6,8, 9,12, 13,16, 17,21, 22,26, 27,31, 32,38],
+	"S04": ["lightning_res", 3,5, 6,8, 9,12, 13,16, 17,21, 22,26, 27,31, 32,38],
+	"S05": ["block", 1,1, 2,2, 3,4, 5,5, 6,6, 7,7, 8,9, 10,11],
+	"S06": ["speed", 1,2, 3,4, 5,6, 7,8, 9,10, 11,12, 13,14, 15,16],
+	"S07": ["projectile", 4,7, 8,12, 13,18, 19,24, 25,30, 31,37, 38,45, 46,55],
+	"S08": ["area", 4,7, 8,12, 13,18, 19,24, 25,30, 31,37, 38,45, 46,55],
+	"S09": ["melee", 4,7, 8,12, 13,18, 19,24, 25,30, 31,37, 38,45, 46,55],
+	"S10": ["skill.poison_arrow", 5,9, 10,16, 17,24, 25,32, 33,40, 41,49, 50,58, 59,70],
+	"S11": ["skill.chain_lightning", 5,9, 10,16, 17,24, 25,32, 33,40, 41,49, 50,58, 59,70],
+	"S12": ["skill.rapid_shot", 5,9, 10,16, 17,24, 25,32, 33,40, 41,49, 50,58, 59,70],
+	"S13": ["skill.shield_bash", 5,9, 10,16, 17,24, 25,32, 33,40, 41,49, 50,58, 59,70],
+	"S14": ["skill.summon", 5,9, 10,16, 17,24, 25,32, 33,40, 41,49, 50,58, 59,70],
+	"S15": ["skill.sweep", 5,9, 10,16, 17,24, 25,32, 33,40, 41,49, 50,58, 59,70],
+}
+const DEFENSIVE := ["P01","P03","P04","P06","S03","S04","S05"]
+const MUTATIONS := {
+	"extra_arrow":"额外投射 +1", "extra_chain":"连锁目标 +2", "extra_unit":"召唤上限 +1",
 }
 const LABELS := {
 	"hp":"生命", "hp_pct":"生命提高", "atk":"攻击力", "atk_pct":"攻击力提高",
@@ -95,21 +113,34 @@ var maps := {}
 var tree = preload("res://core/talent_tree.gd").new()
 
 func _init() -> void:
-	var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/content.v01.json"))
-	var rules: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/rules.v01.json"))
+	var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/content.v02.json"))
+	var rules: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/rules.v02.json"))
 	maps = rules.maps
 	for row in content.entries:
 		entries[row.id] = row
+	if not entries.has("base.bow"):
+		entries["base.bow"] = {"id":"base.bow", "name":"弹弓", "role":"武器"}
 	for stage in content.stages:
 		stages[stage.id] = stage
+
+func base_level(ilvl: int) -> int:
+	if ilvl >= 40:
+		return 40
+	if ilvl >= 20:
+		return 20
+	return 12 if ilvl >= 12 else 5
+
+func first_key(base_id: String, ilvl: int) -> String:
+	var rank := base_level(ilvl)
+	return base_id if rank == 5 else "%s@%d" % [base_id, rank]
 
 func _new_item(item_id: String, uid: int, ilvl: int, rarity: int) -> Dictionary:
 	var base_id: String = entries[item_id].get("base_id", item_id)
 	var data: Array = BASES[base_id]
-	var tier := 2 if ilvl == 5 else (3 if ilvl == 12 else 4)
+	var tier := 2 + [5,12,20,40].find(base_level(ilvl))
 	return {"uid":uid, "id":item_id, "base_id":base_id, "slot":data[0], "rarity":rarity,
 		"ilvl":ilvl, "implicit":{"stat":data[1], "value":data[tier]}, "locked":false,
-		"affixes":[], "salvaged":false, "rerolls":0}
+		"affixes":[], "salvaged":false, "rerolls":0, "mutated":false, "mutation":""}
 
 func starter(p: Dictionary) -> void:
 	if p.seen.has("base.blade") or p.gear.has("blade"):
@@ -145,38 +176,83 @@ func unique_chance(map_id: String, item_id: String) -> float:
 	var weight := 3 if item_id in featured else 1
 	return float(maps[map_id].weights[3]) / 10000.0 * weight / (10 + 2 * featured.size())
 
-func _affix(rng: RandomNumberGenerator, ilvl: int, side: String, current: Array) -> Dictionary:
-	var pool: Array[String] = []
-	for i in range(1, 16):
-		pool.append(side + "%02d" % i)
-	for mod in current:
-		pool.erase(mod.id)
-	var key := pool[rng.randi_range(0, pool.size() - 1)]
-	var tier := 3
-	if ilvl >= 12:
-		var r := rng.randi_range(0, 9999)
-		if ilvl == 12:
-			tier = 3 if r < 6500 else 2
-		else:
-			tier = 3 if r < 4000 else (2 if r < 8500 else 1)
-	var definition: Array = AFFIXES[key]
-	var idx := 1 + 2 * (3 - tier)
-	var value := rng.randi_range(int(definition[idx]), int(definition[idx + 1]))
-	return {"id":key, "tier":tier, "value":value}
+func best_tier(ilvl: int) -> int:
+	for i in range(TIER_LEVELS.size() - 1, -1, -1):
+		if ilvl >= int(TIER_LEVELS[i]):
+			return 8 - i
+	return 8
 
-func _drop_item(map_id: String, uid: int, rng: RandomNumberGenerator) -> Dictionary:
+func _roll_tier(rng: RandomNumberGenerator, ilvl: int) -> int:
+	var weights: Array = TIER_WEIGHTS[8 - best_tier(ilvl)]
+	var draw := rng.randi_range(0, 99)
+	for i in weights.size():
+		draw -= int(weights[i])
+		if draw < 0:
+			return 8 - i
+	return 8
+
+func roll_value(rng: RandomNumberGenerator, key: String, tier: int) -> int:
+	var definition: Array = AFFIXES[key]
+	var idx := 1 + 2 * (8 - tier)
+	return rng.randi_range(int(definition[idx]), int(definition[idx + 1]))
+
+# Category -1 includes all, 0 offensive, 1 defensive, 2 skill-specific.
+# A replacement frees one slot but deliberately keeps the old ID excluded.
+func affix_pool(item: Dictionary, category: int = -1, replace_index: int = -1) -> Array[String]:
+	var pool: Array[String] = []
+	var cap := 1 if int(item.rarity) == 1 else 3
+	var left := {"P":cap, "S":cap}
+	var taken := {}
+	var side := ""
+	for i in item.affixes.size():
+		var key: String = item.affixes[i].id
+		taken[key] = true
+		if i == replace_index:
+			side = key.left(1)
+		else:
+			left[key.left(1)] -= 1
+	for key in AFFIXES:
+		if taken.has(key) or left[key.left(1)] <= 0 or (side != "" and not key.begins_with(side)):
+			continue
+		if category != -1:
+			var group := 1 if key in DEFENSIVE else (2 if AFFIXES[key][0].begins_with("skill.") else 0)
+			if group != category:
+				continue
+		pool.append(key)
+	return pool
+
+func make_affix(rng: RandomNumberGenerator, ilvl: int, pool: Array[String]) -> Dictionary:
+	var key: String = pool[rng.randi_range(0, pool.size() - 1)]
+	var tier := _roll_tier(rng, ilvl)
+	return {"id":key, "tier":tier, "value":roll_value(rng, key, tier), "fixed":false, "guard":false}
+
+func fill_affixes(item: Dictionary, rng: RandomNumberGenerator, target: int) -> void:
+	while item.affixes.size() < target:
+		var pool := affix_pool(item)
+		if pool.is_empty():
+			break
+		item.affixes.append(make_affix(rng, int(item.ilvl), pool))
+
+func _drop_item(map_id: String, uid: int, rng: RandomNumberGenerator, tier: int = 0) -> Dictionary:
 	var rarity := _quality(map_id, rng.randi_range(0, 9999))
-	var ilvl: int = LEVELS[map_id]
+	var ilvl := mini(100, int(LEVELS[map_id]) + clampi(tier, 0, 10) * 8)
 	if rarity == 3:
 		return _new_item(_pick_unique(map_id, rng), uid, ilvl, rarity)
-	var base_key: String = SLOTS[rng.randi_range(0, 7)]
+	var base_key: String = SLOTS[rng.randi_range(0, SLOTS.size() - 1)]
 	if base_key == "offhand":
 		base_key = "shield" if rng.randi_range(0, 1) == 0 else "focus"
+	elif base_key == "blade" and rng.randi_range(0, 1) == 1:
+		base_key = "bow"
 	var item := _new_item("base." + base_key, uid, ilvl, rarity)
-	for side in ["P", "S"]:
-		for i in range(rarity):
-			item.affixes.append(_affix(rng, ilvl, side, item.affixes))
+	if rarity == 1:
+		fill_affixes(item, rng, rng.randi_range(1, 2))
+	elif rarity == 2:
+		fill_affixes(item, rng, rng.randi_range(3, 6))
 	return item
+
+func price(item: Dictionary) -> int:
+	var rarity := clampi(int(item.get("rarity", 0)), 0, 3)
+	return maxi(1, (int(item.get("ilvl", 1)) * int(PRICE_HALVES[rarity])) >> 1)
 
 func roll(p: Dictionary, map_id: String) -> Array:
 	var drops := []
@@ -187,14 +263,15 @@ func roll(p: Dictionary, map_id: String) -> Array:
 	# Advance the map stream once per win. Rerolls never consume its seed.
 	p.loot_seed = (int(p.loot_seed) + 2654435769) & 0xffffffff
 	for i in range(int(maps[map_id].items)):
-		var item := _drop_item(map_id, int(p.next_uid), rng)
+		var item := _drop_item(map_id, int(p.next_uid), rng, int(p.get("tier", 0)))
 		p.next_uid = int(p.next_uid) + 1
-		if not p.seen.has(item.base_id):
+		var first := first_key(item.base_id, item.ilvl)
+		if not p.seen.has(first):
 			item.locked = true
-			p.seen[item.base_id] = true
-		if _can_auto_salvage(item, int(p.filter)):
+			p.seen[first] = true
+		if _can_auto_salvage(item, int(p.filter), p.get("keep", {})):
 			item.salvaged = true
-			p.dust = int(p.dust) + int(DUST[item.rarity])
+			p.copper = int(p.get("copper", 0)) + price(item)
 		elif p.bag.size() < BAG_SIZE:
 			p.bag.append(item)
 		else:
@@ -223,9 +300,22 @@ func _known_item(item: Dictionary) -> bool:
 		return false
 	if not item.implicit.has("value") or not item.get("affixes") is Array:
 		return false
+	if int(item.get("ilvl", 0)) < 1 or int(item.ilvl) > 100 or item.get("salvaged", false):
+		return false
+	var used := {}
+	var remaining := {"P":0, "S":0}
+	if rarity in [1, 2]:
+		remaining = {"P":1 if rarity == 1 else 3, "S":1 if rarity == 1 else 3}
 	for affix in item.affixes:
 		if not affix is Dictionary or not AFFIXES.has(affix.get("id", "")):
 			return false
+		var side: String = affix.id.left(1)
+		if used.has(affix.id) or remaining[side] <= 0 or not affix.has("value"):
+			return false
+		if int(affix.get("tier", 0)) < 1 or int(affix.tier) > 8:
+			return false
+		used[affix.id] = true
+		remaining[side] -= 1
 	return true
 
 func equip(p: Dictionary, uid: int) -> String:
@@ -266,65 +356,55 @@ func salvage(p: Dictionary, uid: int) -> String:
 	# Only the explicit, user-confirmed command accepts a unique.
 	var i := _find(p.bag, uid)
 	if i < 0:
-		return "只可分解背包内的装备"
+		return "只可出售背包内的装备"
 	var item: Dictionary = p.bag[i]
-	if item.locked:
+	if item.get("locked", true):
 		return "装备已锁定，请先解锁"
 	if not _known_item(item):
 		return "未知装备已保留"
 	p.bag.remove_at(i)
-	p.dust = int(p.dust) + int(DUST[int(item.rarity)])
+	p.copper = int(p.get("copper", 0)) + price(item)
 	return ""
 
-func _can_auto_salvage(item: Dictionary, limit: int) -> bool:
-	return (limit >= 1 and limit <= 3 and not item.get("locked", true)
-		and int(item.get("rarity", 3)) < limit and _known_item(item))
+func _can_auto_salvage(item: Dictionary, limit: int, keep: Dictionary = {}) -> bool:
+	if limit < 1 or limit > 3 or item.get("locked", true) or item.get("mutated", false):
+		return false
+	if int(item.get("rarity", 3)) >= limit or not _known_item(item):
+		return false
+	var high := int(keep.get("high", 0))
+	var white := int(keep.get("white", 0))
+	if (high > 0 and item.ilvl >= high) or (item.rarity == 0 and white > 0 and item.ilvl >= white):
+		return false
+	var crit := false
+	var speed := false
+	for mod in item.affixes:
+		if mod.get("fixed", false) or mod.get("guard", false):
+			return false
+		if keep.get("good", false) and int(mod.tier) <= 2:
+			return false
+		if keep.get("summon", false) and mod.id in ["P12", "S14"]:
+			return false
+		crit = crit or mod.id == "S01"
+		speed = speed or mod.id == "S06"
+	return not (keep.get("bow", false) and item.base_id == "base.bow" and crit and speed)
 
 func salvage_low(p: Dictionary, limit: int, before_uid: int = -1) -> String:
 	if limit < 1 or limit > 3:
-		return "请选择要分解的品质"
+		return "请选择要出售的品质"
 	var gained := 0
 	for store in ["bag", "pending"]:
 		var kept := []
 		for item in p[store]:
-			# Exclude any rewards collected while the confirmation dialog was open.
-			if (before_uid < 0 or item.uid < before_uid) and _can_auto_salvage(item, limit):
-				gained += int(DUST[int(item.rarity)])
+			# Exclude rewards collected while the confirmation dialog was open.
+			if (before_uid < 0 or item.uid < before_uid) and _can_auto_salvage(item, limit, p.get("keep", {})):
+				gained += price(item)
 			else:
 				kept.append(item)
 		if kept.size() != p[store].size():
 			p[store] = kept
 	if gained == 0:
 		return "没有符合条件的未锁定装备"
-	p.dust = int(p.dust) + gained
-	return ""
-
-func reroll(p: Dictionary, uid: int, index: int) -> String:
-	if int(p.level) < 5:
-		return "达到 5 级后开放改制"
-	var i := _find(p.bag, uid)
-	if i < 0:
-		return "请先将装备放入背包"
-	var item: Dictionary = p.bag[i]
-	if item.locked:
-		return "装备已锁定，请先解锁"
-	if not _known_item(item) or int(item.rarity) not in [1, 2]:
-		return "只能改制精制或稀有装备"
-	if index < 0 or index >= item.affixes.size():
-		return "请选择要改制的词缀"
-	if int(p.gold) < 60 or int(p.dust) < 3:
-		return "需要 60 铜钱与 3 份碎料"
-	var old_id: String = item.affixes[index].id
-	if not AFFIXES.has(old_id):
-		return "该词缀暂不支持改制"
-	var rng := RandomNumberGenerator.new()
-	var serial := int(item.get("rerolls", 0)) + 1
-	rng.seed = ("%s/%d/%d/%d" % [p.get("profile_id", ""), uid, serial, index]).hash()
-	var next := _affix(rng, int(item.ilvl), old_id.left(1), item.affixes)
-	item.affixes[index] = next
-	item.rerolls = serial
-	p.gold = int(p.gold) - 60
-	p.dust = int(p.dust) - 3
+	p.copper = int(p.get("copper", 0)) + gained
 	return ""
 
 func claim(p: Dictionary) -> String:
@@ -355,19 +435,24 @@ func describe(item: Dictionary) -> Array[String]:
 			result.append("未知词缀")
 			continue
 		var stat: String = AFFIXES[mod.id][0]
-		result.append("T%d %s" % [int(mod.tier), stat_text(stat, int(mod.value))])
+		var tag := "固 " if mod.get("fixed", false) else ("护 " if mod.get("guard", false) else "")
+		result.append("%sT%d %s" % [tag, int(mod.tier), stat_text(stat, int(mod.value))])
 	for line in UNIQUE_TEXT.get(item.id, []):
 		result.append(line)
+	if item.get("mutated", false):
+		result.append("异变·" + str(item.get("mutation", "已封闭")))
 	return result
 
 func _add(st: Dictionary, stat: String, amount: int) -> void:
 	st[stat] = int(st.get(stat, 0)) + amount
 
 func stats(p: Dictionary) -> Dictionary:
-	var n := clampi(int(p.level), 1, 20) - 1
+	var n := clampi(int(p.level), 1, 35) - 1
 	var st := {
 		"hp":200 + 30*n, "atk":20 + 4*n, "armor":30 + 5*n,
 		"crit":5, "crit_multi":150, "block":5, "speed":0, "poison_res":0, "lightning_res":0,
+		"tier":clampi(int(p.get("tier", 0)), 0, 10),
+		"extra_arrow":0, "extra_chain":0, "extra_unit":0,
 		"skills":p.skills.duplicate(), "supports":p.supports.duplicate(true),
 		"pet":p.pet, "cores":[], "uniques":[], "mods":p.mods.duplicate()
 	}
@@ -397,6 +482,9 @@ func stats(p: Dictionary) -> Dictionary:
 		if not _known_item(item):
 			continue
 		_add(st, item.implicit.stat, int(item.implicit.value))
+		var extra: String = item.get("mutation_stat", "")
+		if item.get("mutated", false) and MUTATIONS.has(extra):
+			_add(st, extra, 1)
 		for mod in item.affixes:
 			if AFFIXES.has(mod.id):
 				_add(st, AFFIXES[mod.id][0], int(mod.value))

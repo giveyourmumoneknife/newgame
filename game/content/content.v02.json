@@ -1,0 +1,692 @@
+{
+  "version": "0.2",
+  "entries": [
+    {
+      "id": "map.a",
+      "name": "东海龙宫",
+      "source": "人物/白素贞.md"
+    },
+    {
+      "id": "map.b",
+      "name": "梅山",
+      "source": "人物/梅山七怪.md"
+    },
+    {
+      "id": "map.c",
+      "name": "车迟国",
+      "source": "人物/车迟国三妖.md"
+    },
+    {
+      "id": "enemy.n1",
+      "name": "虾兵",
+      "source": "地祇/龙王体系.md",
+      "role": "近战"
+    },
+    {
+      "id": "enemy.n2",
+      "name": "蟹将",
+      "source": "地祇/龙王体系.md",
+      "role": "远程"
+    },
+    {
+      "id": "enemy.n3",
+      "name": "野猪精",
+      "source": "人物/梅山七怪.md",
+      "role": "近战"
+    },
+    {
+      "id": "enemy.n4",
+      "name": "长蛇精",
+      "source": "人物/梅山七怪.md",
+      "role": "远程"
+    },
+    {
+      "id": "enemy.n5",
+      "name": "鹿精",
+      "source": "人物/车迟国三妖.md",
+      "role": "远程"
+    },
+    {
+      "id": "enemy.n6",
+      "name": "羊精",
+      "source": "人物/车迟国三妖.md",
+      "role": "近战"
+    },
+    {
+      "id": "boss.b",
+      "name": "袁洪",
+      "source": "人物/袁洪.md",
+      "casts": [
+        "cast.b.light",
+        "cast.b.heavy"
+      ]
+    },
+    {
+      "id": "boss.c",
+      "name": "虎力大仙",
+      "source": "人物/车迟国三妖.md",
+      "casts": [
+        "cast.c.light",
+        "cast.c.heavy"
+      ]
+    },
+    {
+      "id": "cast.b.light",
+      "name": "棍法",
+      "source": "人物/袁洪.md"
+    },
+    {
+      "id": "cast.b.heavy",
+      "name": "八九玄功",
+      "source": "人物/袁洪.md"
+    },
+    {
+      "id": "cast.c.light",
+      "name": "祈雨",
+      "source": "人物/车迟国三妖.md"
+    },
+    {
+      "id": "cast.c.heavy",
+      "name": "五雷法",
+      "source": "人物/车迟国三妖.md"
+    },
+    {
+      "id": "skill.poison_arrow",
+      "name": "毒雾化形",
+      "source": "人物/梅山七怪.md",
+      "role": "范围毒伤"
+    },
+    {
+      "id": "skill.chain_lightning",
+      "name": "五雷正法",
+      "source": "神通/各家神通.md",
+      "role": "连锁雷伤"
+    },
+    {
+      "id": "skill.rapid_shot",
+      "name": "射日神箭",
+      "source": "人物/后羿.md",
+      "role": "三段连射"
+    },
+    {
+      "id": "skill.shield_bash",
+      "name": "干戚之舞",
+      "source": "人物/刑天.md",
+      "role": "近战护盾"
+    },
+    {
+      "id": "skill.summon",
+      "name": "撒豆成兵",
+      "source": "神通/天罡三十六法.md",
+      "role": "召唤"
+    },
+    {
+      "id": "skill.sweep",
+      "name": "三头六臂",
+      "source": "人物/哪吒.md",
+      "role": "近战群攻"
+    },
+    {
+      "id": "support.venom",
+      "name": "瘟毒",
+      "source": "人物/吕岳.md",
+      "role": "中毒"
+    },
+    {
+      "id": "support.spread",
+      "name": "布雾",
+      "source": "神通/地煞七十二术.md",
+      "role": "扩散"
+    },
+    {
+      "id": "support.chain",
+      "name": "分身",
+      "source": "神通/地煞七十二术.md",
+      "role": "增加目标"
+    },
+    {
+      "id": "support.overload",
+      "name": "大力",
+      "source": "神通/地煞七十二术.md",
+      "role": "首击强化"
+    },
+    {
+      "id": "support.quick",
+      "name": "神行",
+      "source": "神通/地煞七十二术.md",
+      "role": "加速"
+    },
+    {
+      "id": "support.precision",
+      "name": "追魂",
+      "source": "神通/地煞七十二术.md",
+      "role": "暴击"
+    },
+    {
+      "id": "support.rebound",
+      "name": "寄杖",
+      "source": "神通/地煞七十二术.md",
+      "role": "反击"
+    },
+    {
+      "id": "support.guard",
+      "name": "护体",
+      "source": "人物/广成子.md",
+      "role": "格挡"
+    },
+    {
+      "id": "support.extra_unit",
+      "name": "身外化身",
+      "source": "神通/天罡地煞详解.md",
+      "role": "增加数量"
+    },
+    {
+      "id": "support.haste",
+      "name": "御风",
+      "source": "神通/地煞七十二术.md",
+      "role": "缩短间隔"
+    },
+    {
+      "id": "support.focus",
+      "name": "透石",
+      "source": "神通/地煞七十二术.md",
+      "role": "集中"
+    },
+    {
+      "id": "support.recover",
+      "name": "天妖吞元",
+      "source": "神通/各家神通.md",
+      "role": "吸取"
+    },
+    {
+      "id": "K01",
+      "name": "瘟癀阵",
+      "source": "人物/吕岳.md",
+      "role": "持续毒伤"
+    },
+    {
+      "id": "K02",
+      "name": "神霄雷法",
+      "source": "功法/道门与佛门.md",
+      "role": "连锁"
+    },
+    {
+      "id": "K03",
+      "name": "弓之大道",
+      "source": "宇宙/三千大道.md",
+      "role": "暴击"
+    },
+    {
+      "id": "K04",
+      "name": "金刚不坏体",
+      "source": "功法/道门与佛门.md",
+      "role": "格挡反击"
+    },
+    {
+      "id": "K05",
+      "name": "聚兽",
+      "source": "神通/地煞七十二术.md",
+      "role": "召唤"
+    },
+    {
+      "id": "K06",
+      "name": "法天象地",
+      "source": "人物/孙悟空.md",
+      "role": "近身"
+    },
+    {
+      "id": "assist.a",
+      "name": "哮天犬",
+      "source": "灵兽神兽/坐骑谱.md",
+      "role": "暴击追击"
+    },
+    {
+      "id": "assist.b",
+      "name": "花狐貂",
+      "source": "人物/魔家四将.md",
+      "role": "群体毒伤"
+    },
+    {
+      "id": "assist.c",
+      "name": "白鹿",
+      "source": "人物/白鹿精.md",
+      "role": "低血治疗"
+    },
+    {
+      "id": "base.blade",
+      "name": "松枝木剑",
+      "source": "法宝/十二金仙法宝.md",
+      "role": "武器"
+    },
+    {
+      "id": "base.shield",
+      "name": "混元伞",
+      "source": "法宝/后天灵宝详录.md",
+      "role": "防御副手"
+    },
+    {
+      "id": "base.focus",
+      "name": "照妖鉴",
+      "source": "法宝/后天灵宝详录.md",
+      "role": "术法副手"
+    },
+    {
+      "id": "base.helm",
+      "name": "紧箍",
+      "source": "人物/孙悟空.md",
+      "role": "头部"
+    },
+    {
+      "id": "base.coat",
+      "name": "八卦仙衣",
+      "source": "人物/广成子.md",
+      "role": "胸部"
+    },
+    {
+      "id": "base.gloves",
+      "name": "混天绫",
+      "source": "人物/哪吒.md",
+      "role": "手部"
+    },
+    {
+      "id": "base.boots",
+      "name": "风火轮",
+      "source": "人物/哪吒.md",
+      "role": "脚部"
+    },
+    {
+      "id": "base.ring",
+      "name": "乾坤圈",
+      "source": "人物/哪吒.md",
+      "role": "法环"
+    },
+    {
+      "id": "base.amulet",
+      "name": "定风珠",
+      "source": "法宝/后天灵宝详录.md",
+      "role": "宝珠"
+    },
+    {
+      "id": "U01",
+      "name": "瘟癀阵图",
+      "source": "人物/吕岳.md",
+      "role": "术法副手",
+      "base_id": "base.focus"
+    },
+    {
+      "id": "U02",
+      "name": "定海珠",
+      "source": "法宝/后天灵宝详录.md",
+      "role": "宝珠",
+      "base_id": "base.amulet"
+    },
+    {
+      "id": "U03",
+      "name": "乾坤弓",
+      "source": "法宝/后天灵宝详录.md",
+      "role": "武器",
+      "base_id": "base.blade"
+    },
+    {
+      "id": "U04",
+      "name": "刑天盾",
+      "source": "人物/刑天.md",
+      "role": "防御副手",
+      "base_id": "base.shield"
+    },
+    {
+      "id": "U05",
+      "name": "招妖幡",
+      "source": "人物/女娲.md",
+      "role": "术法副手",
+      "base_id": "base.focus"
+    },
+    {
+      "id": "U06",
+      "name": "如意金箍棒",
+      "source": "法宝/兵器谱.md",
+      "role": "武器",
+      "base_id": "base.blade"
+    },
+    {
+      "id": "U07",
+      "name": "金刚琢",
+      "source": "法宝/先天至宝与先天灵宝.md",
+      "role": "法环",
+      "base_id": "base.ring"
+    },
+    {
+      "id": "U08",
+      "name": "凤翅紫金冠",
+      "source": "人物/孙悟空.md",
+      "role": "头部",
+      "base_id": "base.helm"
+    },
+    {
+      "id": "U09",
+      "name": "锁子黄金甲",
+      "source": "人物/孙悟空.md",
+      "role": "胸部",
+      "base_id": "base.coat"
+    },
+    {
+      "id": "U10",
+      "name": "藕丝步云履",
+      "source": "人物/孙悟空.md",
+      "role": "脚部",
+      "base_id": "base.boots"
+    },
+    {
+      "id": "B01",
+      "name": "百眼魔君",
+      "source": "人物/蜘蛛精.md",
+      "version": "0.2",
+      "role": "首领"
+    },
+    {
+      "id": "B02",
+      "name": "牛魔王",
+      "source": "人物/牛魔王.md",
+      "version": "0.2",
+      "role": "首领"
+    },
+    {
+      "id": "R01",
+      "name": "掌握五雷",
+      "source": "神通/天罡三十六法.md",
+      "version": "0.2",
+      "role": "雷击"
+    },
+    {
+      "id": "R02",
+      "name": "蜈蚣毒气",
+      "source": "人物/梅山七怪.md",
+      "version": "0.2",
+      "role": "毒伤"
+    },
+    {
+      "id": "R03",
+      "name": "飞砂走石",
+      "source": "神通/天罡三十六法.md",
+      "version": "0.2",
+      "role": "物理"
+    },
+    {
+      "id": "E01",
+      "name": "万仙阵",
+      "source": "阵法/万仙与九曲黄河.md",
+      "version": "0.2",
+      "role": "增援"
+    },
+    {
+      "id": "E02",
+      "name": "十绝阵",
+      "source": "阵法/总览.md",
+      "version": "0.2",
+      "role": "限时目标"
+    },
+    {
+      "id": "E03",
+      "name": "九曲黄河阵",
+      "source": "阵法/万仙与九曲黄河.md",
+      "version": "0.2",
+      "role": "周期易伤"
+    },
+    {
+      "id": "base.bow",
+      "role": "武器",
+      "name": "弹弓",
+      "source": "地祇/生育神与妇幼神.md"
+    }
+  ],
+  "stages": [
+    {
+      "id": "map.a",
+      "waves": [
+        [
+          "enemy.n1",
+          "enemy.n1",
+          "enemy.n1",
+          "enemy.n2",
+          "enemy.n2"
+        ],
+        [
+          "enemy.n1",
+          "enemy.n1",
+          "enemy.n1",
+          "enemy.n1",
+          "enemy.n2",
+          "enemy.n2"
+        ],
+        [
+          "enemy.n1",
+          "enemy.n1",
+          "enemy.n1",
+          "enemy.n1",
+          "enemy.n2",
+          "enemy.n2"
+        ],
+        [
+          "enemy.n1",
+          "enemy.n1",
+          "enemy.n1",
+          "enemy.n1",
+          "enemy.n1",
+          "enemy.n2",
+          "enemy.n2"
+        ],
+        [
+          "enemy.n1",
+          "enemy.n1",
+          "enemy.n1",
+          "enemy.n1",
+          "enemy.n1",
+          "enemy.n2",
+          "enemy.n2",
+          "enemy.n2"
+        ]
+      ],
+      "boss": null,
+      "featured": [
+        "U01",
+        "U03",
+        "U07"
+      ]
+    },
+    {
+      "id": "map.b",
+      "waves": [
+        [
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n4",
+          "enemy.n4",
+          "enemy.n4"
+        ],
+        [
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n4",
+          "enemy.n4",
+          "enemy.n4"
+        ],
+        [
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n4",
+          "enemy.n4",
+          "enemy.n4"
+        ],
+        [
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n4",
+          "enemy.n4",
+          "enemy.n4",
+          "enemy.n4"
+        ],
+        [
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n4",
+          "enemy.n4",
+          "enemy.n4",
+          "enemy.n4"
+        ],
+        [
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n3",
+          "enemy.n4",
+          "enemy.n4",
+          "enemy.n4",
+          "enemy.n4"
+        ]
+      ],
+      "boss": "boss.b",
+      "featured": [
+        "U04",
+        "U06",
+        "U08"
+      ]
+    },
+    {
+      "id": "map.c",
+      "waves": [
+        [
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5"
+        ],
+        [
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5"
+        ],
+        [
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5"
+        ],
+        [
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5"
+        ],
+        [
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5"
+        ],
+        [
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5"
+        ],
+        [
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n6",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5",
+          "enemy.n5"
+        ]
+      ],
+      "boss": "boss.c",
+      "featured": [
+        "U02",
+        "U05",
+        "U09",
+        "U10"
+      ]
+    }
+  ]
+}

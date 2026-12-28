@@ -6,7 +6,7 @@ func draw_panel() -> void:
 		"timeline":draw_timeline()
 		"atlas":draw_atlas()
 		"plans":draw_plans()
-	if panel in ["skill","role","talent","pet","manage","craft","report","plans","compare","map","atlas","timeline","settings"]:
+	if panel in ["skill","role","talent","pet","manage","craft","report","plans","compare","map","atlas","timeline","settings","vault","materials","auto_forge","search","targets","protect","rewards","map_forge"]:
 		var banner="暂停中" if p.paused else (MODES[p.mode]+"中" if p.mode>0 else "战斗中")
 		btn(380,776,179,46,banner+"  "+str(p.speed)+"×","pause",0,20,"空格  暂停或继续")
 		if not b.cast.is_empty():

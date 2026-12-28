@@ -10,7 +10,10 @@ const SUPPORTS = [
 	"support.spread","support.overload","support.haste","support.recover"
 ]
 const VALID = [[0],[1],[0,1,2,3,4,5],[3],[0],[0,2,5],[4],[1,5],[1],[3],[4],[0,2,5]]
-const EXTRA_NAMES = {"counter":"反击","dot":"中毒","minion":"召唤单位","":"空位"}
+const EXTRA_NAMES = {"counter":"反击","dot":"中毒","minion":"召唤单位","wave":"波间休整","":"空位"}
+const LEVEL_CAP = 35
+var economy = preload("res://core/economy.gd").new()
+var forge = preload("res://core/forge.gd").new(economy.list)
 var loot = preload("res://core/loot.gd").new()
 var sim = preload("res://core/combat.gd").new()
 var p := {}
@@ -27,7 +30,7 @@ func title(id) -> String:
 
 func create(preset: int, pet: int, run_seed: int) -> void:
 	p = {
-		"preset":preset, "level":1, "xp":0, "gold":0, "dust":0,"plans":[{}, {}, {}],
+		"preset":preset, "level":1, "xp":0, "gold":0, "plans":[{}, {}, {}],
 		"profile_id":str(run_seed),
 		"gear":{}, "bag":[], "pending":[], "next_uid":1, "seen":{}, "filter":0,
 		"loot_seed":run_seed & 0xffffffff, "combat_seed":run_seed & 0x7fffffff,
@@ -38,17 +41,30 @@ func create(preset: int, pet: int, run_seed: int) -> void:
 		"rest":0, "stop":false, "history":[], "drops":[], "revision":1, "tutorial":false,
 		"tries":-1, "runs":0, "play_ticks":0, "earned_xp":0, "earned_gold":0, "found":0
 	}
+	economy.initialize(p)
 	loot.starter(p)
 	start()
 	first_clear = false
 
+func upgrade(old_p:Dictionary,old_b:Dictionary) -> void:
+	p=old_p
+	economy.migrate(p)
+	p.paused=true
+	p.stop=false
+	p.rest=0
+	if old_b.get("result","")=="":
+		p.runs=maxi(0,p.runs-1)
+	start()
+
+func threshold(level:int) -> int:
+	return 20+12*level+maxi(0,level-5)*maxi(0,level-5)*3
+
 func add_xp(xp: int) -> void:
-	p.xp += xp
-	while p.level < 20 and p.xp >= 20 + 12*p.level:
-		p.xp -= 20 + 12*p.level
-		p.level += 1
-	if p.level >= 20:
-		p.xp = 0
+	p.xp+=xp
+	while p.level<LEVEL_CAP and p.xp>=threshold(p.level):
+		p.xp-=threshold(p.level)
+		p.level+=1
+	if p.level>=LEVEL_CAP:p.xp=0
 
 func points() -> int:
 	return p.level-1-loot.tree.count(p)
@@ -122,15 +138,27 @@ func start() -> void:
 	manual = false
 	p.rest = 0
 	p.combat_seed = (int(p.combat_seed) * 48271 + 83) % 2147483647
-	b = sim.start(loot.stages[MAPS[p.stage]],loot.stats(p),p.combat_seed)
+	var stats=loot.stats(p)
+	stats.tier=p.tier
+	var map_bill=economy.annotate_map(p,stats,p.combat_seed)
+	b=sim.start(loot.stages[MAPS[p.stage]],stats,p.combat_seed)
+	b.bill=map_bill
+	b.keep=p.keep.duplicate()
+	b.auto_stop=p.auto_stop
+	if not map_bill.reason.is_empty():note=map_bill.reason
 	b.revision = p.revision
 	b.filter = p.filter
 	p.runs += 1
 	dirty = true
 
-func depart(stage: int, mods: Array, mode: int, attempts: int = -1) -> void:
+func depart(stage: int, mods: Array, mode: int, attempts: int = -1, tier:int=0, recipe:int=0, uses:int=0, gold_floor:int=0, unit_floor:int=0) -> void:
 	if stage < 0 or stage > mini(p.cleared,2):
 		return
+	p.tier=clampi(tier,0,economy.tier_cap(p,stage))
+	p.recipe=clampi(recipe,0,2) if stage<p.cleared else 0
+	p.recipe_uses=maxi(0,uses)
+	p.reserve_gold=maxi(0,gold_floor)
+	p.reserve_units=maxi(0,unit_floor)
 	p.stage = stage
 	p.mods = mods.duplicate()
 	p.mode = mode
@@ -163,27 +191,43 @@ func _settle(silent: bool) -> void:
 	var xp := 0
 	var gold := 0
 	var items := []
-	var old_level: int = p.level
+	var old_level:int=p.level
+	var goods={}
+	var copper=0
+	var returned=0
 	if won:
-		p.wins[idx] += 1
-		p.streak = 0
-		var spec: Dictionary = loot.maps[id]
-		xp = int(spec.xp)
-		gold = int(spec.gold * (1.0 + 0.25*b.stats.mods.size()))
-		p.gold += gold
-		p.earned_gold += gold
-		var old_points := total_xp()
-		add_xp(xp)
-		p.earned_xp += total_xp() - old_points
-		var future_filter = p.filter
-		p.filter = b.filter
-		items = loot.roll(p,id)
-		p.filter = future_filter
-		p.found += items.size()
+		p.wins[idx]+=1
+		p.beaten[idx]=maxi(p.beaten[idx],p.tier)
+		p.streak=0
+		var payment=economy.rewards(loot,idx,p.tier,b.stats.mods.size())
+		var before_gold=p.gold
+		p.gold+=payment.gold
+		p.earned_gold+=payment.gold
+		copper=payment.copper
+		p.gross_copper+=copper
+		p.copper+=copper
+		economy.reward(p,goods,b.bill.quality,p.cleared==idx)
+		gold=p.gold-before_gold
+		var old_points=total_xp()
+		add_xp(payment.xp)
+		xp=total_xp()-old_points
+		p.earned_xp+=xp
+		var future_filter=p.filter
+		var future_keep=p.keep
+		p.filter=b.filter
+		p.keep=b.keep
+		var before_sale=p.copper
+		items=loot.roll(p,id)
+		returned=p.copper-before_sale
+		p.recycle_total+=returned
+		p.filter=future_filter
+		p.keep=future_keep
+		p.found+=items.size()
 		for item in items:
-			p.drops.push_front([p.runs,id,item.id,item.rarity,item.salvaged])
-			if p.drops.size() > 60:
-				p.drops.pop_back()
+			p.drops.push_front([p.runs,id,item.id,item.rarity,item.salvaged,economy.item_name(loot,item),item.ilvl])
+			if p.drops.size()>60:p.drops.pop_back()
+		if b.get("auto_stop",false) and items.any(func(it):return it.rarity==3):
+			p.stop=true
 		if p.cleared == idx:
 			p.cleared += 1
 			if idx == 0:
@@ -197,7 +241,8 @@ func _settle(silent: bool) -> void:
 		if p.revision == b.revision:
 			p.streak += 1
 	var row = {"run":p.runs, "stage":idx, "result":b.result, "tick":b.tick, "damage":b.damage.duplicate(),
-		"gold":gold,"xp":xp, "hp":b.hp, "hits":b.hits,"taken":b.taken,"blocks":b.blocks, "interrupts":b.interrupts,
+		"gold":gold,"xp":xp,"copper":copper,"sales":returned,"tier":p.tier,"goods":goods,"bill":b.bill,
+		"names":items.map(func(it):return economy.item_name(loot,it)), "hp":b.hp, "hits":b.hits,"taken":b.taken,"blocks":b.blocks, "interrupts":b.interrupts,
 		"hit":b.last_hit.duplicate(true),"mods":b.stats.mods.duplicate(),"skills":b.stats.skills.duplicate(),
 		"pet":b.stats.pet, "level":old_level, "items":items.map(func(it): return it.id),
 		"avoided":b.dodged_casts.duplicate(true),"healed":b.healed,"absorbed":b.absorbed,
@@ -211,13 +256,15 @@ func _settle(silent: bool) -> void:
 		p.history.pop_back()
 	p.rest = 40 if won else 100
 	if not silent:
-		note = "通关  +%d 经验  +%d 铜钱" % [xp,gold] if won else ("战斗超时" if b.result=="timeout" else "战败  请查看战报调整装备")
+		note = "通关  +%d 经验  +%d 金币" % [xp,gold] if won else ("战斗超时" if b.result=="timeout" else "战败  请查看战报调整装备")
 		if old_level != p.level:
 			note += "    升至 %d 级" % p.level
 	dirty = true
 
 func total_xp() -> int:
-	return (20+6*p.level)*(p.level-1)+p.xp
+	var total=p.xp
+	for i in range(1,p.level):total+=threshold(i)
+	return total
 
 func _next(away: bool) -> void:
 	var won: bool = b.result=="win"
@@ -230,23 +277,34 @@ func _next(away: bool) -> void:
 		dirty=true
 		return
 	if p.streak>=3:
-		if p.mods.is_empty():
-			if p.stage==0:
-				p.paused=true
-				note="已连续失败三次，远征暂停"
-				return
-			p.stage-=1
 		p.streak=0
-		p.safe=true
 		p.mode=1
-		p.mods=[]
-		note="连续失败三次，退回"+title(MAPS[p.stage])+"安全重复"
+		if not p.mods.is_empty() or b.bill.quality>0 or p.recipe>0:
+			p.mods=[]
+			p.recipe=0
+			note="连续失败，改刷无词缀地图"
+		elif p.tier>0:
+			p.tier-=1
+			note="连续失败，降低一阶"
+		elif p.stage>0:
+			p.stage-=1
+			p.safe=true
+			note="退回"+title(MAPS[p.stage])+"安全重复"
+		else:
+			p.paused=true
+			dirty=true
+			note="已连续失败三次，远征暂停"
+			return
 	elif won and p.mode==2:
-		if p.stage==2:
+		if p.tier>0:
+			if p.tier>=10:p.mode=1
+			elif not away or p.beaten[p.stage]>p.tier:p.tier+=1
+		elif p.stage==2:
 			p.mode=1
 		elif not away or p.cleared>p.stage+1:
 			p.stage+=1
 			p.mods=[]
+			p.recipe=0
 	start()
 
 func resume() -> void:
@@ -260,7 +318,7 @@ func resume() -> void:
 	dirty=true
 
 func can_catch_up() -> bool:
-	return not p.is_empty() and p.offline and not p.paused and p.stage<p.cleared
+	return not p.is_empty() and p.offline and not p.paused and p.stage<p.cleared and p.tier<=p.beaten[p.stage]
 
 
 func catch_up(limit: int) -> int:

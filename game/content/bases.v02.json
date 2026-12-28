@@ -1,0 +1,62 @@
+{
+  "base.blade": [
+    {"name": "松枝木剑", "source": "法宝/十二金仙法宝.md"},
+    {"name": "雌雄剑", "source": "法宝/十二金仙法宝.md"},
+    {"name": "七星剑", "source": "法宝/十二金仙法宝.md"},
+    {"name": "青萍剑", "source": "法宝/先天至宝与先天灵宝.md"}
+  ],
+  "base.bow": [
+    {"name": "弹弓", "source": "地祇/生育神与妇幼神.md"},
+    {"name": "火弓", "source": "人物/罗宣.md"},
+    {"name": "金弓银弹", "source": "人物/杨戬.md"},
+    {"name": "射日弓", "source": "人物/后羿.md"}
+  ],
+  "base.shield": [
+    {"name": "混元伞", "source": "法宝/后天灵宝详录.md"},
+    {"name": "戊己杏黄旗", "source": "法宝/先天至宝与先天灵宝.md"},
+    {"name": "七宝玲珑塔", "source": "法宝/后天灵宝详录.md"},
+    {"name": "太极图", "source": "法宝/先天至宝与先天灵宝.md"}
+  ],
+  "base.focus": [
+    {"name": "照妖鉴", "source": "法宝/后天灵宝详录.md"},
+    {"name": "玉净瓶", "source": "法宝/后天灵宝详录.md"},
+    {"name": "五火七禽扇", "source": "法宝/后天灵宝详录.md"},
+    {"name": "山河社稷图", "source": "法宝/先天至宝与先天灵宝.md"}
+  ],
+  "base.helm": [
+    {"name": "紧箍", "source": "人物/孙悟空.md"},
+    {"name": "禁箍", "source": "人物/观世音菩萨.md"},
+    {"name": "獬豸冠", "source": "灵兽神兽/神兽图谱.md"},
+    {"name": "金霞冠", "source": "人物/广成子.md"}
+  ],
+  "base.coat": [
+    {"name": "八卦仙衣", "source": "人物/广成子.md"},
+    {"name": "扫霞衣", "source": "人物/广成子.md"},
+    {"name": "紫绶仙衣", "source": "法宝/十二金仙法宝.md"},
+    {"name": "锦斓袈裟", "source": "人物/唐僧.md"}
+  ],
+  "base.gloves": [
+    {"name": "混天绫", "source": "人物/哪吒.md"},
+    {"name": "捆仙绳", "source": "法宝/十二金仙法宝.md"},
+    {"name": "缚妖锁", "source": "法宝/后天灵宝详录.md"},
+    {"name": "金蛟剪", "source": "法宝/后天灵宝详录.md"}
+  ],
+  "base.boots": [
+    {"name": "风火轮", "source": "人物/哪吒.md"},
+    {"name": "千叶莲台", "source": "人物/观世音菩萨.md"},
+    {"name": "十二品业火红莲", "source": "法宝/先天至宝与先天灵宝.md"},
+    {"name": "十二品功德金莲", "source": "法宝/先天至宝与先天灵宝.md"}
+  ],
+  "base.ring": [
+    {"name": "乾坤圈", "source": "人物/哪吒.md"},
+    {"name": "白玉金刚镯", "source": "法宝/后天灵宝详录.md"},
+    {"name": "五龙轮", "source": "人物/罗宣.md"},
+    {"name": "太阳神轮", "source": "法宝/先天至宝与先天灵宝.md"}
+  ],
+  "base.amulet": [
+    {"name": "定风珠", "source": "法宝/后天灵宝详录.md"},
+    {"name": "戮目珠", "source": "法宝/后天灵宝详录.md"},
+    {"name": "开天珠", "source": "法宝/十二金仙法宝.md"},
+    {"name": "混元珠", "source": "人物/九龙岛四圣.md"}
+  ]
+}

@@ -12,6 +12,10 @@ const SWEEP := "skill.sweep"
 const DOG := "assist.a"
 const FERRET := "assist.b"
 const DEER := "assist.c"
+const BATTLE_TICKS := 3600
+const WAVE_RECOVERY := 12
+const SHIELD_REACH := 180
+const SWEEP_REACH := 240
 const BASE_CD := {POISON:30, LIGHTNING:30, ARROWS:20, SHIELD:30, SUMMON:60, SWEEP:30}
 const TAGS := {
 	POISON:["poison","spell","projectile","area","hit"],
@@ -25,14 +29,14 @@ const TAGS := {
 }
 # HP, armor, range, damage, interval, damage type, poison resistance, lightning resistance
 const FOES := {
-	"enemy.n1":[36,0,150,6,36,"physical",0,0],
-	"enemy.n2":[42,0,1000,7,48,"poison",10,0],
-	"enemy.n3":[118,75,150,16,50,"physical",0,0],
-	"enemy.n4":[85,10,1000,9,26,"physical",0,0],
-	"enemy.n5":[196,20,1000,22,44,"lightning",0,15],
-	"enemy.n6":[265,90,150,34,60,"physical",20,0],
-	"boss.b":[980,90,1000,22,40,"physical",0,0],
-	"boss.c":[3250,45,1000,30,36,"poison",10,10]
+	"enemy.n1":[24,0,150,4,54,"physical",0,0],
+	"enemy.n2":[28,0,1000,3,76,"poison",10,0],
+	"enemy.n3":[102,75,150,8,62,"physical",0,0],
+	"enemy.n4":[78,10,1000,5,68,"physical",0,0],
+	"enemy.n5":[165,20,1000,8,74,"lightning",0,15],
+	"enemy.n6":[210,90,150,13,70,"physical",20,0],
+	"boss.b":[1520,90,1000,22,40,"physical",0,0],
+	"boss.c":[4500,45,1000,30,36,"poison",10,10]
 }
 const REINFORCEMENTS := {"map.a":"enemy.n1","map.b":"enemy.n4","map.c":"enemy.n5"}
 const SPELLS := {
@@ -52,6 +56,7 @@ func start(stage: Dictionary, stats: Dictionary, rng_seed: int) -> Dictionary:
 	for key in ["armor","crit","block","speed","poison_res","lightning_res","melee"]:
 		s[key] = int(s.get(key,0))
 	s.pet = str(s.get("pet",""))
+	s.tier = clampi(int(s.get("tier",0)),0,10)
 	s.hp = maxi(1, int(s.get("hp",200)))
 	s.atk = maxi(1, int(s.get("atk",20)))
 	s.crit_multi = maxi(100,int(s.get("crit_multi",150)))
@@ -77,6 +82,7 @@ func start(stage: Dictionary, stats: Dictionary, rng_seed: int) -> Dictionary:
 	if "support.guard" in shield_links:
 		s.block += 15
 	var extra := int("support.extra_unit" in links.get(SUMMON,[]))
+	extra += int(int(s.get("extra_unit",0)) > 0)
 	var b := {
 		"tick":0,"stage":stage.duplicate(true),"wave":0,"wave_tick":0,"next_wave":-1,
 		"stats":s,"hp":s.hp,"max_hp":s.hp,"shield":0,"shield_until":0,
@@ -86,7 +92,7 @@ func start(stage: Dictionary, stats: Dictionary, rng_seed: int) -> Dictionary:
 		"close":SHIELD in links or SWEEP in links,"first_poison":true,
 		"rebound":SHIELD in links and ("K04" in s.cores or "support.rebound" in shield_links),
 		"counter_at":0,"pet_at":60 if s.pet == FERRET else 0,
-		"units":0,"unit_cap":mini(4,2+extra+int("U05" in s.uniques)),
+		"units":0,"unit_cap":mini(5,2+extra+int("U05" in s.uniques)),
 		"full_ticks":0,"summons":[],"pending":[],
 		"damage":{},"total_damage":0,"hits":0,"crits":0,"kills":0,"taken":0,
 		"healed":0,"absorbed":0,"blocked":0,"blocks":0,"interrupts":0,
@@ -109,21 +115,28 @@ func _spawn(b: Dictionary) -> void:
 	b.next_wave = -1
 	b.first_poison = true
 	b.cast = {}
+	# A wave can lose multiple enemies before its first rendered frame.
+	b.formation = []
+	var hp_percent := 100 + 26 * int(b.stats.get("tier",0))
 	for i in names.size():
 		var id: String = names[i]
 		var data: Array = FOES[id]
 		var mods: Array = b.stats.mods
 		var boss := SPELLS.has(id)
-		var life: int = data[0] * 135 / 100 if "M01" in mods else data[0]
+		var life: int = data[0] * hp_percent / 100
+		if "M01" in mods:
+			life = life * 135 / 100
 		b.wave_max += life
 		var interval: int = (data[4]*4+4)/5 if "M02" in mods else data[4]
 		b.uid += 1
+		var distance := 160 if boss else 360 + 32*i
+		b.formation.append({"id":id,"uid":b.uid,"dist":distance})
 		b.enemies.append({
-			"id":id,"uid":b.uid,"hp":life,"max_hp":life,"dist":160 if boss else mini(900,420+75*i),
+			"id":id,"uid":b.uid,"hp":life,"max_hp":life,"dist":distance,
 			"armor":data[1]+(90 if "M03" in mods else 0),
 			"range":data[2],"power":data[3],"interval":interval,"element":data[5],
 			"poison_res":data[6]+(25 if "M04" in mods else 0),"lightning_res":data[7],
-			"attacks":0,"next":-1,"dot":{},"boss":boss
+			"attacks":0,"next":-1,"stagger":0 if boss else (i*7)%23,"dot":{},"boss":boss
 		})
 
 # The 31-bit state stays lossless even if a snapshot is inspected through JSON.
@@ -179,8 +192,11 @@ func _advance(b: Dictionary, events: Array, policy: int, manual: bool) -> void:
 			last = enemy
 		if swap:
 			b.enemies.sort_custom(_nearer)
-		if b.close and b.enemies[0].dist > 180:
-			b.enemies[0].dist = maxi(180,b.enemies[0].dist-10)
+		# Moving the hero shortens the whole line, including the back ranks.
+		if b.close and b.enemies[0].dist > SHIELD_REACH:
+			var pursuit := mini(10,b.enemies[0].dist-SHIELD_REACH)
+			for enemy in b.enemies:
+				enemy.dist -= pursuit
 
 func _heal(b: Dictionary, events: Array, source: String, amount: int) -> void:
 	if b.hp <= 0 or b.hp >= b.max_hp:
@@ -205,6 +221,7 @@ func _incoming(b: Dictionary, events: Array, enemy: Dictionary, source: String, 
 	if b.hp <= 0:
 		return
 	var s: Dictionary = b.stats
+	raw = (raw * (100 + 10 * int(s.get("tier",0))) + 50) / 100
 	if element == "physical" and "M08" in s.mods:
 		raw = raw * 130 / 100
 	var power := _mitigate(s,element,raw)
@@ -260,7 +277,9 @@ func _choose(b: Dictionary) -> int:
 			continue
 		if id == SUMMON and b.units >= b.unit_cap:
 			continue
-		if (id == SHIELD or id == SWEEP) and b.enemies[0].dist > 180:
+		if id == SHIELD and b.enemies[0].dist > SHIELD_REACH:
+			continue
+		if id == SWEEP and b.enemies[0].dist > SWEEP_REACH:
 			continue
 		return slot
 	return -1
@@ -306,14 +325,15 @@ func _attack(b: Dictionary, events: Array, action: Dictionary) -> void:
 		POISON:
 			var count := 0
 			for enemy in b.enemies:
-				if enemy.dist-primary.dist > (50 if focus else 100) or count == 3:
+				if enemy.dist-primary.dist > (90 if focus else 180) or count == 5:
 					break
 				_deal(b,events,action,enemy,attack*160/100)
 				count += 1
 			b.first_poison = false
 		LIGHTNING:
-			var count := 3+2*int("support.chain" in links)-int("support.overload" in links)+int("K02" in s.cores)
-			count = clampi(count,1,2 if "U02" in s.uniques else 6)
+			var count := 4+2*int("support.chain" in links)-int("support.overload" in links)+int("K02" in s.cores)
+			count += 2*int(int(s.get("extra_chain",0)) > 0)
+			count = clampi(count,1,2 if "U02" in s.uniques else 9)
 			var raw := attack*150/100
 			var keep := 95 if "K02" in s.cores else 80
 			# Distances are sorted, so the nearest unvisited target is next.
@@ -322,18 +342,18 @@ func _attack(b: Dictionary, events: Array, action: Dictionary) -> void:
 				_deal(b,events,action,b.enemies[i],raw)
 				raw = raw*keep/100
 		ARROWS:
-			_deal(b,events,action,primary,attack*45/100)
+			_deal(b,events,action,primary,attack*60/100)
 		SHIELD:
 			_deal(b,events,action,primary,attack*160/100)
 		SWEEP:
-			for i in mini(5,b.enemies.size()):
+			for i in mini(8,b.enemies.size()):
 				var enemy: Dictionary = b.enemies[i]
-				if enemy.dist > 180 or (focus and enemy.dist-primary.dist > 90):
+				if enemy.dist > SWEEP_REACH or (focus and enemy.dist-primary.dist > 120):
 					break
 				_deal(b,events,action,enemy,attack*35/100)
 		"counter":
 			for i in mini(3,b.enemies.size()):
-				if b.enemies[i].dist > 180:
+				if b.enemies[i].dist > SHIELD_REACH:
 					break
 				_deal(b,events,action,b.enemies[i],(attack*80+s.armor*30)/100)
 		DOG:
@@ -496,7 +516,8 @@ func _delayed(b: Dictionary, events: Array) -> void:
 		if action.kind == ARROWS or action.kind == SWEEP:
 			action.segment += 1
 			var shots: bool = action.kind == ARROWS
-			if action.segment < (3 if shots else 4):
+			var segments := 4 if not shots or int(b.stats.get("extra_arrow",0)) > 0 else 3
+			if action.segment < segments:
 				action.due = b.tick+(2 if shots else 5)
 				rest.append(action)
 	rest.append_array(b.pending)
@@ -525,7 +546,7 @@ func _enemy_turn(b: Dictionary, events: Array) -> void:
 		if enemy.dist > enemy.range:
 			continue
 		if enemy.next == -1:
-			enemy.next = b.tick+enemy.interval
+			enemy.next = b.tick+enemy.interval+int(enemy.get("stagger",0))
 		if enemy.next <= b.tick:
 			enemy.attacks += 1
 			enemy.next = b.tick+enemy.interval
@@ -533,7 +554,7 @@ func _enemy_turn(b: Dictionary, events: Array) -> void:
 			var element: String = enemy.element
 			if enemy.attacks % 3 == 0:
 				if enemy.id == "enemy.n4":
-					raw = 15
+					raw = 9
 				elif enemy.id == "enemy.n6":
 					element = "poison"
 			_incoming(b,events,enemy,enemy.id,raw,element)
@@ -557,7 +578,7 @@ func _spread(b: Dictionary, dead: Dictionary) -> void:
 		pick.dot = dead.dot.duplicate()
 		pick.dot.spread = false
 
-func _finish_tick(b: Dictionary) -> void:
+func _finish_tick(b: Dictionary, events: Array) -> void:
 	for i in range(b.enemies.size()-1,-1,-1):
 		var enemy: Dictionary = b.enemies[i]
 		if enemy.hp <= 0:
@@ -573,9 +594,10 @@ func _finish_tick(b: Dictionary) -> void:
 		if b.wave+1 >= count:
 			b.result = "win"
 		else:
+			_heal(b,events,"wave",b.max_hp*WAVE_RECOVERY/100)
 			b.next_wave = b.tick+21
 	b.tick += 1
-	if b.result == "" and b.tick >= 3600:
+	if b.result == "" and b.tick >= BATTLE_TICKS:
 		b.result = "timeout"
 	if b.result != "":
 		b.cast = {}
@@ -594,16 +616,16 @@ func step(b: Dictionary, policy: int, manual: bool = false, silent: bool = false
 		_cast(b,events,slot)
 	_assist(b,events)
 	_enemy_turn(b,events)
-	_finish_tick(b)
+	_finish_tick(b,events)
 	return [] if silent else events
 
 ## Consume up to max_ticks of a battle without rendering. Advance in bulk
 ## only until the next possibly observable action. No time or reward estimate.
 func fast_forward(b: Dictionary, policy: int, max_ticks: int) -> int:
 	var begin: int = b.tick
-	var limit := mini(3600,begin+maxi(0,max_ticks))
+	var limit := mini(BATTLE_TICKS,begin+maxi(0,max_ticks))
 	while b.tick < limit and b.result == "":
-		var n := _quiet_frames(b,policy,mini(limit,3599))
+		var n := _quiet_frames(b,policy,mini(limit,BATTLE_TICKS-1))
 		if n > 0:
 			_skip_quiet(b,n)
 		if b.tick < limit:
@@ -619,7 +641,7 @@ func _quiet_frames(b: Dictionary, policy: int, deadline: int) -> int:
 		deadline = mini(deadline,b.shield_until)
 	if active:
 		# While pursuing a distant target, step normally to preserve tie breaks.
-		if b.close and b.enemies[0].dist > 180:
+		if b.close and b.enemies[0].dist > SHIELD_REACH:
 			return 0
 		for i in 2:
 			var id: String = b.stats.skills[i]

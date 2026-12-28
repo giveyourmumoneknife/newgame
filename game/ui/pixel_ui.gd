@@ -21,7 +21,7 @@ const ART = {
 	"skill.poison_arrow":299,"skill.chain_lightning":343,"skill.rapid_shot":223,"skill.shield_bash":35,"skill.summon":226,"skill.sweep":336,
 	"dot":301,"counter":291,"minion":226,"assist.a":"dog","assist.b":"fox","assist.c":"deer"
 }
-const SKILL_TEXT = ["击中近敌，获得护盾","毒雾覆盖附近目标","连续发射三箭","最多连锁三个敌人","召唤单位持续攻击","四段近身范围攻击"]
+const SKILL_TEXT = ["击中近敌，获得护盾","毒雾覆盖附近目标","连续发射三箭","基础最多命中四个敌人","召唤单位持续攻击","四段近身范围攻击"]
 const SUP_TEXT = ["格挡 +15%，直击 ×80%","中毒，每秒造成持续伤害","速度 +25%，伤害 ×90%","目标 +2，伤害 ×90%",
 	"格挡后反击","暴击率 +15%","上限 +1，伤害 ×90%","范围减半，直击 ×135%",
 	"中毒目标倒下后传播","首击 ×140%，目标 -1","攻击间隔缩短，存续缩短","吸取伤害的 5%"]
@@ -30,7 +30,7 @@ const PET_TEXT = ["主动暴击后追击，暴击率 +3%","每三秒攻击两名
 const MOD_TEXT = ["敌方生命 +35%","普攻间隔 ×80%","敌方护甲 +90","敌方毒抗 +25%","自身雷抗 -20%","每波增援 2 个","治疗量 ×60%","物理直击 ×130%"]
 const POLICIES = ["手动打断","见读条就用","只打断重击"]
 const MODES = ["单次","重复","推进"]
-const FILTERS = ["保留全部","分解普通","分解至精制","分解至稀有"]
+const FILTERS = ["保留全部","回收普通","回收至精制","回收至稀有"]
 var game = preload("res://core/session.gd").new()
 var store = preload("res://core/save_store.gd").new()
 var arena = preload("res://ui/arena.gd").new()
@@ -38,7 +38,75 @@ var p: Dictionary:
 	get: return game.p
 var b: Dictionary:
 	get: return game.b
+var reading_font:=SystemFont.new()
 var textures := {}
+var trial_tier:=0
+var trial_recipe:=0
+var trial_uses:=1
+var trial_gold:=0
+var trial_units:=0
+var selected_op:=0
+var selected_affix:=0
+var group_id:=0
+var donor_uid:=-1
+var forge_uid:=-1
+var forge_report:=""
+var vault_back:=""
+var bag_min:=0
+var bag_max:=100
+var bag_q:=-1
+var bag_base:=-1
+var bag_stat:=-1
+var bag_best:=8
+var auto_attr:=1
+var auto_second:=-1
+var auto_tier:=8
+var auto_count:=10
+var auto_money:=20
+var auto_safe:=true
+var auto_match_all:=true
+var chosen_tab:=0
+var vault_idx:=0
+const BASE_KEYS=["blade","bow","shield","focus","helm","coat","gloves","boots","ring","amulet"]
+const BASE_LABELS=["剑","弓","防御副手","术法副手","头部","胸部","手部","脚部","法环","宝珠"]
+const KEEP_STEPS=[0,5,12,20,30,40,55,70,85,95]
+
+func _init() -> void:
+	reading_font.font_names=PackedStringArray(["Microsoft YaHei UI","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC","PingFang SC"])
+	reading_font.antialiasing=TextServer.FONT_ANTIALIASING_GRAY
+	var backups:Array[Font]=[F12]
+	reading_font.fallbacks=backups
+
+func label_item(it:Dictionary) -> String:
+	return game.economy.item_name(game.loot,it)
+
+func gear_art(it:Dictionary) -> String:
+	if it.is_empty():return ""
+	if it.rarity==3:return it.id
+	return "goods/"+it.base_id.trim_prefix("base.")+str(game.economy.rank_for(it.ilvl))
+
+func stat_name(id:String) -> String:
+	var stat=game.loot.AFFIXES[id][0]
+	return nm(stat)+"增伤" if stat.begins_with("skill.") else game.loot.LABELS.get(stat,stat)
+
+func attribute_key(index:int) -> String:
+	if index<0:return ""
+	return ("P" if index<15 else "S")+("%02d"%(index%15+1))
+
+func stat_label(index:int) -> String:
+	return "不限" if index<0 else stat_name(attribute_key(index))
+
+func step_option(arr:Array,current:int,step:int) -> int:
+	return arr[posmod(arr.find(current)+step,arr.size())]
+
+func compact(n:int) -> String:
+	return "%.1f万"%(n/10000.0) if n>=1000000 else str(n)
+
+func fit(x:float,y:float,t:String,width:float,sz:int=20,c:String=WHITE,align:String="l") -> void:
+	if p.get("large",false) and sz>=19:sz+=2
+	while sz>14 and reading_font.get_string_size(t,HORIZONTAL_ALIGNMENT_LEFT,-1,sz).x>width:sz-=1
+	text(x,y,t,sz,c,align)
+
 var zones: Array = []
 var panel := ""
 var toast := ""
@@ -46,6 +114,7 @@ var toast_time := 0.0
 var tooltip := ""
 var cursor := Vector2.ZERO
 var gear_uid := -1
+var bag_marker := -1
 var bag_tab := 0
 var bag_page := 0
 var log_tab := 0
@@ -94,7 +163,7 @@ func picture(path: String,x,y,w,h,col:Color=Color.WHITE) -> void:
 
 func icon(id,x,y,side=36) -> void:
 	var key = str(ART.get(id,id))
-	var path = "icons/i" + key
+	var path = key if key.begins_with("goods/") else "icons/i"+key
 	if key in ["fox","deer"]:
 		path = "units/" + key
 	var t := tex(path)
@@ -108,14 +177,13 @@ func sym(key,x,y,s=32,opacity=1.0) -> void:
 	picture("symbols/"+key,x-s/2.0,y-s/2.0,s,s,Color(1,1,1,opacity))
 
 func text(x:float,y:float,t:String,sz:int=20,c:String="ebe5d5",align:String="l",stroke:int=0) -> void:
-	var f:Font = F12 if sz%12 == 0 else F10
+	var f:Font=reading_font
 	var content := t.replace("−","-")
 	var width := f.get_string_size(content,HORIZONTAL_ALIGNMENT_LEFT,-1,sz).x
 	var px := roundf(x-(width*0.5 if align=="c" else width if align=="r" else 0.0))
 	var pos := Vector2(px,roundf(y+(f.get_ascent(sz)-f.get_descent(sz))*0.5))
 	if stroke>0:
 		draw_string_outline(f,pos,content,HORIZONTAL_ALIGNMENT_LEFT,-1,sz,stroke,Color("10121a"))
-	draw_string(f,pos+Vector2(1,2),content,HORIZONTAL_ALIGNMENT_LEFT,-1,sz,Color("070d16"))
 	draw_string(f,pos,content,HORIZONTAL_ALIGNMENT_LEFT,-1,sz,Color(c))
 
 func rect(x,y,w,h,col,a=1.0) -> void:
@@ -148,7 +216,7 @@ func zone(x,y,w,h,action:String,tip:String="",light:=true) -> bool:
 
 func btn(x,y,w,h,t:String,action:String,style:=0,sz=20,tip="") -> void:
 	picture("symbols/button%d" % style,x,y,w,h)
-	text(x+w*0.5,y+h*0.5,t,sz,[GOLD,"d6ffd9",CREAM,"98aaa8"][style],"c")
+	fit(x+w*0.5,y+h*0.5,t,w-12,sz,[GOLD,"d6ffd9",CREAM,"98aaa8"][style],"c")
 	if action!="":
 		zone(x,y,w,h,action,tip)
 
@@ -174,8 +242,12 @@ func bag_items() -> Array:
 	var arr := []
 	for item in p.bag:
 		var category = 1 if item.slot in ["blade","offhand"] else (3 if item.slot in ["ring","amulet"] else 2)
-		if bag_tab==0 or bag_tab==category:
-			arr.append(item)
+		if bag_tab!=0 and bag_tab!=category:continue
+		if item.ilvl<bag_min or item.ilvl>bag_max:continue
+		if bag_q>=0 and item.rarity!=bag_q:continue
+		if bag_base>=0 and item.base_id!="base."+BASE_KEYS[bag_base]:continue
+		if (bag_stat>=0 or bag_best<8) and not item.affixes.any(func(a):return (bag_stat<0 or a.id==attribute_key(bag_stat)) and a.tier<=bag_best):continue
+		arr.append(item)
 	return arr
 
 func message(t:String,seconds=2.5) -> void:
@@ -197,7 +269,7 @@ func show_tooltip() -> void:
 	mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND if hovered else Control.CURSOR_ARROW
 	if target=="" or toast_time>0:
 		return
-	var width = F10.get_string_size(target,HORIZONTAL_ALIGNMENT_LEFT,-1,20).x+28
+	var width = reading_font.get_string_size(target,HORIZONTAL_ALIGNMENT_LEFT,-1,20).x+28
 	var x = clampf(anchor.x-width*0.5,4,1596-width)
 	var y = anchor.y-53 if anchor.y>65 else anchor.y+30
 	rect(x,y,width,39,"0b1620",0.97)

@@ -83,7 +83,7 @@ func preview(p: Dictionary, branch: int, idx: int) -> Dictionary:
 		result.mask = kept
 		result.removed = _count_bits(current & ~kept)
 		return result
-	var available := clampi(int(p.get("level", 1)), 1, 20) - 1
+	var available := clampi(int(p.get("level", 1)), 1, 35) - 1
 	if _count_bits(current) >= available:
 		result.reason = "没有可用的天赋点"
 		return result
@@ -97,7 +97,7 @@ func preview(p: Dictionary, branch: int, idx: int) -> Dictionary:
 func commit(p: Dictionary, mask: int) -> void:
 	var next_mask := mask & VALID_MASK
 	# The caller may be confirming a preview created before a profile change.
-	if _count_bits(next_mask) > clampi(int(p.get("level", 1)), 1, 20) - 1:
+	if _count_bits(next_mask) > clampi(int(p.get("level", 1)), 1, 35) - 1:
 		return
 	if _connected(next_mask) != next_mask:
 		return

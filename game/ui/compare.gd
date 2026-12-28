@@ -60,8 +60,8 @@ func _card(ui, x: int, item: Dictionary, heading: String, part: String, candidat
 		ui.text(x + 191, 411, "此部位尚未穿戴", 20, ui.MUTED, "c")
 		return
 	var tint: String = ui.QCOL[item.rarity]
-	ui.mini_slot(x + 16, 283, item.id, item.rarity, false, 58)
-	ui.text(x + 92, 296, ui.nm(item.id), 24, tint)
+	ui.mini_slot(x + 16, 283, ui.gear_art(item), item.rarity, false, 58)
+	ui.text(x + 92, 296, ui.label_item(item), 24, tint)
 	ui.text(x + 92, 326, "%s    物品等级 %d" % [ui.QUAL[item.rarity], item.ilvl], 20, ui.MUTED)
 	if item.get("locked", false):
 		ui.sym("lock", x + 352, 305, 24)
@@ -71,8 +71,11 @@ func _card(ui, x: int, item: Dictionary, heading: String, part: String, candidat
 		ui.text(x + 21, 363, lines[0], 20, ui.CREAM)
 	if lines.size() == 1:
 		ui.text(x + 21, 404, "无额外词缀", 20, ui.MUTED)
-	for i in range(1, mini(lines.size(), 5)):
-		ui.text(x + 21, 393 + 25 * (i - 1), lines[i], 20, tint)
+	for i in range(1, lines.size()):
+		var two=lines.size()>5
+		var dx=(i-1)%2 if two else 0
+		var dy=floori((i-1)/2.0) if two else i-1
+		ui.fit(x+9+182*dx,394+25*dy,lines[i],179 if two else 355,18 if two else 20,tint)
 
 func _changes(ui, before: Dictionary, after: Dictionary) -> Array:
 	var order := PRIMARY.duplicate()
